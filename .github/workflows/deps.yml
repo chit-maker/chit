@@ -1,0 +1,33 @@
+# Checks chit's Rust dependencies with cargo-deny (deny.toml): known
+# vulnerabilities, yanked versions, licences and sources. On a change to the
+# dependencies, and every Monday morning in Sydney, since an advisory can be
+# published against a crate nobody here changed.
+
+name: deps
+
+on:
+  push:
+    branches: [main]
+    paths: [Cargo.lock, "**/Cargo.toml", deny.toml, .github/workflows/deps.yml]
+  pull_request:
+    paths: [Cargo.lock, "**/Cargo.toml", deny.toml, .github/workflows/deps.yml]
+  schedule:
+    - cron: "0 21 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cargo-deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: cargo-deny
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - name: cargo deny check
+        run: cargo deny check

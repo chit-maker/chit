@@ -1,0 +1,69 @@
+# Version updates for each of chit's dependency files. Three times a week, as
+# each pull request touching Cargo.lock or the Python package runs the full set
+# (wheels for every system). A release isn't proposed until it's a week old (two
+# for a major version), so a bad or hijacked release is usually caught by then;
+# minor and patch updates come grouped, one pull request per file. Security fixes
+# don't wait: Dependabot security updates (a repository setting) skip all this.
+
+version: 2
+
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 6 * * 1,3,5"
+      timezone: Australia/Sydney
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 7
+    groups:
+      rust:
+        update-types: [minor, patch]
+
+  - package-ecosystem: uv
+    directory: /crates/chit-py
+    schedule:
+      interval: cron
+      cronjob: "0 6 * * 1,3,5"
+      timezone: Australia/Sydney
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 7
+    groups:
+      python:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /crates/chit-wasm/editor
+    schedule:
+      interval: cron
+      cronjob: "0 6 * * 1,3,5"
+      timezone: Australia/Sydney
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 7
+    groups:
+      editor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 6 * * 1,3,5"
+      timezone: Australia/Sydney
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 7
+    groups:
+      actions:
+        update-types: [minor, patch]

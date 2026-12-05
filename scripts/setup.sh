@@ -42,6 +42,9 @@ needed "wasm32 target" "rustup target list --installed 2>/dev/null | grep wasm32
 needed wasm-pack "wasm-pack --version" "cargo install wasm-pack"
 needed uv        "uv --version"        "brew install uv, or https://docs.astral.sh/uv/"
 
+echo "Dependencies (CI runs cargo deny; deny.toml)"
+optional cargo-deny "cargo deny --version" "brew install cargo-deny, or cargo install cargo-deny"
+
 echo "The book"
 optional mdbook         "mdbook --version"         "cargo install mdbook; ~/.cargo/bin on PATH (the book)"
 optional mdbook-mermaid "mdbook-mermaid --version" "cargo install mdbook-mermaid (the book's diagrams)"

@@ -1,0 +1,49 @@
+# cargo-deny's rules for chit's Rust dependencies: `cargo deny check` checks
+# them, and so does CI (deps.yml) when Cargo.lock changes and once a week, for
+# advisories published since. https://embarkstudios.github.io/cargo-deny/
+
+[graph]
+all-features = true
+
+# Known vulnerabilities, unmaintained crates and yanked versions (RustSec).
+[advisories]
+yanked = "deny"
+# Unmaintained, not vulnerable: each stays until it's replaced.
+ignore = [
+    # rustybuzz shapes Thai, Devanagari and Arabic; harfrust is its successor.
+    { id = "RUSTSEC-2026-0206", reason = "unmaintained; move to harfrust" },
+    # chrono and chrono-tz: dates in tests and the command, time zones; rxing
+    # uses chrono too. jiff covers both.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained; move to jiff" },
+    { id = "RUSTSEC-2026-0555", reason = "unmaintained; move to jiff" },
+]
+
+# Licences a dependency may use: permissive ones that fit chit's MIT licence.
+[licenses]
+confidence-threshold = 0.9
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+
+[licenses.private]
+ignore = true
+
+# Two versions of one crate are allowed (common and harmless).
+[bans]
+multiple-versions = "allow"
+
+# Crates only from crates.io.
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
