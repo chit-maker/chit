@@ -9,6 +9,10 @@
 #
 # A tag `v` plus the workspace version (Cargo.toml) also uploads them to PyPI: `release`
 # checks them, and `publish` uploads them.
+#
+# A pull request gets a fast set: the Linux x86-64 wheels, tested on the oldest and newest
+# Python. The whole set runs on main and tags, and on a pull request that touches the
+# package, Cargo.lock or the workflows, or has the `full-ci` label (`scope` decides).
 
 name: python
 
@@ -17,10 +21,16 @@ on:
     branches: [main]
     tags: ["*"]
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# A new push to a pull request cancels its run; main and tags always finish.
+concurrency:
+  group: python-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
@@ -30,17 +40,50 @@ env:
   PKG: crates/chit-py
 
 jobs:
+  scope:
+    # full=true for the whole set, false for a pull request's fast set.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+    steps:
+      - id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          LABELLED: ${{ contains(github.event.pull_request.labels.*.name, 'full-ci') }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          full=true
+          if [ "$EVENT" = pull_request ] && [ "$LABELLED" != true ]; then
+            if ! gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename' \
+              | grep -q -E '^(crates/chit-py/|Cargo\.lock$|\.github/workflows/)'; then
+              full=false
+            fi
+          fi
+          echo "full=$full" | tee -a "$GITHUB_OUTPUT"
+
   linux:
+    name: linux (${{ matrix.target.arch }})
+    needs: scope
     # manylinux2014 (glibc 2.17) for the abi3 wheel, so it installs on old systems and
     # older Raspberry Pi OS; manylinux_2_28, whose images carry 3.14t and 3.15, for the others.
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.target.runner }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { target: x86_64, runner: ubuntu-latest, freethreaded: true }
-          - { target: aarch64, runner: ubuntu-24.04-arm, freethreaded: true }
-          - { target: armv7, runner: ubuntu-latest, freethreaded: false } # Raspberry Pi, 32-bit
+        # Each target's runner and freethreaded go in the entry itself, so `exclude`
+        # can drop it (an `include` would add an excluded target back).
+        target:
+          - { arch: x86_64, runner: ubuntu-latest, freethreaded: true }
+          - { arch: aarch64, runner: ubuntu-24.04-arm, freethreaded: true }
+          - { arch: armv7, runner: ubuntu-latest, freethreaded: false } # Raspberry Pi, 32-bit
+        full: ["${{ needs.scope.outputs.full }}"]
+        exclude: # a pull request's fast set: x86-64 only
+          - { full: "false", target: { arch: aarch64, runner: ubuntu-24.04-arm, freethreaded: true } }
+          - { full: "false", target: { arch: armv7, runner: ubuntu-latest, freethreaded: false } }
     steps:
       - uses: actions/checkout@v7
       - name: abi3 (3.11+)
@@ -48,34 +91,36 @@ jobs:
         with:
           sccache: true
           working-directory: ${{ env.PKG }}
-          target: ${{ matrix.target }}
+          target: ${{ matrix.target.arch }}
           manylinux: "2014"
           args: --release --out dist -i python3.11
       - name: cp314t
-        if: matrix.freethreaded
+        if: matrix.target.freethreaded
         uses: PyO3/maturin-action@v1
         with:
           sccache: true
           working-directory: ${{ env.PKG }}
-          target: ${{ matrix.target }}
+          target: ${{ matrix.target.arch }}
           manylinux: "2_28"
           args: --release --out dist -i python3.14t
       - name: abi3t (3.15+)
-        if: matrix.freethreaded
+        if: matrix.target.freethreaded
         uses: PyO3/maturin-action@v1
         with:
           sccache: true
           working-directory: ${{ env.PKG }}
-          target: ${{ matrix.target }}
+          target: ${{ matrix.target.arch }}
           manylinux: "2_28"
           args: --release --out dist -i python3.15
       - uses: actions/upload-artifact@v7
         with:
-          name: wheels-linux-${{ matrix.target }}
+          name: wheels-linux-${{ matrix.target.arch }}
           path: ${{ env.PKG }}/dist
 
   musllinux:
     # Alpine and other musl systems.
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -119,6 +164,8 @@ jobs:
 
   macos-windows:
     # Native runners for each: no cross-compiling, and the interpreters come from uv.
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -165,6 +212,8 @@ jobs:
           path: ${{ env.PKG }}/dist
 
   sdist:
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -182,13 +231,25 @@ jobs:
   test:
     # The built wheels, installed with uv, on every supported Python. The tests compare
     # with the `chit` command, which conftest.py builds with cargo.
-    needs: [linux, macos-windows]
+    # A pull request's fast set: Linux, the oldest and newest Python.
+    needs: [scope, linux, macos-windows]
+    # macos-windows is skipped in the fast set, which would skip this too.
+    if: ${{ !cancelled() && needs.linux.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.macos-windows.result) }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.11", "3.12", "3.13", "3.14", "3.15", "3.14t", "3.15t"]
+        full: ["${{ needs.scope.outputs.full }}"]
+        exclude:
+          - { full: "false", os: macos-latest }
+          - { full: "false", os: windows-latest }
+          - { full: "false", python: "3.12" }
+          - { full: "false", python: "3.13" }
+          - { full: "false", python: "3.14" }
+          - { full: "false", python: "3.14t" }
+          - { full: "false", python: "3.15t" }
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable

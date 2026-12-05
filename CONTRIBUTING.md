@@ -40,6 +40,8 @@ For anyone, person or agent, who changes chit: its code, tests, docs or scripts.
 
 Build, test and lint through `just` (`just` lists the recipes); each calls a script in `scripts/`, the same locally and in CI. `just check` before a change is done (about a minute); `just check rust` or `just test python` for one part; `just snapshots` and `just docs` after an intended change; `just setup` if a tool seems missing.
 
+On a pull request, CI runs `just check` on Linux, macOS and Windows, and a fast set of the Python package: the Linux x86-64 wheels, tested on the oldest and newest Python. Every platform's wheels, on every Python, run on `main`, and on a pull request that touches `crates/chit-py/`, `Cargo.lock` or the workflows; a maintainer can ask for them on any pull request with the `full-ci` label.
+
 - **If a script fails for its own reasons** (a missing tool, a wrong path), fix the script rather than work round it, and say what you changed.
 - **Never weaken a check to pass it.** Fix the code; loosening a check, or silencing a lint, is agreed first. An agreed exception is an `#[expect(lint, reason = "…")]` on the one item, never an `allow`: the reason says why, and the build fails once the lint no longer fires, so the exception goes when its cause does. Clippy enforces this (`allow_attributes` and `allow_attributes_without_reason` in `Cargo.toml`): an `allow`, or an exception without a reason, fails the build.
 - **Keep functions short enough to follow.** Clippy fails on one over 150 lines (`clippy.toml`): split it by step, each named for what it does, never crammed. Too many arguments is the same: group the ones that go together in a small struct with named fields (`Rect { x, y, w, h }`, not a tuple).

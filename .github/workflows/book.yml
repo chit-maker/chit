@@ -15,9 +15,11 @@ on:
 permissions:
   contents: read
 
+# Publishing to Pages runs one at a time and always finishes; a pull request's build has
+# its own group, and a new push to it cancels the last.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('book-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   MDBOOK: "0.5.4"
