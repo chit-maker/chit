@@ -1,0 +1,7 @@
+{-- Mistakes in a canvas: a height that isn't a length (the canvas is 10 mm), text outside a `draw`, a polygon with one point, an arc angle that isn't a number (the default is used), a rotation that isn't a right angle (the text is drawn flat). --}
+{canvas height=abc}
+Just some text
+{draw polygon points="5,5"}
+{draw arc x=60 y=5 r=4 from=abc}
+{draw text x=20 y=5 rotate=45 text=flat/}
+{/canvas}

@@ -1,0 +1,9 @@
+{-- Each size, for both kinds of key: GS ( L takes x and y, FS p one mode byte. --}
+{logo B2}
+{logo B2 size=2x1}
+{logo B2 1x2}
+{logo B2 2x}
+{logo 1}
+{logo 1 2x1}
+{logo 1 1x2}
+{logo 1 2x}

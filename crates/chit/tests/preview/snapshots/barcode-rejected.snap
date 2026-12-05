@@ -1,0 +1,34 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/barcode-rejected.bin
+---
+== notes
+warning[C046 preview-bad-data]: barcode not printed: ean13 needs 13 digits (or 12 without the check digit), not 5
+  --> byte 18
+  help: the printer prints nothing for data it rejects
+warning[C046 preview-bad-data]: barcode not printed: Code128 data must start with {A, {B or {C
+  --> byte 27
+  help: the printer prints nothing for data it rejects
+warning[C046 preview-bad-data]: barcode not printed: Codabar must start and end with A, B, C or D
+  --> byte 37
+  help: the printer prints nothing for data it rejects
+warning[C046 preview-bad-data]: barcode not printed: itf takes an even number of digits, not 3
+  --> byte 46
+  help: the printer prints nothing for data it rejects
+warning[C044 preview-not-drawn]: GS1-128 barcode drawn as a placeholder: the preview can't draw it
+  --> byte 53
+  help: the paper won't match this picture here
+== bytes
+ESC @ (reset)
+GS h 48 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+"Before"
+LF
+GS k 67 "49012" (barcode)
+GS k 73 "no set" (barcode)
+GS k 71 "12345" (barcode)
+GS k 70 "123" (barcode)
+GS k 74 "(01)12345678901231" (barcode)
+"After"
+LF

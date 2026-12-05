@@ -1,0 +1,35 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/preview-spacing.chit
+---
+== plan
+native raw 13 bytes (not understood by chit)
+native 中文........................................1.00 (the printer's own GB2312 characters)
+== problems
+hint[C023 raw-effects]: chit doesn't track what raw bytes do; settings they change may affect what follows
+  --> <chit>:2:1
+  |
+2 | {raw 1c 53 06 06 1c 26 d6 d0 ce c4 1c 2e 0a}
+  | ^
+== bytes
+FS S [06, 06] (kanji spacing)
+FS & (kanji mode on)
+double-byte "中文" (D6 D0 CE C4)
+FS . (kanji mode off)
+LF
+ESC 3 30 (line spacing)
+ESC a 0 (align)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+ESC E 0 (bold)
+ESC - 0 (underline)
+GS B 0 (inverse)
+ESC M 0 (font)
+FS ! 0x00 (kanji size 1x1)
+FS - 0 (kanji underline)
+GS ! 0x00 (size 1x1)
+double-byte "中文" (D6 D0 CE C4)
+FS . (kanji mode off)
+"........................................1.00"
+LF
+ESC 2 (default line spacing)

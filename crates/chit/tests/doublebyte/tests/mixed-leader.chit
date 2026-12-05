@@ -1,0 +1,6 @@
+{-- Chinese, Latin and prices on one line: each Chinese character is two
+    cells wide, so the leaders end the prices in one column --}
+牛肉定食{leader}12.50
+Tea 茶{leader}3.00
+日本酒 x2{leader}18.00
+{center}大米 Rice{/center}

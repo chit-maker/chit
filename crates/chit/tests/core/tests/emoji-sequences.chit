@@ -1,0 +1,8 @@
+{-- An emoji sequence prints as one picture two columns wide, like a single emoji: a ZWJ family, a flag, a keycap, a subdivision flag (tags), one with a skin tone. --}
+😀|
+👨‍👩‍👧|
+🇯🇵|
+1️⃣|
+🏴󠁧󠁢󠁥󠁮󠁧󠁿|
+👩🏽‍💻|
+xx|

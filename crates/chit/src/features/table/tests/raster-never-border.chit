@@ -1,0 +1,9 @@
+{-- With raster=never, a table border the printer has no characters for prints as `single`, with a `cannot-draw` warning at `border=`. --}
+{raster=never}
+{table border=rounded lines=cols}
+{row}{cell}Rounded{/cell}{cell}square{/cell}{/row}
+{/table}
+{table border=dashed}
+{row}{cell}Dashed{/cell}{cell}solid{/cell}{/row}
+{/table}
+{/raster}

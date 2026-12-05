@@ -1,0 +1,7 @@
+# Printer settings for the README example: an 80 mm printer, plus the repo's fonts.
+name = "readme"
+
+[fonts]
+jp = "../../fonts/NotoSansJP-Bold-subset.ttf"
+display = { regular = "../../fonts/ChitDisplay-Regular.ttf", bold = "../../fonts/ChitDisplay-Bold.ttf" }
+fallback = ["jp"]

@@ -1,0 +1,9 @@
+{-- A turn of 180 is one picture where upside-down mode would gain nothing or can't be used: under `raster=always`, with nothing in it the printer prints as text, in a box (the box is drawn), and turned on its side. A 180 inside a 180 is upright: drawn as the inner picture, turned by chit. --}
+{raster=always}{turn 180}Drawn by request{/turn}{/raster}
+{turn 180}{italic}All of it drawn{/italic}{/turn}
+{box}{turn 180}In a box{/turn}{/box}
+{turn 90}Sideways{/turn}
+{turn 180}
+Outer
+{turn 180}Inner, upright{/turn}
+{/turn}

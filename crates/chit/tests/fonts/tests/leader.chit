@@ -1,0 +1,4 @@
+{-- A leader between outline-font text fills the gap with the font's own dots, and the prices end at the right edge. --}
+{font=display}
+Flat white{leader}4.50
+Chai latte (oat){leader}5.00

@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/height-percent.chit
+---
+== plan
+raster picture 120x60 dots (images are always raster)
+== problems
+error[C004 bad-value]: a picture's height can't be a percentage (`50%`): it's left out, and the height follows the width
+  --> <chit>:2:26
+  |
+2 | {image width=10ch height=50% data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAA…
+  |                          ^
+  help: give it in `mm` or `dots`
+== bytes
+GS v 0 raster 120x60 dots, digest 802603ee

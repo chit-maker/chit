@@ -1,0 +1,5 @@
+{-- The room a leader's whole characters leave goes before them, so the dots reach the price, drawn or native. Drawn: a box whose width isn't a whole number of characters. Native: big dots, 24 wide, leave 12 dots, sent as a space before them. --}
+{box width=60%}
+Tea{leader}3.00
+{/box}
+Tea{big}{leader}{/big}3.00

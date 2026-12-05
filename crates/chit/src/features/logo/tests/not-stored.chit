@@ -1,0 +1,2 @@
+{-- A logo the settings mark `stored = false` is always drawn from its file. --}
+{center}{logo 2}{/center}

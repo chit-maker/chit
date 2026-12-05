@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/bare-stroke.chit
+---
+== plan
+raster picture 576x34 dots (solid rule is drawn)
+raster picture 576x30 dots (solid rule is drawn)
+raster picture 576x30 dots (solid rule is drawn)
+== problems
+warning[C074 bare-stroke]: `stroke=1` is 1 line (30 dots) thick; for dots write `stroke=1dot`
+  --> <chit>:2:14
+  |
+2 | {rule stroke=1}
+  |              ^
+warning[C074 bare-stroke]: `stroke=0.1` is 0.1 lines (3 dots) thick; for dots write `stroke=0.1dots`
+  --> <chit>:3:14
+  |
+3 | {rule stroke=0.1}
+  |              ^
+== bytes
+GS v 0 raster 576x94 dots, digest 49d16de0

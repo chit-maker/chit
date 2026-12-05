@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/upside-down-unset.chit
+---
+== plan
+raster picture 132x60 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+== problems
+== bytes
+GS v 0 raster 136x60 dots, digest 8f12e80f

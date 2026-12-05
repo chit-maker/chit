@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/examples/alignment.chit
+---
+== plan
+native Starts at the right
+native Centred
+native At the left
+raster ┌──────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │             In a box │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native A  justified  paragraph  under rtl runs from the
+native right, and its last line sits at the right
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 2 (align)
+"Starts at the right"
+LF
+ESC a 1 (align)
+"Centred"
+LF
+ESC a 0 (align)
+"At the left"
+LF
+ESC a 2 (align)
+GS v 0 raster 288x72 dots, digest 6e54fafc
+"A  justified  paragraph  under rtl runs from the"
+LF
+"right, and its last line sits at the right"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

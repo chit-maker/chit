@@ -1,0 +1,5 @@
+{-- A span wider than the table, or reaching past its last row, is cut to fit with a warning at the `span=`. The table keeps its two columns and two rows. --}
+{table 1|1 border=single lines=all}
+{row}{cell span=3}Wide{/cell}{/row}
+{row}{cell span=1x4}Tall{/cell}{cell}Last row{/cell}{/row}
+{/table}

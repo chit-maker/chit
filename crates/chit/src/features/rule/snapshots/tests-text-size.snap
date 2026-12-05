@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/text-size.chit
+---
+== plan
+native ────────────────────────────────────────────────
+native ************************************************
+raster picture 576x30 dots (dashed rule is drawn)
+native ════════════════════════════════════════════════
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"────────────────────────────────────────────────"
+LF
+"************************************************"
+LF
+GS v 0 raster 568x30 dots, digest 2ebc671b
+"════════════════════════════════════════════════"
+LF
+ESC 2 (default line spacing)

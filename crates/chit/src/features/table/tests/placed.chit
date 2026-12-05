@@ -1,0 +1,16 @@
+{-- A table narrower than the paper follows the line's alignment, and so do its cells: centred, right, and justify (which places it, and its cells, at the left). --}
+{center}
+{table 8ch|6ch border=single}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{/center}
+{right}
+{table 8ch|6ch border=single}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{/right}
+{justify}
+{table 8ch|6ch border=single}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{/justify}

@@ -1,0 +1,7 @@
+{center}{bold}HARBOUR ST CAR PARK{/bold}{/center}
+{rule char=-}
+Bay{leader char=" "}B12
+Entered{leader char=" "}{now format="%-I:%M %p"}
+Date{leader char=" "}{now format="%a %-d %b %Y"}
+{rule char=-}
+{center}Pay at the machine before you leave{/center}

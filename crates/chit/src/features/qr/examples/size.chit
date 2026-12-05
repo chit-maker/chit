@@ -1,0 +1,6 @@
+{qr https://example.com/order size=2}
+size=2
+{qr https://example.com/order size=4}
+size=4
+{qr https://example.com/order}
+size=6, the default

@@ -1,0 +1,9 @@
+{-- A centred line in a box or cell with an odd number of ch to spare stays on the character grid, the extra ch on its right, so it prints native: a 50% rule (10 of 21ch) and a word, in a box and a table cell 21ch wide. --}
+{box width=25}
+{center}{rule width=50%}{/center}
+{center}Centred{/center}
+{/box}
+{table 1|1 border=single lines=all}
+{row}{cell center}{rule width=50%}
+Centred{/cell}{cell}x{/cell}{/row}
+{/table}

@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/bad-align.chit
+---
+== plan
+native a                        b
+== problems
+error[C004 bad-value]: `sideways` is not a value for `align` (allowed: left, center, right, justify)
+  --> <chit>:2:14
+  |
+2 | {table align=left|sideways}
+  |              ^
+== bytes
+ESC 3 30 (line spacing)
+"a                        b"
+LF
+ESC 2 (default line spacing)

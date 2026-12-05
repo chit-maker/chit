@@ -1,0 +1,3 @@
+{-- Under blanklines=ignore a box still keeps the empty lines its trailing {br}s make. --}
+{blanklines=ignore}
+{box}Signed{br}{br}{/box}

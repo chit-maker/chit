@@ -1,0 +1,5 @@
+{-- A path needs two points; a brace can't face along itself. --}
+{canvas height=10mm}
+  {draw path points="4,4"}
+  {draw brace x1=2 y1=2 x2=2 y2=9 side=down}
+{/canvas}

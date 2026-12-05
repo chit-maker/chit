@@ -1,0 +1,5 @@
+{-- Without a cutter, a cut (full or partial) feeds the last line to the tear bar instead. --}
+First receipt
+{cut}
+Second receipt
+{cut partial}

@@ -1,0 +1,9 @@
+{-- A leader fills the box or cell it's in, and the line a macro's text leaves. --}
+{box width=24}
+Tea{leader}3.00
+{/box}
+{table 1|1 border=single lines=cols}
+{row}{cell}Tea{leader}3{/cell}{cell}Notes{/cell}{/row}
+{/table}
+{def item name price}{$name}{leader}{$price}{/def}
+{item name=Scone price=4.00/}

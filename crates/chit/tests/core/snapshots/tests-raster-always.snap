@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/raster-always.chit
+---
+== plan
+raster Drawn line (raster=always)
+native Text line
+== problems
+== bytes
+GS v 0 raster 120x30 dots, digest 4edc9c61
+ESC 3 30 (line spacing)
+"Text line"
+LF
+ESC 2 (default line spacing)

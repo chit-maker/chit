@@ -1,0 +1,4 @@
+{-- Text is read as NFC: `e` + U+0301 prints as `é`, natively, the same as a written `é`, even mixed on one line. --}
+Café
+Café
+Café and café, déjà vu

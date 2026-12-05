@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/drawn-and-native.chit
+---
+== plan
+native Native line
+raster Name: [__________________________________] under (a field is a drawn box)
+native Native line
+raster Tall [_________________________________________] (a field is a drawn box)
+native Native line
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Native line"
+LF
+GS v 0 raster 576x51 dots, digest 779b4672
+"Native line"
+LF
+GS v 0 raster 576x60 dots, digest c30d80a4
+"Native line"
+LF
+ESC 2 (default line spacing)

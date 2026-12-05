@@ -1,0 +1,13 @@
+{-- On a printer that never steps less than 27 dots, native box-drawing lines would not join, so chit draws them: a box and a table with lines, as pictures that join, and no warning. --}
+Before
+┌──┐
+│ok│
+└──┘
+{box}
+In a box
+{/box}
+{table auto|auto border=single lines=all}
+{row}{cell}Tea{/cell}{cell}3.00{/cell}{/row}
+{row}{cell}Cake{/cell}{cell}4.50{/cell}{/row}
+{/table}
+After

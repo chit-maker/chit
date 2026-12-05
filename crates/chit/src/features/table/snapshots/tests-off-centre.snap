@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/off-centre.chit
+---
+== plan
+raster picture 576x48 dots (table with a middle cell that can't be centred in whole lines)
+native     │ One
+native Mid │ Two
+native     │ Three
+== problems
+== bytes
+GS v 0 raster 112x48 dots, digest 60ab212a
+ESC 3 24 (line spacing)
+"    │ One"
+LF
+"Mid │ Two"
+LF
+"    │ Three"
+LF
+ESC 2 (default line spacing)

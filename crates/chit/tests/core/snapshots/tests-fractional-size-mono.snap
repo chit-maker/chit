@@ -1,0 +1,26 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/fractional-size-mono.chit
+---
+== plan
+native Corner Cafe
+native 12 Hill Street
+native plain
+== problems
+warning[C082 inexact]: size `2.4x` needs an outline font: this font prints only whole sizes, so it prints at `2x`
+  --> <chit>:2:1
+  |
+2 | {size=2.4x}Corner Cafe{/size}
+  | ^
+  help: use a font from the printer settings' `[fonts]` for a fractional size, or a whole size like `2x`
+== bytes
+ESC 3 30 (line spacing)
+GS ! 0x11 (size 2x2)
+"Corner Cafe"
+LF
+GS ! 0x00 (size 1x1)
+"12 Hill Street"
+LF
+"plain"
+LF
+ESC 2 (default line spacing)

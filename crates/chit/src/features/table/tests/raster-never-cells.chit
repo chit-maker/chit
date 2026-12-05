@@ -1,0 +1,7 @@
+{-- With raster=never, a cell's fill, turn and layers are left out and a QR code in a cell is too, each with a `cannot-draw` warning where it was written; the table prints as text. --}
+{raster=never}
+{table border=single lines=all}
+{row}{cell fill=grey25}Filled{/cell}{cell rotate=90}Turned{/cell}{/row}
+{row}{cell}{behind}{draw circle x=50% y=50% r=3mm}{/behind}Layer{/cell}{cell}{qr}https://example.com{/qr}{/cell}{/row}
+{/table}
+{/raster}

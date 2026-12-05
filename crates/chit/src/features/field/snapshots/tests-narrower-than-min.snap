@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/narrower-than-min.chit
+---
+== plan
+raster picture 84x93 dots (box containing a field)
+raster picture 84x117 dots (box containing a field)
+== problems
+== bytes
+GS v 0 raster 80x210 dots, digest f7233931

@@ -1,0 +1,32 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/examples/glance.chit
+---
+== plan
+native Corner Cafe
+raster picture 320x267 dots (images are always raster)
+native Coffee of the week
+native Huila, Colombia · $5.20
+== problems
+hint[C056 realtime-in-picture]: this picture's data would hold a printer command (DLE EOT 0: asks for the printer's status): 8 dots cleared to break it
+  --> <chit>:3:1
+  |
+3 | {image cup.png width=40mm}
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a picture's data; the preview shows the dots as sent
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"Corner Cafe"
+LF
+GS v 0 raster 288x267 dots, digest e19ba5be
+GS ! 0x00 (size 1x1)
+"Coffee of the week"
+LF
+ESC E 0 (bold)
+"Huila, Colombia · $5.20"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

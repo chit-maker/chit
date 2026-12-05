@@ -1,0 +1,2 @@
+{-- The line so far is printed before the bytes, so they land at the start of a line. --}
+Before{raw 07}after

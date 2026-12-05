@@ -1,0 +1,9 @@
+{-- Direction marks steer the order and print nothing. An RLM after the `!` keeps it with the Hebrew word, at its left; an RLM first makes the line right to left; isolates (LRI…PDI, FSI…PDI) keep an English code and its number together in a Hebrew line; an RLE…PDF embedding turns its Hebrew words in an English line; a line of only marks prints nothing. --}
+Say שלום!
+Say שלום!‏
+‏Total 12.50
+קוד ההזמנה ⁦AB-12 x2⁩ מוכן
+שם: ⁨Jordan Example⁩ תודה
+Note: ‫שלום עולם‬ ok
+‎‏
+end

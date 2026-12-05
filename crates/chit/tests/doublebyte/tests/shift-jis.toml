@@ -1,0 +1,9 @@
+name = "shift-jis"
+double_byte = "shift_jis"
+
+[codepages]
+cp437 = 0
+
+[fonts]
+jp = "../../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["jp"]

@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/sent-right.chit
+---
+== plan
+raster picture 24x12 dots (images are always raster)
+native Between
+raster picture 24x12 dots (images are always raster)
+== problems
+== bytes
+ESC a 2 (align)
+GS v 0 raster 24x12 dots, digest e7c3c336
+ESC 3 30 (line spacing)
+ESC a 0 (align)
+"Between"
+LF
+GS v 0 raster 24x12 dots, digest e7c3c336
+ESC 2 (default line spacing)

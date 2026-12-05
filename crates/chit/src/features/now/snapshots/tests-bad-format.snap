@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/now/tests/bad-format.chit
+---
+== plan
+native Printed  today
+== problems
+error[C004 bad-value]: `%Q` isn't a valid strftime format
+  --> <chit>:2:21
+  |
+2 | Printed {now format="%Q"} today
+  |                     ^
+== bytes
+ESC 3 30 (line spacing)
+"Printed  today"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,5 @@
+{-- `fill=black` prints the cell's text white, bold and big text, an icon and an emoji too, as in a box with `fill=black`. --}
+{table auto|1 border=single lines=cols}
+{row}{cell fill=black}{bold}PAID{/bold}{/cell}{cell}Order 42{/cell}{/row}
+{row}{cell fill=black}{icon star} 🍕{/cell}{cell}{big}Pizza{/big}{/cell}{/row}
+{/table}

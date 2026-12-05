@@ -1,0 +1,6 @@
+name = "gbk"
+double_byte = "gbk"
+
+[fonts]
+jp = "../../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["jp"]

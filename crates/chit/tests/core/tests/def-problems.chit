@@ -1,0 +1,7 @@
+{-- Problems in definitions: a `def` with no name is an error; a style that refers to itself, directly or through another, is reported where it's used and adds no modes; the text still prints. --}
+{def size=2x/}
+{def loud loud bold/}
+{def ping pong/}
+{def pong ping/}
+{loud}Loud{/loud}
+{ping}Ping{/ping}

@@ -1,0 +1,43 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/size-limits.chit
+---
+== plan
+native QR code
+native QR code
+native QR code
+== problems
+warning[C004 bad-value]: `size=0` is out of range: it's taken as 1
+  --> <chit>:2:15
+  |
+2 | {qr CHIT size=0}
+  |               ^
+  help: use 1-16
+warning[C004 bad-value]: `size=20` is out of range: it's taken as 16
+  --> <chit>:3:15
+  |
+3 | {qr CHIT size=20}
+  |               ^
+  help: use 1-16
+warning[C004 bad-value]: `size=300` is out of range: it's taken as 16
+  --> <chit>:4:15
+  |
+4 | {qr CHIT size=300}
+  |               ^
+  help: use 1-16
+== bytes
+ESC 3 30 (line spacing)
+GS ( k QR model 2
+GS ( k QR module 1
+GS ( k QR level 49
+GS ( k QR store "CHIT"
+GS ( k QR print
+LF
+GS ( k QR module 16
+GS ( k QR store "CHIT"
+GS ( k QR print
+LF
+GS ( k QR store "CHIT"
+GS ( k QR print
+LF
+ESC 2 (default line spacing)

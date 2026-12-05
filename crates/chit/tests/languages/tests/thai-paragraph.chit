@@ -1,0 +1,14 @@
+{-- A longer Thai paragraph, with Thai's spaces between phrases, numbers, English and a price, in boxes narrower than a phrase: wrapped, justified, and with wrap off (each source line breaks on its own). Thai writes no spaces between words, so where a line may break inside a phrase is the point. --}
+{box width=24}
+{wrap}
+ขอบคุณที่ใช้บริการร้านอาหารของเรา กรุณาเก็บใบเสร็จนี้ไว้เป็นหลักฐาน สินค้าที่ซื้อแล้วไม่รับเปลี่ยนหรือคืน ยกเว้นสินค้ามีตำหนิจากทางร้าน ราคานี้รวมภาษีมูลค่าเพิ่มเจ็ดเปอร์เซ็นต์แล้ว
+
+ข้าวผัดกุ้ง 2 จาน ราคา 120 บาท ชำระด้วยบัตรเครดิต VISA ลงท้าย 1234 (สมาชิกได้รับส่วนลด 10%)
+
+{justify}ขอบคุณที่ใช้บริการร้านอาหารของเรา กรุณาเก็บใบเสร็จนี้ไว้เป็นหลักฐาน สินค้าที่ซื้อแล้วไม่รับเปลี่ยนหรือคืน{/justify}
+{/wrap}
+{/box}
+{box width=20}
+ขอบคุณที่ใช้บริการร้านอาหารของเรา
+กรุณาเก็บใบเสร็จนี้ไว้เป็นหลักฐาน
+{/box}

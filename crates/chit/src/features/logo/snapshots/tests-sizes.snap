@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/tests/sizes.chit
+---
+== plan
+native stored logo B2
+native stored logo B2
+native stored logo B2
+native stored logo B2
+native stored logo 1
+native stored logo 1
+native stored logo 1
+native stored logo 1
+== problems
+== bytes
+GS ( L print NV graphics "B2" 1x1
+GS ( L print NV graphics "B2" 2x1
+GS ( L print NV graphics "B2" 1x2
+GS ( L print NV graphics "B2" 2x2
+FS p 1 0 (print NV image 1)
+FS p 1 1 (print NV image 1)
+FS p 1 2 (print NV image 1)
+FS p 1 3 (print NV image 1)

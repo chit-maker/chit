@@ -1,0 +1,7 @@
+{-- Auto columns that don't fit narrow down to their longest word, and no further: in English that's the longest run between spaces; in Thai and Japanese, with no spaces, it's where a line may break. --}
+{table}
+{row}{cell}Ham and cheese toastie on sourdough with tomato{/cell}{cell}ขอบคุณที่ใช้บริการร้านอาหารของเรา{/cell}{cell}12.50{/cell}{/row}
+{/table}
+{table}
+{row}{cell}Ham and cheese toastie on sourdough with tomato{/cell}{cell}ありがとうございました。またおまちしております。{/cell}{cell}12.50{/cell}{/row}
+{/table}

@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/fractional-canvas.chit
+---
+== plan
+raster picture 576x192 dots (canvas)
+== problems
+== bytes
+GS v 0 raster 576x192 dots, digest 3ea32a2e

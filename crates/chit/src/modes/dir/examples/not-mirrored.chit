@@ -1,0 +1,6 @@
+{dir=rtl}
+{box title=Order pad=0,1,0,6 width=30}Table 4{/box}
+{table 1|auto border=single lines=cols}
+{row}{cell pad=0,0,0,4}Item{/cell}{cell}Price{/cell}{/row}
+{/table}
+{/dir}

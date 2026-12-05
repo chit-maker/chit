@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/cut/tests/feed-distance.chit
+---
+== plan
+native Receipt
+native cut
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Receipt"
+LF
+GS V 65 80 (cut)
+ESC 2 (default line spacing)

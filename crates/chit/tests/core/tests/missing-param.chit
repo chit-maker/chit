@@ -1,0 +1,2 @@
+{params name}
+Hello {$name} and {$nobody}

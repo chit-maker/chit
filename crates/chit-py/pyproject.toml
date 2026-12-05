@@ -1,0 +1,90 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+# `chit` is taken; the package is still imported as `import chit`.
+name = "chit-maker"
+description = "Plain text in, beautiful receipts out. Written by you or your agent, for ESC/POS thermal receipt printers."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dynamic = ["version"]
+keywords = [
+    "escpos",
+    "esc/pos",
+    "esc-pos",
+    "pos",
+    "point of sale",
+    "thermal printer",
+    "receipt printer",
+    "receipt",
+    "printer",
+    "epson",
+    "preview",
+    "agents",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Environment :: Console",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Free Threading :: 2 - Beta",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Operating System :: OS Independent",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Printing",
+    "Topic :: Office/Business :: Financial :: Point-Of-Sale",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/chit-maker/chit"
+Issues = "https://github.com/chit-maker/chit/issues"
+Documentation = "https://chit-maker.github.io/chit/"
+
+[project.optional-dependencies]
+# `Output.image()` gives a PIL image.
+pillow = ["pillow"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pillow"]
+
+[tool.uv]
+# `uv run` and `uv sync` rebuild the package when the Rust changes.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "src/**/*.rs" },
+    { file = "../chit/Cargo.toml" },
+    { file = "../chit/src/**/*" },
+    { file = "../../Cargo.lock" },
+]
+
+[tool.maturin]
+# python/chit/ is the package; the Rust module is chit._chit inside it.
+python-source = "python"
+module-name = "chit._chit"
+features = ["pyo3/extension-module"]
+strip = true
+# The engine's tests and snapshots aren't needed to build it.
+exclude = [
+    { path = "**/chit/tests/**/*", format = "sdist" },
+    { path = "**/chit/src/features/*/snapshots/**/*", format = "sdist" },
+    { path = "**/chit/src/modes/*/snapshots/**/*", format = "sdist" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120

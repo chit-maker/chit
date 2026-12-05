@@ -1,0 +1,4 @@
+{-- A style macro written on a block becomes its modes inside the block only: `{box heading}` is centred, bold and big inside, and the text after the box is plain. --}
+{def heading center bold big/}
+{box heading}Corner Cafe{/box}
+After the box

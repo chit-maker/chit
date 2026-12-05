@@ -1,0 +1,7 @@
+{-- A `25%|1` table in a turn without a length: measured, the table is wide enough that the `1` column, 75% of it, fits its longest line, so nothing wraps and the turn is as long as that line needs. --}
+{turn 90}
+{table 25%|1 border=single lines=cols}
+{row}{cell}Gate 3{/cell}{cell}ARRIVALS · WELCOME TO PORT EXAMPLE{/cell}{/row}
+{row}{cell}EX 417{/cell}{cell}Thu 4 Dec 2026 · Flight EX 417 · Gate 3{/cell}{/row}
+{/table}
+{/turn}

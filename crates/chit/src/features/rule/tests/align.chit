@@ -1,0 +1,5 @@
+{-- A shorter rule follows the current alignment unless `align=` says otherwise; under `justify` it sits left. --}
+{rule dashed width=50% align=right}
+{right}{rule dotted width=30%}{/right}
+{justify}{rule char=* width=10ch}{/justify}
+{center}{rule width=50% align=left}{/center}

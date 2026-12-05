@@ -1,0 +1,3 @@
+# This printer's CP437 has € where the standard has ₧.
+[codepages]
+cp437 = { page = 0, changes = { 0x9E = "€" } }

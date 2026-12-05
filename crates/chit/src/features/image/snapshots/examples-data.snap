@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/examples/data.chit
+---
+== plan
+raster picture 96x96 dots (images are always raster)
+native A star, embedded as base64 and scaled to 8ch (96
+native dots)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 80x96 dots, digest 3b0cc5fc
+ESC 3 30 (line spacing)
+"A star, embedded as base64 and scaled to 8ch (96"
+LF
+"dots)"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

@@ -1,0 +1,2 @@
+name = "barcode text turns alone"
+quirks = ["barcode_text_turns_alone"]

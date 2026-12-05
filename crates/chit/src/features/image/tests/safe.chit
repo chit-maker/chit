@@ -1,0 +1,5 @@
+{-- Under `--safe` nothing is read: a file is `files-disabled`, a URL `urls-disabled`, and a `$param` naming either is refused before that. Each points at what was written and says which switch allows it. --}
+{params pic=drawer-kick.png}
+{image drawer-kick.png}
+{image https://example.com/logo.png}
+{image $pic}

@@ -1,0 +1,58 @@
+{-- A printer defines at most 95 characters. Icons past that, here the third
+    line's (100 cells in all), are drawn as raster; an icon already defined
+    stays native, as in the last line. Each icon here is a bar at its own
+    height and posts at their own places, so no two cells are alike. --}
+{def icon.b0}{draw rect x=0 y=0dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b1}{draw rect x=0 y=1dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b2}{draw rect x=0 y=2dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b3}{draw rect x=0 y=3dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b4}{draw rect x=0 y=4dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b5}{draw rect x=0 y=5dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b6}{draw rect x=0 y=6dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b7}{draw rect x=0 y=7dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b8}{draw rect x=0 y=8dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b9}{draw rect x=0 y=9dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b10}{draw rect x=0 y=10dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b11}{draw rect x=0 y=11dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b12}{draw rect x=0 y=12dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b13}{draw rect x=0 y=13dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b14}{draw rect x=0 y=14dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b15}{draw rect x=0 y=15dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b16}{draw rect x=0 y=16dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b17}{draw rect x=0 y=17dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b18}{draw rect x=0 y=18dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b19}{draw rect x=0 y=19dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b20}{draw rect x=0 y=20dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b21}{draw rect x=0 y=21dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b22}{draw rect x=0 y=22dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b23}{draw rect x=0 y=23dots w=24dots h=1dots fill=black}{draw rect x=2dots y=0 w=1dots h=24dots fill=black}{draw rect x=16dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b24}{draw rect x=0 y=0dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b25}{draw rect x=0 y=1dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b26}{draw rect x=0 y=2dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b27}{draw rect x=0 y=3dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b28}{draw rect x=0 y=4dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b29}{draw rect x=0 y=5dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b30}{draw rect x=0 y=6dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b31}{draw rect x=0 y=7dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b32}{draw rect x=0 y=8dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b33}{draw rect x=0 y=9dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b34}{draw rect x=0 y=10dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b35}{draw rect x=0 y=11dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b36}{draw rect x=0 y=12dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b37}{draw rect x=0 y=13dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b38}{draw rect x=0 y=14dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b39}{draw rect x=0 y=15dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b40}{draw rect x=0 y=16dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b41}{draw rect x=0 y=17dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b42}{draw rect x=0 y=18dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b43}{draw rect x=0 y=19dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b44}{draw rect x=0 y=20dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b45}{draw rect x=0 y=21dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b46}{draw rect x=0 y=22dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b47}{draw rect x=0 y=23dots w=24dots h=1dots fill=black}{draw rect x=5dots y=0 w=1dots h=24dots fill=black}{draw rect x=19dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b48}{draw rect x=0 y=0dots w=24dots h=1dots fill=black}{draw rect x=8dots y=0 w=1dots h=24dots fill=black}{draw rect x=22dots y=0 w=1dots h=24dots fill=black}{/def}
+{def icon.b49}{draw rect x=0 y=1dots w=24dots h=1dots fill=black}{draw rect x=8dots y=0 w=1dots h=24dots fill=black}{draw rect x=22dots y=0 w=1dots h=24dots fill=black}{/def}
+{icon b0}{icon b1}{icon b2}{icon b3}{icon b4}{icon b5}{icon b6}{icon b7}{icon b8}{icon b9}{icon b10}{icon b11}{icon b12}{icon b13}{icon b14}{icon b15}{icon b16}{icon b17}{icon b18}{icon b19}
+{icon b20}{icon b21}{icon b22}{icon b23}{icon b24}{icon b25}{icon b26}{icon b27}{icon b28}{icon b29}{icon b30}{icon b31}{icon b32}{icon b33}{icon b34}{icon b35}{icon b36}{icon b37}{icon b38}{icon b39}
+{icon b40}{icon b41}{icon b42}{icon b43}{icon b44}{icon b45}{icon b46}{icon b47}{icon b48}{icon b49}
+{icon b0}{icon b1}

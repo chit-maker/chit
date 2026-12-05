@@ -1,0 +1,9 @@
+{-- A space between two words drawn from the same font is that font's own: Hebrew, Arabic, Hindi and Thai (whose spaces come between phrases) are set as their fonts set them. A space next to `mono` text keeps `mono`'s 12 dots, so "Hebrew עברית" has a 12-dot gap; so does a table cell, measured round its words. --}
+תודה רבה על הקנייה שלכם
+شكرا جزيلا على زيارتكم
+आपका बहुत बहुत धन्यवाद
+ขอบคุณครับ ยินดีต้อนรับ แล้วพบกันใหม่
+Hebrew עברית
+{table auto|1 border=single lines=cols}
+  {row}{cell}תודה רבה{/cell}{cell}Thank you{/cell}{/row}
+{/table}

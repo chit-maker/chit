@@ -1,0 +1,10 @@
+{def stamp text}
+  {draw rect x=30% y=15% w=40% h=70% corner=2 stroke=4dots}
+  {draw text x=50% y=50% align=center size=2x bold text=$text/}
+{/def}
+
+{box title=Invoice front="stamp text=PAID"}
+Flat white{leader}4.50
+Banana bread{leader}5.20
+TOTAL{leader}9.70
+{/box}

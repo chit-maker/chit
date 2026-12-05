@@ -1,0 +1,6 @@
+# The repo's fonts (see fonts/README.md), so text and icons can be drawn
+# at fractional sizes.
+name = "fonts"
+
+[fonts]
+display = { regular = "../../../../../../fonts/ChitDisplay-Regular.ttf", bold = "../../../../../../fonts/ChitDisplay-Bold.ttf" }

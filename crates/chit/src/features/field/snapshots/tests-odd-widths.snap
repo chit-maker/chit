@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/odd-widths.chit
+---
+== plan
+raster [______________________________________________] (a field is a drawn box)
+== problems
+warning[C080 does-nothing]: a field with no width prints nothing
+  --> <chit>:2:14
+  |
+2 | {field width=0}
+  |              ^
+  help: give it a width like `10ch`, or leave `width=` off to fill the line
+warning[C080 does-nothing]: a field with no width prints nothing
+  --> <chit>:3:14
+  |
+3 | {field width=-3ch}
+  |              ^
+  help: give it a width like `10ch`, or leave `width=` off to fill the line
+warning[C008 does-not-fit]: `width=200%` is wider than the space here: the field is shortened to fit
+  --> <chit>:4:14
+  |
+4 | {field width=200%}
+  |              ^
+  help: use `width=100%` for the full width
+== bytes
+GS v 0 raster 576x51 dots, digest 8e79429a

@@ -1,0 +1,21 @@
+{-- A stepped outline in every border style, with no lines inside: the corners match the style, and where it steps in, the corner is the style's too; `rounded` rounds only the outside corners, and the step's stays square. --}
+{table 1|auto border=single}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=double}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=thick}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=rounded}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=dashed}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}

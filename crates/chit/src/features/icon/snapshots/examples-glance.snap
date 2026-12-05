@@ -1,0 +1,52 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/examples/glance.chit
+---
+== plan
+native Corner Cafe
+native ▣ Ready at 7:20pm (icons as defined characters)
+native ▣ 12 Smith St, Darwin (icons as defined characters)
+native ▣ 08 8900 1234 (icons as defined characters)
+native ▣ Oat milk  ▣ Extra hot (icons as defined characters)
+raster picture 576x30 dots (rule with an icon)
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ▣ 9 stamps and the next coffee is free      │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+ESC & 3 117 126 (define characters 117 to 126, 3 bytes tall, digest 560b7f0d)
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"Corner Cafe"
+LF
+ESC a 0 (align)
+ESC % 1 (user characters on)
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+defined characters 117 118
+ESC % 0 (user characters off)
+" Ready at 7:20pm"
+LF
+ESC % 1 (user characters on)
+defined characters 119 120
+ESC % 0 (user characters off)
+" 12 Smith St, Darwin"
+LF
+ESC % 1 (user characters on)
+defined characters 121 122
+ESC % 0 (user characters off)
+" 08 8900 1234"
+LF
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" Oat milk  "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Extra hot"
+LF
+GS v 0 raster 576x102 dots, digest 5a5d2edb
+ESC 2 (default line spacing)

@@ -1,0 +1,69 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/hyphenate-narrow.chit
+---
+== plan
+native ┌──────────┐
+native │ Accommo- │
+native │ dation   │
+native │ provided │
+native │ interna- │
+native │ tionally │
+native └──────────┘
+native ┌──────┐
+native │ Acco │
+native │ mmod │
+native │ atio │
+native │ n    │
+native └──────┘
+native ┌──────────────────┐
+native │ Hospitality   is │
+native │ extraordinarily  │
+native │ important here   │
+native └──────────────────┘
+== problems
+hint[C008 does-not-fit]: `Accommodation` doesn't fit the line, so it's broken between letters
+  --> <chit>:4:14
+  |
+4 | {box width=8}Accommodation{/box}
+  |              ^
+  help: the line is too narrow to hyphenate it: widen it, or use a smaller font
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────┐"
+LF
+"│ Accommo- │"
+LF
+"│ dation   │"
+LF
+"│ provided │"
+LF
+"│ interna- │"
+LF
+"│ tionally │"
+LF
+"└──────────┘"
+LF
+"┌──────┐"
+LF
+"│ Acco │"
+LF
+"│ mmod │"
+LF
+"│ atio │"
+LF
+"│ n    │"
+LF
+"└──────┘"
+LF
+"┌──────────────────┐"
+LF
+"│ Hospitality   is │"
+LF
+"│ extraordinarily  │"
+LF
+"│ important here   │"
+LF
+"└──────────────────┘"
+LF
+ESC 2 (default line spacing)

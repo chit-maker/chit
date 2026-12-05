@@ -1,0 +1,13 @@
+{-- A pattern's characters sit on a grid counted from the left edge of the space, so they fall in the same columns on every line, whatever the length of the text before: on the paper, in a box and in a table cell. --}
+Tea{leader char=". "}3.00
+Flat white{leader char=". "}4.50
+Toastie{leader char=-=}9.50
+Banana bread{leader char=-=}5.20
+{box}
+Tea{leader char=". "}3.00
+Cake{leader char=". "}5.50
+{/box}
+{table 1|1}
+{row}{cell}x{/cell}{cell}Tea{leader char=". "}3{/cell}{/row}
+{row}{cell}x{/cell}{cell}Cake{leader char=". "}5{/cell}{/row}
+{/table}

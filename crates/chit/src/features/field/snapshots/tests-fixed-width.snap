@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/fixed-width.chit
+---
+== plan
+raster Seat [____] Row [_] please (a field is a drawn box)
+raster Initials [__________] (a field is a drawn box)
+raster A sentence with a [________] in the middle of (a field is a drawn box)
+native it, which wraps like any word would.
+== problems
+== bytes
+GS v 0 raster 544x153 dots, digest 25c5f5a3
+ESC 3 30 (line spacing)
+"it, which wraps like any word would."
+LF
+ESC 2 (default line spacing)

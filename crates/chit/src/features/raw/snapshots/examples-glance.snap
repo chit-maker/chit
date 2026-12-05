@@ -1,0 +1,37 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/raw/examples/glance.chit
+---
+== plan
+native CORNER CAFE
+native 2 Flat white................................9.00
+native 1 Banana bread..............................6.50
+native CASH.......................................20.00
+native CHANGE......................................4.50
+native raw 5 bytes (a command that changes no print settings)
+native raw 4 bytes (a command that changes no print settings)
+native Thank you!
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"CORNER CAFE"
+LF
+ESC E 0 (bold)
+"2 Flat white................................9.00"
+LF
+"1 Banana bread..............................6.50"
+LF
+ESC E 1 (bold)
+"CASH.......................................20.00"
+LF
+ESC E 0 (bold)
+"CHANGE......................................4.50"
+LF
+ESC p [00, 19, FA] (drawer kick)
+ESC B [02, 01] (buzzer)
+"Thank you!"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

@@ -1,0 +1,6 @@
+{-- Bytes that change no print settings are quiet: a beep, the cash drawer, a status request and BEL get no hint, and nothing is sent again after them. --}
+{bold}Paid{/bold}
+{raw 1b 42 02 01}
+{raw 1b 70 00 19 fa}
+{raw 10 04 01 07}
+{bold}Thank you{/bold}

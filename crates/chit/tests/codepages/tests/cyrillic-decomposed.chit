@@ -1,0 +1,2 @@
+{-- Decomposed Cyrillic `и` + U+0306 is read as `й`, which prints natively from CP866. --}
+й й Й

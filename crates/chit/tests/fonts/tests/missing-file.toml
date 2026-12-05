@@ -1,0 +1,7 @@
+# For missing-file.chit: a font whose file isn't there, and a fallback
+# naming a font that isn't configured.
+name = "fonts"
+
+[fonts]
+display = "../../../../fonts/NoSuchFont.ttf"
+fallback = ["display", "jpn"]

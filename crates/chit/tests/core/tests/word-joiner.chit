@@ -1,0 +1,7 @@
+{-- A word joiner (U+2060) takes no room and keeps a line from breaking next to it: after a hyphen with `hyphenate` on, or between letters of a long word. --}
+{wrap hyphenate}
+Some words and then the very long well-known-compound
+
+Some words and then the very long well-known⁠-⁠compound
+{/wrap}
+abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuv⁠wxyz

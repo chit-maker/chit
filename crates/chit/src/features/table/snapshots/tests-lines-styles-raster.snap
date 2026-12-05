@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/lines-styles-raster.chit
+---
+== plan
+raster picture 576x168 dots (table with a filled cell)
+raster picture 576x168 dots (table with a filled cell)
+raster picture 576x168 dots (table with a filled cell)
+raster picture 576x168 dots (table with a filled cell)
+raster picture 576x168 dots (table with a filled cell)
+== problems
+== bytes
+GS v 0 raster 576x840 dots, digest 3512edbe

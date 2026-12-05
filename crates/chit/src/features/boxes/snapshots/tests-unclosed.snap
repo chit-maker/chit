@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/unclosed.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Never closed                                 │
+native └──────────────────────────────────────────────┘
+== problems
+error[C002 unclosed-tag]: `box` is never closed
+  --> <chit>:1:1
+  |
+1 | {box}
+  | ^
+  help: add `{/box}` where it should end
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Never closed                                 │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/realtime.chit
+---
+== plan
+native barcode
+== problems
+error[C057 realtime-in-code]: the barcode's data holds a printer command (DLE DC4 1: opens the cash drawer): it's left out
+  --> <chit>:4:1
+  |
+4 | {barcode $kick text=none}
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a barcode's data: take the control characters out
+== bytes
+ESC 3 30 (line spacing)
+GS h 60 (bar height)
+GS w 2 (bar width)
+GS H 0 (bar text)
+GS k 73 "{C121616{B04{C2016{B05" (barcode)
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,3 @@
+{-- valign=middle centres a cell's printed letters against a taller picture beside it, as a checkbox list needs. --}
+{row 4ch|1}{cell}{box pad=0 width=3ch fill=black}{/box}{/cell}{cell valign=middle}News headlines{/cell}{/row}
+{row 4ch|1}{cell}{box pad=0 width=3ch}{/box}{/cell}{cell valign=middle}My calendar{/cell}{/row}

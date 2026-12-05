@@ -1,0 +1,5 @@
+{-- Keys that can't be logos, a missing key, and a size the printer can't do. --}
+{logo ABC}
+{logo 300}
+{logo}
+{logo A1 size=3x}

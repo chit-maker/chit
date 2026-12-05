@@ -1,0 +1,3 @@
+{-- Definitions only, for import-only. --}
+{def shout bold big/}
+{def whisper small/}

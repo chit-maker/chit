@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/valign-middle-drawn.chit
+---
+== plan
+raster picture 144x76 dots (table with a filled cell)
+raster picture 576x192 dots (table with text taller than a line)
+== problems
+== bytes
+GS v 0 raster 576x268 dots, digest 64e80596

@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/red.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+"black "
+ESC r [01] (print colour)
+"red"
+ESC r [00] (print colour)
+" black"
+LF
+GS ( [4E, 02, 00, 30, 32] (character colour)
+"GS ( N red"
+GS ( [4E, 02, 00, 30, 31] (character colour)
+" black"
+LF
+GS 8 [4C, 0A, 01, 00, 00, 30, 70, 30, 01, 01, 31, 40, 00, 20, 00, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF, FF] (graphics)
+GS 8 [4C, 0A, 01, 00, 00, 30, 70, 30, 01, 01, 32, 40, 00, 20, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, FF, FF, FF, FF, FF, FF, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00] (graphics)
+GS ( [4C, 02, 00, 30, 32] (graphics)

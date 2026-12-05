@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/include-nested.chit
+---
+== plan
+native Outer part
+native Inner part, found beside outer.chit
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Outer part"
+LF
+"Inner part, found beside outer.chit"
+LF
+ESC 2 (default line spacing)

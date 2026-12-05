@@ -1,0 +1,7 @@
+{-- Bytes chit doesn't know get a hint, and the settings in force are sent again after them; a cut-short beep is unknown too. --}
+{bold}
+Before
+{raw 1b 21 08}
+After
+{raw 1b 42 02}
+{/bold}

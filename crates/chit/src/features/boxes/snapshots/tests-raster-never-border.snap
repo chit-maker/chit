@@ -1,0 +1,78 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raster-never-border.chit
+---
+== plan
+native ┌─ Rounded ────────────────────────────────────┐
+native │ square corners                               │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ thick                                        │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ dashed                                       │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ dotted                                       │
+native └──────────────────────────────────────────────┘
+native ╔══════════════════════════════════════════════╗
+native ║ double                                       ║
+native ╚══════════════════════════════════════════════╝
+== problems
+warning[C076 cannot-draw]: this box needs drawing (`border=rounded` isn't in the printer's characters), and raster=never forbids it: its border is `single`
+  --> <chit>:3:13
+  |
+3 | {box border=rounded title=Rounded}square corners{/box}
+  |             ^
+  help: allow drawing here (`raster=auto`), or use `border=single` or `border=double`
+warning[C076 cannot-draw]: this box needs drawing (`border=thick` isn't in the printer's characters), and raster=never forbids it: its border is `single`
+  --> <chit>:4:13
+  |
+4 | {box border=thick}thick{/box}
+  |             ^
+  help: allow drawing here (`raster=auto`), or use `border=single` or `border=double`
+warning[C076 cannot-draw]: this box needs drawing (`border=dashed` isn't in the printer's characters), and raster=never forbids it: its border is `single`
+  --> <chit>:5:13
+  |
+5 | {box border=dashed}dashed{/box}
+  |             ^
+  help: allow drawing here (`raster=auto`), or use `border=single` or `border=double`
+warning[C076 cannot-draw]: this box needs drawing (`border=dotted` isn't in the printer's characters), and raster=never forbids it: its border is `single`
+  --> <chit>:6:13
+  |
+6 | {box border=dotted}dotted{/box}
+  |             ^
+  help: allow drawing here (`raster=auto`), or use `border=single` or `border=double`
+== bytes
+ESC 3 24 (line spacing)
+"┌─ Rounded ────────────────────────────────────┐"
+LF
+"│ square corners                               │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ thick                                        │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ dashed                                       │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ dotted                                       │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"╔══════════════════════════════════════════════╗"
+LF
+"║ double                                       ║"
+LF
+"╚══════════════════════════════════════════════╝"
+LF
+ESC 2 (default line spacing)

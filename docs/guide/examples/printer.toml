@@ -1,0 +1,10 @@
+# Printer settings for the guide's examples: chit's default 80 mm printer,
+# with the quick check's answers for one whose own QR codes, barcodes and box
+# lines work, plus the repository's display font.
+name = "guide"
+native_qr = true
+native_barcode = true
+native_box_lines = true
+
+[fonts]
+display = { regular = "../../../fonts/ChitDisplay-Regular.ttf", bold = "../../../fonts/ChitDisplay-Bold.ttf" }

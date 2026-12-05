@@ -1,0 +1,4 @@
+{-- Data that isn't base64, base64 that isn't a picture, and no source at all are errors; nothing is printed for them. --}
+{image data=not*base64/}
+{image data=aGVsbG8gd29ybGQ=/}
+{image/}

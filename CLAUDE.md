@@ -1,0 +1,3 @@
+# chit
+
+@AGENTS.md

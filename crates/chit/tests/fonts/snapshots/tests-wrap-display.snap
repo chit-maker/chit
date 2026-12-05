@@ -1,0 +1,26 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/wrap-display.chit
+---
+== plan
+raster ┌──────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ See https://         │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ example.com/menu/    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ today for details.   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Open 9am–5pm—every   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ day—except 25–26     │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Dec; pickup/delivery │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ $1,250.00 (GST       │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ incl.)               │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │                      │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ See https://           │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ example.com/menu/    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ today for details. Open  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 9am–5pm—every day—  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ except 25–26 Dec;      │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ pickup/delivery        │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ $1,250.00 (GST incl.)    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 288x432 dots, digest 5f41dc77

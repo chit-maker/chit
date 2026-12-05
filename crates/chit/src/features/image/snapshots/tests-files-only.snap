@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/files-only.chit
+---
+== plan
+raster picture 120x100 dots (images are always raster)
+== problems
+error[C063 file-outside]: can't find `drawer-kick.png` in the folders the caller allows
+  --> <chit>:3:1
+  |
+3 | {image drawer-kick.png}
+  | ^
+  help: put it in one of them, or allow its folder with `--files DIR`
+error[C063 file-outside]: can't find `../tests/drawer-kick.png` in the folders the caller allows
+  --> <chit>:4:1
+  |
+4 | {image ../tests/drawer-kick.png}
+  | ^
+  help: put it in one of them, or allow its folder with `--files DIR`
+error[C063 file-outside]: can't find `/etc/hosts` in the folders the caller allows
+  --> <chit>:5:1
+  |
+5 | {image /etc/hosts}
+  | ^
+  help: put it in one of them, or allow its folder with `--files DIR`
+== bytes
+GS v 0 raster 112x100 dots, digest aa8c2300

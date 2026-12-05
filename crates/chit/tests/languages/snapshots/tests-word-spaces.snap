@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/word-spaces.chit
+---
+== plan
+raster תודה רבה על הקנייה שלכם (`ת` isn't in any code page this printer has)
+raster شكرا جزيلا على زيارتكم (`ش` isn't in any code page this printer has)
+raster आपका बहुत बहुत धन्यवाद (`आ` isn't in any code page this printer has)
+raster ขอบคุณครับ ยินดีต้อนรับ แล้วพบกันใหม่ (`ข` isn't in any code page this printer has)
+raster Hebrew עברית (`ע` isn't in any code page this printer has)
+raster ┌──────────┬───────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ תודה רבה  │ Thank you                         │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────┴───────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 576x222 dots, digest 6b77975d

@@ -1,0 +1,7 @@
+{-- A canvas in a box or a table cell is as wide as the space inside it, and `%` is of that. --}
+{box width=24}
+{canvas height=10}{draw rect x=0 y=0 w=100% h=100%}{draw line x1=0 y1=0 x2=100% y2=100%}{/canvas}
+{/box}
+{table 1|1 border=single}
+{row}{cell}{canvas height=6}{draw circle x=50% y=50% r=2 fill=black}{/canvas}{/cell}{cell}Dot{/cell}{/row}
+{/table}

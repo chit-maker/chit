@@ -1,0 +1,53 @@
+# The book: built from docs/ with mdBook and published to GitHub Pages
+# (https://chit-maker.github.io/chit/) on each change to main. Pull requests
+# build it without publishing, so a broken page shows before it's merged.
+# The generated pages are committed and checked by `just check`, so this only
+# builds what's there.
+
+name: book
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MDBOOK: "0.5.4"
+  MDBOOK_MERMAID: "0.17.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install mdBook and mdbook-mermaid
+        uses: taiki-e/install-action@v2
+        with:
+          tool: mdbook@${{ env.MDBOOK }},mdbook-mermaid@${{ env.MDBOOK_MERMAID }}
+      - name: Build
+        run: mdbook build docs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: target/book
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

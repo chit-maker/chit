@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/user-chars-reset-kept.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+ESC & 3 65 65 (define characters 65 to 65, 3 bytes tall, digest d45cf1ce)
+ESC % 1 (user characters on)
+"defined: "
+defined characters 65
+LF
+ESC @ (reset)
+"after ESC @: A"
+LF
+ESC % 1 (user characters on)
+"then ESC % 1: "
+defined characters 65
+LF

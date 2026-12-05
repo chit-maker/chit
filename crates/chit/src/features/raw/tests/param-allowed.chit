@@ -1,0 +1,3 @@
+{-- `--param-sources` turns it back on under `--safe`: the value is sent, as without `--safe`. --}
+{params kick="1b 70 00 19 fa"}
+{raw $kick}

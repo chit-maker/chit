@@ -1,0 +1,3 @@
+{-- A body given to a macro with no body parameter: the "takes no body" error at its closing tag, and the body prints as text. --}
+{def item name}[{$name}]{/def}
+{item name=Juice}Orange{/item}

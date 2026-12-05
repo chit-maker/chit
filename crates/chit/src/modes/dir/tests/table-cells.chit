@@ -1,0 +1,19 @@
+{-- A table is one unit for direction. Under `auto` this one starts with English, so it runs left to right and so do its cells: the Hebrew item starts at the left of its column with its dots after it, like the English rows. Its last row's own `dir=rtl` turns that row's text, not the columns: the Hebrew starts at the right of its column and its dots fill to the left. --}
+{table 1|auto leader=.|}
+  {row}{cell}Muffin{/cell}{cell}5.00{/cell}{/row}
+  {row}{cell}קפה הפוך{/cell}{cell}14.00{/cell}{/row}
+  {row}{cell}Scone{/cell}{cell}4.00{/cell}{/row}
+  {row dir=rtl}{cell}שוקו חם{/cell}{cell}12.00{/cell}{/row}
+{/table}
+{-- This one starts with Hebrew, so it's mirrored and its cells run right to left: the English item starts at the right of its column, its dots to the left. The last row's cell set `dir=ltr` starts at the left of its column, its dots after it. --}
+{table 1|auto leader=.|}
+  {row}{cell}שוקו חם{/cell}{cell}12.00{/cell}{/row}
+  {row}{cell}Espresso{/cell}{cell}9.00{/cell}{/row}
+  {row}{cell dir=ltr}Flat white{/cell}{cell}4.50{/cell}{/row}
+{/table}
+{-- A cell's own `dir=rtl` in a left-to-right table with a border: `מנה` starts at the right of its cell; `קפה הפוך`, with no `dir` of its own, at the left. --}
+{table 14ch|auto border=single lines=cols}
+  {row}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell dir=rtl}מנה{/cell}{cell}25.00{/cell}{/row}
+  {row}{cell}קפה הפוך{/cell}{cell}14.00{/cell}{/row}
+{/table}

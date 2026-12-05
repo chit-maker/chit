@@ -1,0 +1,32 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/japanese-wrap.chit
+---
+== plan
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ありがとうござい │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ました。またのご │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ らいてんを、おま │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ちしております。 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 「りょうしゅう   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ しょ」は、こちら │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ です（ぜいこ     │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ み）。ポイント   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ カードはおもちで │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ すか？コーヒー、 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ショートケーキ…  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │                  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 東京駅前店　合   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 計　1,200円（税  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 込）　注文番号   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 1234             │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ありがとうござい │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ました。またのご │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ らいてんを、おま │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ちしております。 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 240x576 dots, digest d49642d3

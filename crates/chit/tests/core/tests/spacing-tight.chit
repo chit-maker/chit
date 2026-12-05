@@ -1,0 +1,5 @@
+{-- Native lines spaced tighter than the printer's 30 dots: one `ESC 3 26` for all of them, and the printer's spacing put back at the end. --}
+{spacing=26dots}
+Flat white      4.50
+Banana bread    5.20
+Long black      4.00

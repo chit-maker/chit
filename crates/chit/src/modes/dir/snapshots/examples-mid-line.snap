@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/examples/mid-line.chit
+---
+== plan
+native Total 12.50
+native Total 12.50
+native Total 12.50
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 2 (align)
+"Total 12.50"
+LF
+"Total 12.50"
+LF
+ESC a 0 (align)
+"Total 12.50"
+LF
+ESC 2 (default line spacing)

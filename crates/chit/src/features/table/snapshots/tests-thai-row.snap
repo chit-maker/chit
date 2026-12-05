@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/thai-row.chit
+---
+== plan
+raster น้ำ  Water                                    ฿20 (`น` isn't in any code page this printer has; grown 1 dot above, to fit its ink)
+raster ข้าว  Rice                                     ฿30 (`ข` isn't in any code page this printer has)
+raster picture 576x99 dots (table with lines down it and text that reaches past its line)
+== problems
+== bytes
+GS v 0 raster 576x160 dots, digest 9e8735b0

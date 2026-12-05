@@ -1,0 +1,7 @@
+{-- A fill covers a cell's padding as well as its content: `pad=1,2` leaves a line above and below the text and `2ch` at the sides, all filled. --}
+{table 1|1 border=single lines=cols pad=1,2}
+{row}{cell fill=black}Padded{/cell}{cell}Beside it{/cell}{/row}
+{/table}
+{table 1|1 border=single lines=cols}
+{row}{cell fill=grey50 pad=1,0}Its own pad{/cell}{cell}Beside it{/cell}{/row}
+{/table}

@@ -1,0 +1,5 @@
+{-- Without native QR codes it's drawn: with the quiet margin, then without, centred. --}
+{center}
+{qr https://example.com size=4}
+{qr https://example.com size=4 quiet=off}
+{/center}

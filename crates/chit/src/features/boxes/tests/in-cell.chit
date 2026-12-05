@@ -1,0 +1,4 @@
+{-- A box in a table cell fills the cell's width and stays native, its border lined up with the table's own lines. --}
+{table 1|1 border=single lines=cols}
+{row}{cell}{box title=Left}Tea{/box}{/cell}{cell}{box border=double}Coffee{/box}{/cell}{/row}
+{/table}

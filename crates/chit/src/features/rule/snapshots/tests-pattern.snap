@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/pattern.chit
+---
+== plan
+native -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+native <><><><
+native abcabcabca
+raster picture 576x30 dots (rule with an icon)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-="
+LF
+"<><><><"
+LF
+ESC a 1 (align)
+"abcabcabca"
+LF
+ESC a 0 (align)
+GS v 0 raster 576x30 dots, digest db2ef89b
+ESC 2 (default line spacing)

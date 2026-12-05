@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/now/tests/formats.chit
+---
+== plan
+native 2026-11-23
+native 19:05:00
+native 7:05 PM
+native day 327, week 48
+native 100% at 19:05 +0930
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"2026-11-23"
+LF
+"19:05:00"
+LF
+"7:05 PM"
+LF
+"day 327, week 48"
+LF
+"100% at 19:05 +0930"
+LF
+ESC 2 (default line spacing)

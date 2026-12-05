@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/aligned.chit
+---
+== plan
+raster Name [________] (a field is a drawn box)
+raster Date [______] (a field is a drawn box)
+raster Fills [________________________________________] (a field is a drawn box)
+== problems
+== bytes
+GS v 0 raster 576x153 dots, digest 23fb9a5b

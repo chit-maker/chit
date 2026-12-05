@@ -1,0 +1,32 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/pattern-grid.chit
+---
+== plan
+native Tea . . . . . . . . . . . . . . . . . . . . 3.00
+native Flat white. . . . . . . . . . . . . . . . . 4.50
+native Toastie=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=9.50
+native Banana bread-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=5.20
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Tea . . . . . . . . . . . . . . . . . . 3.00 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Cake. . . . . . . . . . . . . . . . . . 5.50 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native x                        Tea . . . . . . . . . 3
+native x                        Cake. . . . . . . . . 5
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Tea . . . . . . . . . . . . . . . . . . . . 3.00"
+LF
+"Flat white. . . . . . . . . . . . . . . . . 4.50"
+LF
+"Toastie=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=9.50"
+LF
+"Banana bread-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=5.20"
+LF
+GS v 0 raster 576x96 dots, digest d3016fb4
+"x                        Tea . . . . . . . . . 3"
+LF
+"x                        Cake. . . . . . . . . 5"
+LF
+ESC 2 (default line spacing)

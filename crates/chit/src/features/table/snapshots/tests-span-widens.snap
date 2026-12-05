@@ -1,0 +1,63 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/span-widens.chit
+---
+== plan
+native ┌───────────────────┐
+native │ Coffee of the day │
+native ├─────────┬─────────┤
+native │ A       │ B       │
+native └─────────┴─────────┘
+native ┌───────────────────┬──────────────────────────┐
+native │ Coffee of the day │ x                        │
+native ├─────────┬─────────┼──────────────────────────┤
+native │ A       │ B       │ y                        │
+native └─────────┴─────────┴──────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ A heading much too long to fit on the one    │
+native │ line of paper there is                       │
+native ├───────────────────────┬──────────────────────┤
+native │ A                     │ B                    │
+native └───────────────────────┴──────────────────────┘
+== problems
+warning[C008 does-not-fit]: this cell needs 64ch to sit on one line, but its columns have room for 44ch at most: they're widened to fill the table, and it wraps
+  --> <chit>:11:17
+   |
+11 | {row}{cell span=2}A heading much too long to fit on the one line of paper there …
+   |                 ^
+  help: shorten it; or, for it to wrap as it is, give the columns it covers shares (`1|1`) or fixed widths, which aren't widened for it
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────────┐"
+LF
+"│ Coffee of the day │"
+LF
+"├─────────┬─────────┤"
+LF
+"│ A       │ B       │"
+LF
+"└─────────┴─────────┘"
+LF
+"┌───────────────────┬──────────────────────────┐"
+LF
+"│ Coffee of the day │ x                        │"
+LF
+"├─────────┬─────────┼──────────────────────────┤"
+LF
+"│ A       │ B       │ y                        │"
+LF
+"└─────────┴─────────┴──────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ A heading much too long to fit on the one    │"
+LF
+"│ line of paper there is                       │"
+LF
+"├───────────────────────┬──────────────────────┤"
+LF
+"│ A                     │ B                    │"
+LF
+"└───────────────────────┴──────────────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,9 @@
+{-- Tight address lines under a heading: `0.8x` lines 20 dots apart (their natural spacing is 24) under a `2.4x` heading at its own spacing. Measured on the PNG: the small lines' baselines are on rows 102, 122 and 142, exactly 20 apart. Nothing is cut: the PNG has as much ink as with `spacing=60dots` (4711 dots). The accents over É and Å reach above their lines' boxes and are drawn over the line above; the descenders fit. --}
+{font=display}
+{size=2.4x}Café Ægir{/size}
+{size=0.8x}{spacing=20dots}
+Égypte Quay, Level 3
+Åland Jetty, Pier 9
+Gate opens 7am, ring 9
+{/spacing}{/size}
+After the address

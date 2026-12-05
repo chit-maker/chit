@@ -1,0 +1,10 @@
+{
+  "name": "chit-wasm-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "wasm-pack build --target web",
+    "test": "cargo build -p chit-cli && wasm-pack build --target web && node tests/parity.mjs",
+    "demo": "python3 -m http.server 8000"
+  }
+}

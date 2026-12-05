@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/wrap.chit
+---
+== plan
+raster هذا سطر طويل جدا باللغة العربية يجب أن يلتف على عدة (`ه` isn't in any code page this printer has; grown 2 dots above, to fit its ink)
+raster أسطر في الإيصال دون أن تنكسر الكلمات. (`أ` isn't in any code page this printer has; grown 2 dots above, to fit its ink)
+native (blank line)
+raster هذا  سطر  طويل  جدا  باللغة  العربية  يجب  أن  يلتف على عدة (`ه` isn't in any code page this printer has; grown 2 dots above, to fit its ink)
+raster أسطر في الإيصال دون أن تنكسر الكلمات. (`أ` isn't in any code page this printer has; grown 2 dots above, to fit its ink)
+== problems
+== bytes
+ESC a 2 (align)
+GS v 0 raster 528x64 dots, digest ca5eba95
+ESC 3 30 (line spacing)
+ESC a 0 (align)
+LF
+GS v 0 raster 576x64 dots, digest 69a7db5e
+ESC 2 (default line spacing)

@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/from-a-macro.chit
+---
+== plan
+raster picture 576x72 dots (box with a layer)
+== problems
+== bytes
+GS v 0 raster 576x72 dots, digest b66f430d

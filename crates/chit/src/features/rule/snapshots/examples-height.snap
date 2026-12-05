@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/examples/height.chit
+---
+== plan
+native DELIVERY SLIP
+raster picture 576x8 dots (thick rule is drawn)
+native Name
+raster picture 576x6 dots (rule with a height is drawn)
+native Address
+raster picture 576x6 dots (rule with a height is drawn)
+native Phone
+raster picture 576x6 dots (rule with a height is drawn)
+native Signed
+raster picture 576x6 dots (dashed rule is drawn)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+"DELIVERY SLIP"
+LF
+GS v 0 raster 576x8 dots, digest 0bb1ae00
+ESC E 0 (bold)
+"Name"
+LF
+GS v 0 raster 576x6 dots, digest 1111c748
+"Address"
+LF
+GS v 0 raster 576x6 dots, digest 1111c748
+"Phone"
+LF
+GS v 0 raster 576x6 dots, digest 1111c748
+"Signed"
+LF
+GS v 0 raster 568x6 dots, digest 6fbe36c7
+ESC 2 (default line spacing)

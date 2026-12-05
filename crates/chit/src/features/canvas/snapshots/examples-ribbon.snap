@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/examples/ribbon.chit
+---
+== plan
+native (blank line)
+raster picture 576x112 dots (canvas)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+LF
+GS v 0 raster 576x112 dots, digest 34387db8
+ESC 2 (default line spacing)

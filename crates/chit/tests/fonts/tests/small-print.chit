@@ -1,0 +1,8 @@
+{-- Outline fonts go below `1x`: `0.8x` address lines under a `2.4x` heading are 0.8 lines tall each, so they sit closer together. --}
+{font=display}
+{center}
+{size=2.4x}Corner Cafe{/size}
+{size=0.8x}12 Hill Street, Fitzroy{/size}
+{size=0.8x}Open every day 7am to 3pm{/size}
+{/center}
+Flat white{leader}4.50

@@ -1,0 +1,4 @@
+{-- A fixed-width field follows the alignment with the text before it; a field that fills still runs to the right edge. --}
+{center}Name {field width=10ch}{/center}
+{right}Date {field width=8ch}{/right}
+{center}Fills {field}{/center}

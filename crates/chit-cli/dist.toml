@@ -1,0 +1,4 @@
+# dist (dist-workspace.toml) names the release after this, not the Cargo package, so the
+# downloads are chit-installer.sh, chit-<target>.tar.xz and the Homebrew formula `chit`.
+[package]
+name = "chit"

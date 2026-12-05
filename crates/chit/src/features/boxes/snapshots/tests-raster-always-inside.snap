@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raster-always-inside.chit
+---
+== plan
+raster picture 576x72 dots (raster=always)
+native ┌──────────────────────────────────────────────┐
+raster │ inside the box                               │ (raster=always)
+native └──────────────────────────────────────────────┘
+== problems
+== bytes
+GS v 0 raster 576x72 dots, digest 3d08fed6
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+GS v 0 raster 576x24 dots, digest 45fe1ea9
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

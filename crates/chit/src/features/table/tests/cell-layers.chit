@@ -1,0 +1,8 @@
+{-- A cell can have drawings behind or in front of it, as any block can. They fill the cell's whole slot, as tall as its row, so a cell can be framed to match a taller one beside it. --}
+{def frame}{draw rect x=0 y=0 w=100% h=100% style=dotted}{/def}
+{table 8ch|1}
+{row}{cell front=frame}{/cell}{cell}One
+Two
+Three{/cell}{/row}
+{row}{cell}{behind}{draw rect x=0 y=0 w=100% h=100% fill=grey25}{/behind}Shaded{/cell}{cell}Beside it{/cell}{/row}
+{/table}

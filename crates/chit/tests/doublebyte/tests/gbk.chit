@@ -1,0 +1,5 @@
+{-- GBK, GB 18030's two-byte part, has 飯, which GB 2312 lacks: native. ¥ is narrow, so it
+    comes from the code page, not GB 18030's four bytes (81 30 84 36), which printers
+    don't read; ｟ is four bytes in GB 18030 too, so its line is drawn --}
+米飯{leader}¥3.00
+｟米｠{leader}¥1.00

@@ -1,0 +1,39 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/blank-content.chit
+---
+== plan
+native ┌────────────────────────┐
+native │ A                      │
+native └────────────────────────┘
+native (blank line) (lines 24 dots apart)
+== problems
+error[C079 misplaced]: a blank cell holds nothing: this is left out
+  --> <chit>:3:34
+  |
+3 |   {row}{cell}A{/cell}{cell blank}B{/cell}{/row}
+  |                                  ^
+  help: remove `blank` to show it, or put it in another cell
+error[C079 misplaced]: a blank cell holds nothing: this is left out
+  --> <chit>:4:26
+  |
+4 |   {row}{cell blank}{bold}C{/bold}{/cell}{cell blank fill=dots/}{/row}
+  |                          ^
+  help: remove `blank` to show it, or put it in another cell
+error[C075 unused-option]: a blank cell has no fill: it's left out
+  --> <chit>:4:58
+  |
+4 |   {row}{cell blank}{bold}C{/bold}{/cell}{cell blank fill=dots/}{/row}
+  |                                                          ^
+  help: remove `blank` or the `fill`
+== bytes
+ESC 3 24 (line spacing)
+"┌────────────────────────┐"
+LF
+"│ A                      │"
+LF
+"└────────────────────────┘"
+LF
+"                                                "
+LF
+ESC 2 (default line spacing)

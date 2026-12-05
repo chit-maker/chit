@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/drawn-table.chit
+---
+== plan
+native 1 Flat white ...................................
+raster 2 קפה הפוך ..................................... (`ק` isn't in any code page this printer has)
+native 3 Espresso .....................................
+raster 4 ข้าวผัดกุ้ง ..................................... (`ข` isn't in any code page this printer has)
+native 5 Total ........................................
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"1 Flat white ..................................."
+LF
+GS v 0 raster 576x30 dots, digest 225bdffe
+"3 Espresso ....................................."
+LF
+GS v 0 raster 576x30 dots, digest a5f84e62
+ESC E 1 (bold)
+"5 Total ........................................"
+LF
+ESC E 0 (bold)
+ESC 2 (default line spacing)

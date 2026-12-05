@@ -1,0 +1,2 @@
+# A printer that never steps less than 27 dots, as some do.
+min_line_dots = 27

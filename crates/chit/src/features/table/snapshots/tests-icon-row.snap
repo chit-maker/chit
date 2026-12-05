@@ -1,0 +1,43 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/icon-row.chit
+---
+== plan
+native ┌──────────────────────────────────────┬───────┐
+native │ Item                                 │ Price │
+native ├──────────────────────────────────────┼───────┤
+native │ ▣ Flat white                        │ 5.50  │ (icons as defined characters)
+native ├──────────────────────────────────────┼───────┤
+native │ Tea                                  │ 4.00  │
+native └──────────────────────────────────────┴───────┘
+== problems
+== bytes
+ESC & 3 125 126 (define characters 125 to 126, 3 bytes tall, digest 00e8124d)
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────┬───────┐"
+LF
+"│ "
+ESC E 1 (bold)
+"Item                                 "
+ESC E 0 (bold)
+"│ "
+ESC E 1 (bold)
+"Price "
+ESC E 0 (bold)
+"│"
+LF
+"├──────────────────────────────────────┼───────┤"
+LF
+"│ "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Flat white                        │ 5.50  │"
+LF
+"├──────────────────────────────────────┼───────┤"
+LF
+"│ Tea                                  │ 4.00  │"
+LF
+"└──────────────────────────────────────┴───────┘"
+LF
+ESC 2 (default line spacing)

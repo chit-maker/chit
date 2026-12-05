@@ -1,0 +1,5 @@
+{bold}CARD DETAILS{/bold}
+
+{underline}Card number{leader char=" "}{/underline}
+{underline}Name on card{leader char=" "}{/underline}
+{underline}Expiry{leader char=" "}{/underline}

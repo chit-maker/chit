@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/missing-file.chit
+---
+== plan
+== problems
+error[C029 bad-image]: can't read `nothere.png`: there's no such file
+  --> <chit>:1:1
+  |
+1 | {image nothere.png}
+  | ^
+== bytes

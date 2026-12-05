@@ -1,0 +1,6 @@
+{-- Hyphenation in narrow boxes. A word that can't hyphenate in the room there breaks between letters, with a hint. --}
+{wrap hyphenate}
+{box width=12}Accommodation provided internationally{/box}
+{box width=8}Accommodation{/box}
+{box width=20 align=justify}Hospitality is extraordinarily important here{/box}
+{/wrap}

@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/body-on-bodyless-macro.chit
+---
+== plan
+native [Juice]Orange
+== problems
+error[C026 body-not-allowed]: `item` takes no body, so `{/item}` closes nothing
+  --> <chit>:3:24
+  |
+3 | {item name=Juice}Orange{/item}
+  |                        ^
+  help: give the macro a body parameter, e.g. `&body`, and use `{$body}`
+== bytes
+ESC 3 30 (line spacing)
+"[Juice]Orange"
+LF
+ESC 2 (default line spacing)

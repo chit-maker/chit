@@ -1,0 +1,4 @@
+{-- Kanji mode (FS &) is noted as not previewed yet; its bytes show as single-byte characters. --}
+@Before
+&“ú–{.
+After

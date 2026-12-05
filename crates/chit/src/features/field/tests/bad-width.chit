@@ -1,0 +1,2 @@
+{-- A width that isn't a length is an error; the field then fills the line. --}
+{field width=abc}

@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/mark-missing.chit
+---
+== plan
+raster qxyz| (font display is an outline font)
+raster qxyz| (font display is an outline font)
+== problems
+warning[C007 missing-glyph]: no font has the mark U+0308: it's left out, and the letter before it prints without it
+  --> <chit>:3:2
+  |
+3 | q̈xyz|
+  |  ^
+  help: add a font that has it to the printer settings' `[fonts]` and to `fallback`
+== bytes
+GS v 0 raster 48x60 dots, digest b5e53e26

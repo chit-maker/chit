@@ -1,0 +1,2 @@
+{-- A logo whose file isn't a picture is an error; the printer is still asked for it. --}
+{logo C3}

@@ -1,0 +1,9 @@
+{-- Drawn icons fill a square as tall as the text, with `%` of that square
+    and a stroke that scales with it: 2 dots at 1x, 4 at 2x, about 5 at 2.4x.
+    In `mono`, then in an outline font, whose sizes can be fractional. --}
+{icon checkbox} Hxg {icon checked} 1x
+{big}{icon checkbox} Hxg {icon checked} 2x{/big}
+{font=display}
+{icon checkbox} Hxg {icon checked} 1x
+{big}{icon checkbox} Hxg {icon checked} 2x{/big}
+{size=2.4x}{icon checkbox} Hxg {icon checked} 2.4x{/size}

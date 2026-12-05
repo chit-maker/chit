@@ -1,0 +1,8 @@
+# The repo's Hebrew and Arabic fonts (see fonts/README.md), for the
+# right-to-left examples and tests.
+name = "dir"
+
+[fonts]
+hebrew = "../../../../../fonts/NotoSansHebrew-Bold-subset.ttf"
+arabic = "../../../../../fonts/NotoSansArabic-Bold-subset.ttf"
+fallback = ["hebrew", "arabic"]

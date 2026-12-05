@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/bad-options.chit
+---
+== plan
+raster picture 576x30 dots (rule with an icon)
+native ────────────────────────────────────────────────
+native ────────────────────────────────────────────────
+== problems
+error[C001 unknown-tag]: unknown icon `nope`
+  --> <chit>:2:12
+  |
+2 | {rule icon=nope}
+  |            ^
+  help: define it with `{def icon.nope}…{/def}`
+error[C004 bad-value]: `abc` is not a length for `stroke`: use a number with `ch`, `line`, `mm`, `dots` or `%`
+  --> <chit>:3:14
+  |
+3 | {rule stroke=abc}
+  |              ^
+error[C004 bad-value]: `middle` is not a value for `align` (allowed: left, center, right)
+  --> <chit>:4:13
+  |
+4 | {rule align=middle}
+  |             ^
+== bytes
+GS v 0 raster 576x30 dots, digest 3b990aa8
+ESC 3 30 (line spacing)
+"────────────────────────────────────────────────"
+LF
+"────────────────────────────────────────────────"
+LF
+ESC 2 (default line spacing)

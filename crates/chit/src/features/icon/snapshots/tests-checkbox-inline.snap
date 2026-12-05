@@ -1,0 +1,45 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/checkbox-inline.chit
+---
+== plan
+native ▣ News headlines (icons as defined characters)
+native ▣ Weather (icons as defined characters)
+native Tick one: ▣ yes ▣ no ▣ maybe (icons as defined characters)
+native ▣ Centred (icons as defined characters)
+== problems
+== bytes
+ESC & 3 123 126 (define characters 123 to 126, 3 bytes tall, digest aa2d193d)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" News headlines"
+LF
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Weather"
+LF
+"Tick one: "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" yes "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" no "
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" maybe"
+LF
+ESC a 1 (align)
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" Centred"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

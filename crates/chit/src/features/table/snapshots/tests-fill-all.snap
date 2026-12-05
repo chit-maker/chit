@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/fill-all.chit
+---
+== plan
+raster picture 576x264 dots (table with a filled cell)
+== problems
+== bytes
+GS v 0 raster 576x264 dots, digest 8d3085c2

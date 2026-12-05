@@ -1,0 +1,4 @@
+{box title="Note" title-ends=bracket wrap small}
+A box can carry modes, which apply only inside it. This one wraps its text and uses the small font.
+{/box}
+Outside the box: normal again.

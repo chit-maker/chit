@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/examples/width.chit
+---
+== plan
+native ────────────────────────
+native ────────────────────────
+native ────────────────────────
+raster picture 144x30 dots (dashed rule is drawn)
+raster picture 240x30 dots (dashed rule is drawn)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"────────────────────────"
+LF
+ESC a 1 (align)
+"────────────────────────"
+LF
+ESC a 2 (align)
+"────────────────────────"
+LF
+ESC a 0 (align)
+GS v 0 raster 232x60 dots, digest b4fdad6a
+ESC 2 (default line spacing)

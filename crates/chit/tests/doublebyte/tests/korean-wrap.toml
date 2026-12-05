@@ -1,0 +1,6 @@
+name = "korean-wrap"
+double_byte = "ks_c_5601"
+
+[fonts]
+jp = "../../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["jp"]

@@ -1,0 +1,5 @@
+{-- What only a look past the end of a line can tell: a tag may run across lines, and so may a quoted value. --}
+{box
+  border=rounded
+  title="Across
+lines"}body{/box}

@@ -1,0 +1,13 @@
+{center}{big}{bold}CORNER CAFE{/bold}{/big}{/center}
+{center}Menu{/center}
+{rule}
+{bold}Coffee{/bold}
+Flat white{leader}4.50
+Long black{leader}4.00
+Chai latte (oat, soy +0.50){leader}5.00
+{feed}
+{bold}Food{/bold}
+Banana bread{leader}5.20
+Ham & cheese toastie{leader}9.50
+{rule}
+Opening hours{leader char=" "}7 till 3

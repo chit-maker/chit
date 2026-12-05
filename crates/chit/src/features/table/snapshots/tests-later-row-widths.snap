@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/later-row-widths.chit
+---
+== plan
+native a                        b
+native c                        d
+native e f
+== problems
+warning[C075 unused-option]: these row widths are left out: a table's widths come from the table or its first row
+  --> <chit>:4:6
+  |
+4 | {row 3|1}{cell}c{/cell}{cell}d{/cell}{/row}
+  |      ^
+  help: put the widths on the table: `{table 3|1}`
+warning[C075 unused-option]: these row widths are left out: the table's own widths are used
+  --> <chit>:7:6
+  |
+7 | {row 3|1}{cell}e{/cell}{cell}f{/cell}{/row}
+  |      ^
+  help: put the widths on the table: `{table 3|1}`
+== bytes
+ESC 3 30 (line spacing)
+"a                        b"
+LF
+"c                        d"
+LF
+"e f"
+LF
+ESC 2 (default line spacing)

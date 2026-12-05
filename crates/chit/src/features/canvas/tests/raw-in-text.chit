@@ -1,0 +1,9 @@
+{-- `{raw}` inside `{draw text}`, in a canvas or a layer, is the raw-in-canvas error each time, and the text either side is kept. --}
+{canvas height=10mm}
+{draw text x=5% y=50%}A{raw 1b 21 08}B{/draw}
+{draw text x=40% y=50% w=50%}C{raw 07}D{/draw}
+{/canvas}
+{box}
+{front}{draw text x=50% y=50%}E{raw 07}F{/draw}{/front}
+Boxed
+{/box}

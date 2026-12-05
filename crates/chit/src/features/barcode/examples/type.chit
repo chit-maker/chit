@@ -1,0 +1,12 @@
+{small}code128{/small}
+{barcode Chit-0042}
+{small}code39{/small}
+{barcode CHIT-0042 type=code39}
+{small}ean13{/small}
+{barcode 930060123456 type=ean13}
+{small}ean8{/small}
+{barcode 9300601 type=ean8}
+{small}upca{/small}
+{barcode 03600029145 type=upca}
+{small}itf{/small}
+{barcode 0360002914 type=itf}

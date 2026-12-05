@@ -1,0 +1,34 @@
+[workspace]
+resolver = "2"
+members = ["crates/chit", "crates/chit-cli", "crates/chit-wasm", "crates/chit-py"]
+# chit-wasm is built with wasm-pack (crates/chit-wasm/README.md) and chit-py with maturin
+# (crates/chit-py/README.md), so plain `cargo test` leaves them out.
+default-members = ["crates/chit", "crates/chit-cli"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/chit-maker/chit"
+homepage = "https://chit-maker.github.io/chit/"
+
+# Tests render a lot of bitmaps; unoptimised builds make them slow.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Long functions grow, since each change adds to the one it's in: clippy
+# marks any over clippy.toml's limit. An agreed exception to any lint is an
+# `#[expect(lint, reason = "…")]`, never an `allow`, so it goes when its
+# cause does: clippy marks any `allow`, and any exception without a reason.
+[workspace.lints.clippy]
+too_many_lines = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+# The `chit` command as released (dist-workspace.toml).
+[profile.dist]
+inherits = "release"
+lto = "thin"

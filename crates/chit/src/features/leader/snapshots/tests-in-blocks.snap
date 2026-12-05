@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/in-blocks.chit
+---
+== plan
+raster ┌──────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Tea.............3.00 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌───────────────────────┬──────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Tea.................3 │ Notes                │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └───────────────────────┴──────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native Scone.......................................4.00
+== problems
+== bytes
+GS v 0 raster 576x144 dots, digest 426eef39
+ESC 3 30 (line spacing)
+"Scone.......................................4.00"
+LF
+ESC 2 (default line spacing)

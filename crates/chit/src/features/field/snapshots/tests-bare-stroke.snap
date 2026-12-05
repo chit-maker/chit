@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/bare-stroke.chit
+---
+== plan
+raster Name [_________________________________________] (a field is a drawn box)
+== problems
+warning[C074 bare-stroke]: `stroke=0.1` is 0.1 lines (3 dots) thick; for dots write `stroke=0.1dots`
+  --> <chit>:2:20
+  |
+2 | Name {field stroke=0.1}
+  |                    ^
+== bytes
+GS v 0 raster 576x51 dots, digest e3980fc7

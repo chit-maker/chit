@@ -1,0 +1,9 @@
+{-- `behind=` on a table covers the whole table, borders included; `front=` on a titled box is drawn over the title too. --}
+{def shade}{draw rect x=0 y=0 w=100% h=100% fill=dots stroke=1dots}{/def}
+{table 2|1 border=single behind=shade}
+{row}{cell}Flat white{/cell}{cell right}4.50{/cell}{/row}
+{row}{cell}Banana bread{/cell}{cell right}5.20{/cell}{/row}
+{/table}
+{box title=Order front=shade}
+Tea
+{/box}

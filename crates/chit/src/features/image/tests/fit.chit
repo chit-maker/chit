@@ -1,0 +1,3 @@
+{-- A 2:1 picture into a square: contain fits it inside with white bands, cover fills the square and crops the sides. --}
+{image width=20mm height=20mm data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}
+{image width=20mm height=20mm fit=cover data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}

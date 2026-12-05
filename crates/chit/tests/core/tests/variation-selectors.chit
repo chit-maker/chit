@@ -1,0 +1,3 @@
+{-- Variation selectors VS1 (U+FE00) and VS17 (U+E0100) only choose a glyph's form: they print nothing, take no room and give no warning. --}
+x︀y󠄀z|
+xyz|

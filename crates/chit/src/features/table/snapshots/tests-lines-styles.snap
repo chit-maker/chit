@@ -1,0 +1,84 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/lines-styles.chit
+---
+== plan
+native ┌───────────────────┬───────────────────┬──────┐
+native │ Tea               │ 2                 │ 8.00 │
+native └───────────────────┼───────────────────┼──────┤
+native                     │ Total             │ 8.00 │
+native                     └───────────────────┼──────┤
+native                                         │ paid │
+native                                         └──────┘
+native ╔═══════════════════╦═══════════════════╦══════╗
+native ║ Tea               ║ 2                 ║ 8.00 ║
+native ╚═══════════════════╬═══════════════════╬══════╣
+native                     ║ Total             ║ 8.00 ║
+native                     ╚═══════════════════╬══════╣
+native                                         ║ paid ║
+native                                         ╚══════╝
+raster ┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━┓ (`┏` isn't in any code page this printer has)
+raster ┃ Tea               ┃ 2                 ┃ 8.00 ┃ (`┃` isn't in any code page this printer has)
+raster ┗━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━━━╋━━━━━━┫ (`┗` isn't in any code page this printer has)
+raster                     ┃ Total             ┃ 8.00 ┃ (`┃` isn't in any code page this printer has)
+raster                     ┗━━━━━━━━━━━━━━━━━━━╋━━━━━━┫ (`┗` isn't in any code page this printer has)
+raster                                         ┃ paid ┃ (`┃` isn't in any code page this printer has)
+raster                                         ┗━━━━━━┛ (`┗` isn't in any code page this printer has)
+raster ▣───────────────────┬───────────────────┬──────▣ (rounded corner)
+native │ Tea               │ 2                 │ 8.00 │
+raster ▣───────────────────┼───────────────────┼──────┤ (rounded corner)
+native                     │ Total             │ 8.00 │
+raster                     ▣───────────────────┼──────┤ (rounded corner)
+native                                         │ paid │
+raster                                         ▣──────▣ (rounded corner; lines 24 dots apart)
+raster ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┬╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┬╌╌╌╌╌╌┐ (`╌` isn't in any code page this printer has)
+raster ╎ Tea               ╎ 2                 ╎ 8.00 ╎ (`╎` isn't in any code page this printer has)
+raster └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┼╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┼╌╌╌╌╌╌┤ (`╌` isn't in any code page this printer has)
+raster                     ╎ Total             ╎ 8.00 ╎ (`╎` isn't in any code page this printer has)
+raster                     └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┼╌╌╌╌╌╌┤ (`╌` isn't in any code page this printer has)
+raster                                         ╎ paid ╎ (`╎` isn't in any code page this printer has)
+raster                                         └╌╌╌╌╌╌┘ (`╌` isn't in any code page this printer has)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────────┬───────────────────┬──────┐"
+LF
+"│ Tea               │ 2                 │ 8.00 │"
+LF
+"└───────────────────┼───────────────────┼──────┤"
+LF
+"                    │ Total             │ 8.00 │"
+LF
+"                    └───────────────────┼──────┤"
+LF
+"                                        │ paid │"
+LF
+"                                        └──────┘"
+LF
+"╔═══════════════════╦═══════════════════╦══════╗"
+LF
+"║ Tea               ║ 2                 ║ 8.00 ║"
+LF
+"╚═══════════════════╬═══════════════════╬══════╣"
+LF
+"                    ║ Total             ║ 8.00 ║"
+LF
+"                    ╚═══════════════════╬══════╣"
+LF
+"                                        ║ paid ║"
+LF
+"                                        ╚══════╝"
+LF
+GS v 0 raster 576x192 dots, digest 682ece37
+"│ Tea               │ 2                 │ 8.00 │"
+LF
+GS v 0 raster 576x24 dots, digest 6aa6d281
+"                    │ Total             │ 8.00 │"
+LF
+ESC a 2 (align)
+GS v 0 raster 336x24 dots, digest 3e590899
+"                                        │ paid │"
+LF
+ESC a 0 (align)
+GS v 0 raster 576x192 dots, digest 955d58d3
+ESC 2 (default line spacing)

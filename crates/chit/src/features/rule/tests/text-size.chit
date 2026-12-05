@@ -1,0 +1,7 @@
+{-- A rule ignores the text size: at `{big}` or `size=3x` it is the same 1x line, native or drawn. --}
+{big}
+{rule}
+{rule char=*}
+{rule dashed}
+{/big}
+{size=3x}{rule double}{/size}

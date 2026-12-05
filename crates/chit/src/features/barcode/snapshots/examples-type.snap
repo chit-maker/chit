@@ -1,0 +1,50 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/examples/type.chit
+---
+== plan
+native code128
+native barcode
+native code39
+native barcode
+native ean13
+native barcode
+native ean8
+native barcode
+native upca
+native barcode
+native itf
+native barcode
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC M 1 (font)
+"code128"
+LF
+GS h 60 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 73 "{BChit-{C0042" (barcode)
+LF
+"code39"
+LF
+GS k 69 "CHIT-0042" (barcode)
+LF
+"ean13"
+LF
+GS k 67 "9300601234561" (barcode)
+LF
+"ean8"
+LF
+GS k 68 "93006019" (barcode)
+LF
+"upca"
+LF
+GS k 65 "036000291452" (barcode)
+LF
+"itf"
+LF
+GS k 70 "0360002914" (barcode)
+LF
+ESC M 0 (font)
+ESC 2 (default line spacing)

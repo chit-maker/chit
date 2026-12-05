@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/examples/height.chit
+---
+== plan
+raster Usual: [_______________________________________] (a field is a drawn box)
+raster Taller: [______________________________________] (a field is a drawn box)
+raster Signature: [___________________________________] (a field is a drawn box)
+raster Big text: [__________________________] (a field is a drawn box)
+== problems
+== bytes
+GS v 0 raster 576x289 dots, digest f845a26d

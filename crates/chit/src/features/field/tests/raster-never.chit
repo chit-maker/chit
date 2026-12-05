@@ -1,0 +1,5 @@
+{-- With `raster=never` a field can't be drawn, so it prints as a line of `_` the same width, with a warning on each line. --}
+{raster=never}
+Name: {field}
+Seat {field width=6ch} Row {field width=3}
+{/raster}

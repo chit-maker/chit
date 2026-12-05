@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/cell-lines-span.chit
+---
+== plan
+native a               b               c (lines 24 dots apart)
+native                ┌───────────────────────────────┐
+native d              │ a span                        │
+native g              │                               │
+native                └───────────────────────────────┘
+native j               k               l (lines 24 dots apart)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"a               b               c"
+LF
+"               ┌───────────────────────────────┐"
+LF
+"d              │ a span                        │"
+LF
+"g              │                               │"
+LF
+"               └───────────────────────────────┘"
+LF
+"j               k               l"
+LF
+ESC 2 (default line spacing)

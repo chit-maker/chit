@@ -1,0 +1,6 @@
+{-- The CSS forms of `pad=`: one value for all sides; top and bottom, then the sides; top, sides, bottom; top, right, bottom, left. --}
+{box width=24 pad=1}1: all sides{/box}
+{box width=24 pad=1,3}1,3: 1 line, 3ch{/box}
+{box width=24 pad=0,1,2}0,1,2: 2 below{/box}
+{box width=24 pad=1,0,0,4}1,0,0,4: left 4{/box}
+{box width=fit pad=0,1,0,5}fit: left 5{/box}

@@ -1,0 +1,11 @@
+{-- Text before a field that doesn't fit wraps, and the field goes on its
+    last line, never narrower than 8 `ch`. If even that won't fit, the field
+    goes on a line of its own. In a paragraph (`wrap`), a field ends the
+    line, as a leader does. --}
+This is a long line of text that goes on and on until it fills the line {field}
+Write the name of your favourite dish here:  {field}
+{wrap}
+Joined onto one paragraph
+with a field: {field}
+and on after it.
+{/wrap}

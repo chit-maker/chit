@@ -1,0 +1,6 @@
+{-- raster=always on a box with raw bytes inside: the box is one picture, so the bytes are left out, with a warning. --}
+{raster=always}{box}
+before
+{raw 1B 40}
+after
+{/box}{/raster}

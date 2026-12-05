@@ -1,0 +1,7 @@
+{-- With raster=never a canvas and a bare drawing are left out, each with a warning. --}
+{raster=never}
+Before
+{canvas height=5mm}{draw rect x=1 y=1 w=10 h=3}{/canvas}
+{draw line x1=0 y1=1 x2=20 y2=1}
+After
+{/raster}

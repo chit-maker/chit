@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/examples/ltr.chit
+---
+== plan
+raster שוקו חם ....................................12.00 (`ש` isn't in any code page this printer has)
+raster קפה הפוך x2 (`ק` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 576x60 dots, digest 4768852a

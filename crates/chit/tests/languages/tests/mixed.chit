@@ -1,0 +1,4 @@
+{-- Mixed directions: Arabic in an English line turns in its place; English in a Hebrew line keeps its own order; brackets in right-to-left text are mirrored so they still enclose. --}
+Pay 12.50 for قهوة today
+קפה Latte גדול
+קפה (גדול) 9.00

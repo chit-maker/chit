@@ -1,0 +1,5 @@
+{-- Barcodes send only the settings that changed since the last: the second sends none, the third only its height, the fourth only its text place. --}
+{barcode 12345}
+{barcode 67890}
+{barcode 12345 height=40}
+{barcode 67890 height=40 text=none}

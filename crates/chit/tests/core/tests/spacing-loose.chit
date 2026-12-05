@@ -1,0 +1,6 @@
+{-- Native lines spaced looser, in mm: `6mm` is 48 dots, sent once as `ESC 3 48` and put back at the end. The blank line is one line at the spacing too. --}
+{spacing=6mm}
+Table 4
+2 guests
+
+Thank you

@@ -1,0 +1,7 @@
+{center}{big}{bold}Corner Cafe{/bold}{/big}{/center}
+{icon clock} Ready at 7:20pm
+{icon pin} 12 Smith St, Darwin
+{icon phone} 08 8900 1234
+{icon checked} Oat milk  {icon checkbox} Extra hot
+{rule dashed icon=scissors}
+{box icon=star}9 stamps and the next coffee is free{/box}

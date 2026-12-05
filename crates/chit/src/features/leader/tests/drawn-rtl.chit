@@ -1,0 +1,7 @@
+{-- Mirrored leader lines under {dir=rtl}, drawn (Hebrew) and native (English): the item is at the right and the price at the left on every line, both at the edges, with the dots between in the same columns. --}
+{dir=rtl}
+Total{leader}32.50
+קפה הפוך{leader}14.00
+Espresso{leader}3.00
+עוגת גבינה{leader}18.50
+{/dir}

@@ -1,0 +1,18 @@
+# The preview tests' printer: 80 mm, with the pages ReceiptLine selects for
+# its receipts: CP858 (`ESC t 19`), and Epson's Katakana page (`ESC t 1`)
+# for the box-drawing characters it draws rules with.
+name = "preview"
+
+[codepages]
+cp437 = 0
+cp858 = 19
+
+[codepages.katakana]
+page = 1
+base = "cp437"
+chars = { 0x90 = "┴", 0x91 = "┬", 0x95 = "─", 0x96 = "│", 0x9C = "┌", 0x9D = "┐", 0x9E = "└", 0x9F = "┘" }
+
+# Logos the printer holds, for other senders' FS p and GS ( L fn 69.
+[logos]
+A1 = "logos/shop.png"
+1  = "logos/shop.png"

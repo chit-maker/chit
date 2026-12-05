@@ -1,0 +1,5 @@
+{-- A barcode in a box. --}
+{box title=Ticket}
+Table 4
+{barcode T4-0042 height=40}
+{/box}

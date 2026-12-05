@@ -1,0 +1,13 @@
+{table 1|auto align=|right border=single lines=cols+header}
+{row header}{cell}מנה{/cell}{cell}מחיר{/cell}{/row}
+{row}{cell}Espresso{/cell}{cell}9.00{/cell}{/row}
+{row}{cell}פלאפל{/cell}{cell}25.00{/cell}{/row}
+{/table}
+{table 1|auto leader=.| dir=rtl}
+{row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+{/table}
+{table 1|auto leader=.| align=|right}
+{row}{cell}Muffin{/cell}{cell}5.00{/cell}{/row}
+{row}{cell}קפה הפוך{/cell}{cell}14.00{/cell}{/row}
+{row}{cell dir=rtl}שוקו חם{/cell}{cell}12.00{/cell}{/row}
+{/table}

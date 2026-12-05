@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/unknown.chit
+---
+== plan
+native Back at  19:05
+== problems
+error[C001 unknown-tag]: unknown icon `tik`
+  --> <chit>:1:7
+  |
+1 | {icon tik}
+  |       ^
+  help: did you mean `tick`?
+error[C001 unknown-tag]: unknown icon `clok`
+  --> <chit>:3:32
+  |
+3 | Back at {now format=%H:%M icon=clok}
+  |                                ^
+  help: did you mean `clock`?
+== bytes
+ESC 3 30 (line spacing)
+"Back at  19:05"
+LF
+ESC 2 (default line spacing)

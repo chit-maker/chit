@@ -1,0 +1,5 @@
+{-- An included file is sealed like a macro: a mode it turns on and leaves on (here bold) is put back after it. Without `context=none`, it sees the chit's modes: the part's text is centred. --}
+{center}
+{include parts/open-bold.chit}
+{/center}
+Plain after

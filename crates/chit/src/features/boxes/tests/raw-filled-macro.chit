@@ -1,0 +1,5 @@
+{-- Raw bytes from a built-in macro (`{beep}`) in a filled box: the warning points at the `{beep}`, not inside the prelude. --}
+{box fill=grey25}
+Paid
+{beep}
+{/box}

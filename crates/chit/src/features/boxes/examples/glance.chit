@@ -1,0 +1,10 @@
+{box border=double title="Corner Cafe" title-align=center pad=0,2}
+{center}Table 4 · Friday 7:05pm{/center}
+{box title="Order" title-ends=bar}
+2 Flat white{leader}9.00
+1 Banana bread{leader}6.50
+{/box}
+{box border=rounded fill=grey25 pad=1}
+{center}{big}{bold}TOTAL $15.50{/bold}{/big}{/center}
+{/box}
+{/box}

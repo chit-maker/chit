@@ -1,0 +1,8 @@
+{-- Several turned lines are one block, placed as one: centred, the stack of lines sits in the middle, its lines still starting together along the paper. --}
+{center}
+{turn 90}
+{bold}ADMIT ONE{/bold}
+Row 12
+Seat 4
+{/turn}
+{/center}

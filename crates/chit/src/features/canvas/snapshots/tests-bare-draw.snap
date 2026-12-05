@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/bare-draw.chit
+---
+== plan
+raster picture 576x30 dots (drawing)
+raster picture 576x92 dots (drawing)
+raster picture 576x52 dots (drawing)
+raster picture 576x40 dots (drawing)
+raster picture 576x44 dots (drawing)
+raster picture 576x68 dots (drawing)
+== problems
+== bytes
+GS v 0 raster 576x326 dots, digest b12ed7f9

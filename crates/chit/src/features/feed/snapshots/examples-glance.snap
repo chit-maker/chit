@@ -1,0 +1,51 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/examples/glance.chit
+---
+== plan
+native CORNER CAFE
+native Table 4 · Friday 7:05pm
+native feed 15 dots
+native 2 Flat white................................9.00
+native   oat milk, extra hot
+native 1 Banana bread..............................6.50
+native   warmed, with butter
+native feed 30 dots
+native TOTAL......................................15.50
+native feed 60 dots
+native Thank you!
+native feed 80 dots
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"CORNER CAFE"
+LF
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+"Table 4 · Friday 7:05pm"
+LF
+ESC J 15 (feed dots)
+"2 Flat white................................9.00"
+LF
+ESC a 0 (align)
+"  oat milk, extra hot"
+LF
+"1 Banana bread..............................6.50"
+LF
+"  warmed, with butter"
+LF
+ESC J 30 (feed dots)
+ESC E 1 (bold)
+"TOTAL......................................15.50"
+LF
+ESC J 60 (feed dots)
+ESC a 1 (align)
+ESC E 0 (bold)
+"Thank you!"
+LF
+ESC J 80 (feed dots)
+ESC a 0 (align)
+ESC 2 (default line spacing)

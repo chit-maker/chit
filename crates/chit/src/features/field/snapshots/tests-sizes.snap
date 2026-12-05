@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/sizes.chit
+---
+== plan
+raster Date [____] (a field is a drawn box)
+raster Date [____] (a field is a drawn box)
+raster Tall [_________________________________________] (a field is a drawn box)
+raster Huge [_______________________________] (a field is a drawn box)
+== problems
+== bytes
+GS v 0 raster 576x261 dots, digest 48ebcbc1

@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/cut/tests/bad-option.chit
+---
+== plan
+native One
+native cut
+native Two
+native cut
+native Three
+native partial cut
+== problems
+error[C005 unknown-option]: `half` means nothing to `cut`
+  --> <chit>:3:6
+  |
+3 | {cut half}
+  |      ^
+== bytes
+ESC 3 30 (line spacing)
+"One"
+LF
+GS V 65 24 (cut)
+"Two"
+LF
+GS V 65 24 (cut)
+"Three"
+LF
+GS V 66 24 (cut)
+ESC 2 (default line spacing)

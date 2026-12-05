@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/param.chit
+---
+== plan
+raster דנה כהן (`ד` isn't in any code page this printer has)
+raster שלום דנה כהן! (`ש` isn't in any code page this printer has)
+== problems
+== bytes
+ESC a 2 (align)
+GS v 0 raster 144x60 dots, digest 2b83bab7
+ESC a 0 (align)

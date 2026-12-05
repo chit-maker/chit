@@ -1,0 +1,3 @@
+{-- A tab prints as a space; another control character is dropped with a warning naming its code. --}
+Tab	here
+Bellhere

@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/misplaced.chit
+---
+== plan
+native Text after.
+== problems
+warning[C079 misplaced]: `{front}` only works directly inside a block
+  --> <chit>:2:1
+  |
+2 | {front}{draw rect x=0 y=0 w=10 h=5}{/front}
+  | ^
+== bytes
+ESC 3 30 (line spacing)
+"Text after."
+LF
+ESC 2 (default line spacing)

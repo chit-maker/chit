@@ -1,0 +1,38 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/tests/end-of-line.chit
+---
+== plan
+native one
+native two
+native three
+native (blank line)
+native four
+native (blank line)
+native (blank line)
+native five
+native ────────────────────────────────────────────────
+native (blank line)
+native six
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"one"
+LF
+"two"
+LF
+"three"
+LF
+LF
+"four"
+LF
+LF
+LF
+"five"
+LF
+"────────────────────────────────────────────────"
+LF
+LF
+"six"
+LF
+ESC 2 (default line spacing)

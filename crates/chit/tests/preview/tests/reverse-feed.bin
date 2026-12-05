@@ -1,0 +1,4 @@
+{-- ESC e feeds back up the paper, so the next line prints over an earlier one. --}
+@Line one
+Line two
+e////////  printed over line one

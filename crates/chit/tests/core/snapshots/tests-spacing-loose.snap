@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/spacing-loose.chit
+---
+== plan
+native Table 4 (lines 48 dots apart)
+native 2 guests (lines 48 dots apart)
+native (blank line) (lines 48 dots apart)
+native Thank you (lines 48 dots apart)
+== problems
+== bytes
+ESC 3 48 (line spacing)
+"Table 4"
+LF
+"2 guests"
+LF
+LF
+"Thank you"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,4 @@
+{-- A field with no width (`0`, or negative) prints nothing, and one wider than the space is shortened to fit; each with a warning, as a rule does. --}
+{field width=0}
+{field width=-3ch}
+{field width=200%}

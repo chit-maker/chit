@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/placed-rtl.chit
+---
+== plan
+raster picture 88x363 dots (a turned block is drawn)
+raster picture 30x48 dots (a turned block is drawn)
+raster picture 264x68 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+raster picture 88x330 dots (a turned block is drawn)
+raster picture 30x48 dots (a turned block is drawn)
+== problems
+== bytes
+GS v 0 raster 576x857 dots, digest a0a28ea4

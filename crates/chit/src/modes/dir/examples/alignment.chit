@@ -1,0 +1,7 @@
+{dir=rtl}
+Starts at the right
+{center}Centred{/center}
+{left}At the left{/left}
+{box width=24}In a box{/box}
+{wrap}{align=justify}A justified paragraph under rtl runs from the right, and its last line sits at the right{/align}{/wrap}
+{/dir}

@@ -1,0 +1,8 @@
+{-- A box with a field in it is drawn, so its sides run the whole height of the field's taller line. --}
+{box}
+Name: {field}
+Phone: {field}
+{/box}
+{box title=Sign border=rounded}
+{field height=12mm}
+{/box}

@@ -1,0 +1,34 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/now/examples/parking.chit
+---
+== plan
+native HARBOUR ST CAR PARK
+native ------------------------------------------------
+native Bay                                          B12
+native Entered                                  7:05 PM
+native Date                             Mon 23 Nov 2026
+native ------------------------------------------------
+native Pay at the machine before you leave
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"HARBOUR ST CAR PARK"
+LF
+ESC E 0 (bold)
+"------------------------------------------------"
+LF
+"Bay                                          B12"
+LF
+"Entered                                  7:05 PM"
+LF
+"Date                             Mon 23 Nov 2026"
+LF
+"------------------------------------------------"
+LF
+"Pay at the machine before you leave"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

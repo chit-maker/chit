@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/cut/tests/in-a-macro.chit
+---
+== plan
+native Order 1
+native Thank you
+native partial cut
+native Order 2
+native Thank you
+native partial cut
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Order 1"
+LF
+ESC a 1 (align)
+"Thank you"
+LF
+GS V 66 24 (cut)
+ESC a 0 (align)
+"Order 2"
+LF
+ESC a 1 (align)
+"Thank you"
+LF
+GS V 66 24 (cut)
+ESC a 0 (align)
+ESC 2 (default line spacing)

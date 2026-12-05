@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/examples/key.chit
+---
+== plan
+native stored logo A1
+native stored logo 1
+native stored logo Z9
+== problems
+warning[C047 unknown-logo]: logo `Z9` isn't in the printer settings' `[logos]`: the printer is asked for it anyway, and where it's drawn it's a labelled box
+  --> <chit>:4:1
+  |
+4 | {logo Z9}
+  | ^
+  help: store it with `chit logo upload`, or list it under `[logos]` if the printer has it
+== bytes
+GS ( L print NV graphics "A1" 1x1
+FS p 1 0 (print NV image 1)
+GS ( L print NV graphics "Z9" 1x1

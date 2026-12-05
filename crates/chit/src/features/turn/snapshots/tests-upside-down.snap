@@ -1,0 +1,54 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/upside-down.chit
+---
+== plan
+native Before
+native ADMIT ONE (turned by the printer (`ESC {`))
+native Seat 14, row F (turned by the printer (`ESC {`))
+native centred (turned by the printer (`ESC {`))
+native right (turned by the printer (`ESC {`))
+raster drawn, italic (italic; turned by chit: the printer doesn't turn pictures)
+native feed 30 dots
+raster barcode (drawn turned: not every printer turns its own barcode upside down)
+raster QR code (drawn turned: not every printer turns its own QR code upside down)
+native Table 4 (turned by the printer (`ESC {`))
+native Flat white (turned by the printer (`ESC {`))
+native Right (turned by the printer (`ESC {`))
+native After
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+ESC { [01] (upside down)
+GS v 0 raster 200x242 dots, digest 159feed9
+ESC J 30 (feed dots)
+GS v 0 raster 216x30 dots, digest 6c469dd9
+ESC a 2 (align)
+"right"
+LF
+"centred"
+ESC M 1 (font)
+"  "
+ESC M 0 (font)
+"    "
+LF
+"Seat 14, row F    "
+LF
+GS ! 0x11 (size 2x2)
+"ADMIT ONE"
+LF
+ESC a 1 (align)
+GS ! 0x00 (size 1x1)
+"Flat white"
+LF
+"Table 4"
+LF
+ESC a 0 (align)
+"Right"
+LF
+ESC { [00] (upside down)
+"After"
+LF
+ESC 2 (default line spacing)

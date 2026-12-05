@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/rtl-cells.chit
+---
+== plan
+raster הפוך .....................................  12.50 (`ה` isn't in any code page this printer has)
+raster עוגת גבינה (גדולה) ........................  18.00 (`ג` isn't in any code page this printer has)
+raster                    מוצר מחיר (`מ` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 576x90 dots, digest 9bae80f7

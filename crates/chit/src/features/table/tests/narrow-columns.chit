@@ -1,0 +1,4 @@
+{-- Auto columns that don't fit: the widest are narrowed until the table fits, and their text breaks at spaces (wrap is off). The short price column keeps its width. --}
+{table}
+{row}{cell}Ham and cheese toastie on sourdough with tomato{/cell}{cell}With a side of house salad and dressing{/cell}{cell}12.50{/cell}{/row}
+{/table}

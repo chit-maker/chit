@@ -1,0 +1,7 @@
+# A page of the printer's own, with no base: ASCII and the bytes listed.
+[codepages]
+cp437 = 0
+
+[codepages.katakana]
+page = 1
+chars = { 0xB1 = "ｱ", 0xB2 = "ｲ", 0xB3 = "ｳ" }

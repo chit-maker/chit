@@ -1,0 +1,7 @@
+{-- With room between the lines, a tone mark stacked over a vowel (น้ำ, ที่, ปั้น, ปี๊บ) and a letter's deep tail (ฤ, ญ) are drawn whole over the space next to their line, when the line there is drawn too, and the lines stay evenly spaced. The first line, with nothing drawn above it, grows to fit its marks instead. --}
+{spacing=32dots}
+{center}ที่นี่ เมนูอาหาร{/center}
+ต้มยำน้ำใส{leader}฿120
+ขอบคุณที่ใช้บริการ
+ปั้นขนม ปี๊บ ฤดูฝน บัญชี
+{/spacing}

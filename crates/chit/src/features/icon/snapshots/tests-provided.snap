@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/provided.chit
+---
+== plan
+native Printed ▣ Mon 23 Nov 2026, 19:05 (icons as defined characters)
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ▣ Paid in full                              │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster picture 576x30 dots (rule with an icon)
+== problems
+== bytes
+ESC & 3 125 126 (define characters 125 to 126, 3 bytes tall, digest 5e905940)
+ESC 3 30 (line spacing)
+"Printed "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Mon 23 Nov 2026, 19:05"
+LF
+GS v 0 raster 576x102 dots, digest befc3238
+ESC 2 (default line spacing)

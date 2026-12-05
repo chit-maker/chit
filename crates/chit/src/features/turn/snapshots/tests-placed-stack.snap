@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/placed-stack.chit
+---
+== plan
+raster picture 90x108 dots (a turned block is drawn)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 96x108 dots, digest f0ae5e41
+ESC a 0 (align)

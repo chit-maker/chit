@@ -1,0 +1,4 @@
+{-- In a box with less than 8 `ch` left after the text, the field goes on a line of its own, filling the box. --}
+{box width=12ch}
+Name: {field}
+{/box}

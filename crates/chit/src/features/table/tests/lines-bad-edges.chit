@@ -1,0 +1,5 @@
+{-- Bad cell `lines=` values, reported as the table's are: `all` with others is still every edge, `none` with others is left out, and a word that isn't an edge is left out. --}
+{table 1|auto}
+  {row}{cell lines=all+top}Tea{/cell}{cell lines=none+left}4.00{/cell}{/row}
+  {row lines=top+bottm}{cell}Cake{/cell}{cell}6.50{/cell}{/row}
+{/table}

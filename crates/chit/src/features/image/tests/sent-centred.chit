@@ -1,0 +1,2 @@
+{-- A small centred picture is sent at its own width (24 dots, 3 bytes a row), centred by the printer. --}
+{center}{image data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}{/center}

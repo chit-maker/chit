@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/tests/no-icon.chit
+---
+== plan
+native Top
+native feed 60 dots
+native a    b
+== problems
+error[C005 unknown-option]: `feed` has no option `icon`
+  --> <chit>:3:9
+  |
+3 | {feed 2 icon=star}
+  |         ^
+  help: options: n
+error[C005 unknown-option]: `space` has no option `icon`
+  --> <chit>:4:11
+  |
+4 | a{space 4 icon=star}b
+  |           ^
+  help: options: n
+== bytes
+ESC 3 30 (line spacing)
+"Top"
+LF
+ESC J 60 (feed dots)
+"a    b"
+LF
+ESC 2 (default line spacing)

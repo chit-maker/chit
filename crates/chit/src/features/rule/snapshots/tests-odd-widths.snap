@@ -1,0 +1,42 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/odd-widths.chit
+---
+== plan
+native ────────────────────────────────────────────────
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ──────────────── │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native ────────────────────────────────────────────────
+== problems
+warning[C080 does-nothing]: a rule with no width prints nothing
+  --> <chit>:2:13
+  |
+2 | {rule width=0}
+  |             ^
+warning[C008 does-not-fit]: `width=200%` is wider than the space here: the rule is shortened to fit
+  --> <chit>:3:13
+  |
+3 | {rule width=200%}
+  |             ^
+  help: use `width=100%` for the full width
+warning[C008 does-not-fit]: `width=30ch` is wider than the space here: the rule is shortened to fit
+  --> <chit>:5:13
+  |
+5 | {rule width=30ch}
+  |             ^
+  help: use `width=100%` for the full width
+warning[C004 bad-value]: `char=` is empty: printing an ordinary rule
+  --> <chit>:7:12
+  |
+7 | {rule char=}
+  |            ^
+  help: give a character or pattern, e.g. `char=*`
+== bytes
+ESC 3 30 (line spacing)
+"────────────────────────────────────────────────"
+LF
+GS v 0 raster 240x72 dots, digest 8037e3cc
+"────────────────────────────────────────────────"
+LF
+ESC 2 (default line spacing)

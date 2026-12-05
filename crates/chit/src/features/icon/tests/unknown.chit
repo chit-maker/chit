@@ -1,0 +1,3 @@
+{icon tik}
+{-- An icon named in `icon=` that isn't defined: the problem points at the name. --}
+Back at {now format=%H:%M icon=clok}

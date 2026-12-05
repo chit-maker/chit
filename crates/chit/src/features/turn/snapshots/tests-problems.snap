@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/problems.chit
+---
+== plan
+raster picture 60x204 dots (a turned block is drawn)
+raster picture 30x576 dots (a turned block is drawn)
+raster picture 30x48 dots (a turned block is drawn)
+raster picture 132x30 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+== problems
+warning[C081 length-needed]: wrapping needs a length: without `length=`, each line of a turn is as long as it's written
+  --> <chit>:2:1
+  |
+2 | {turn 90 wrap}
+  | ^
+  help: give the turn a `length=` to wrap to, e.g. `length=60mm`
+warning[C081 length-needed]: nothing in this turn sets its length, only things that fill it: it's 576 dots long, the room across
+  --> <chit>:6:1
+  |
+6 | {turn 90}{rule}{/turn}
+  | ^
+  help: give it a `length=`, e.g. `length=60mm`
+warning[C075 unused-option]: `x=` places a turn only in a canvas or layer: here it's ignored
+  --> <chit>:7:12
+  |
+7 | {turn 90 x=5}Here{/turn}
+  |            ^
+  help: remove it; the turn sits in the flow like a picture
+warning[C075 unused-option]: `length=` is for a turn of 90 or 270: upside down, the block keeps its width, and it's ignored
+  --> <chit>:8:18
+  |
+8 | {turn 180 length=20mm}Upside down{/turn}
+  |                  ^
+  help: remove it
+== bytes
+GS v 0 raster 136x858 dots, digest 172f6adb

@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/chars.chit
+---
+== plan
+native A----------------------------------------------1
+native B______________________________________________2
+raster C→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→3 (`→` isn't in any code page this printer has)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"A----------------------------------------------1"
+LF
+"B______________________________________________2"
+LF
+GS v 0 raster 576x30 dots, digest 9d5b770e
+ESC 2 (default line spacing)

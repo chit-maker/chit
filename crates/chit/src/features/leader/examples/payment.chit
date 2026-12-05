@@ -1,0 +1,9 @@
+{center}{bold}CARD PAYMENT{/bold}{/center}
+{rule char=-}
+Card{leader char=" "}Visa ****1234
+Entry{leader char=" "}Contactless
+Auth code{leader char=" "}083412
+Terminal{leader char=" "}T-0042
+{rule char=-}
+{bold}AMOUNT{leader char=" "}AUD 21.00{/bold}
+{center}APPROVED{/center}

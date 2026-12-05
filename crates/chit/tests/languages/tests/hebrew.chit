@@ -1,0 +1,5 @@
+{-- A Hebrew line reads right to left and, with no alignment set, prints at the right. Numbers keep their order and lead to the left; `{center}` and an explicit `{left}` are kept. --}
+שלום עולם
+מחיר 12.50
+{center}תודה רבה{/center}
+{left}שלום משמאל{/left}

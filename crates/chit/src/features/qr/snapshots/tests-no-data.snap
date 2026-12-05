@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/no-data.chit
+---
+== plan
+== problems
+error[C006 missing-required]: `qr` needs data: `{qr https://example.com}`
+  --> <chit>:2:1
+  |
+2 | {qr/}
+  | ^
+error[C006 missing-required]: `qr` needs data: `{qr https://example.com}`
+  --> <chit>:3:1
+  |
+3 | {qr}   {/qr}
+  | ^
+== bytes

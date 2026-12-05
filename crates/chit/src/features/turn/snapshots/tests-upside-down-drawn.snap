@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/upside-down-drawn.chit
+---
+== plan
+raster picture 192x30 dots (raster=always)
+raster picture 180x30 dots (upside down, with no text the printer could print itself)
+raster picture 576x78 dots (box containing a picture)
+raster picture 30x96 dots (a turned block is drawn)
+native Outer (turned by the printer (`ESC {`))
+raster picture 168x30 dots (a turn inside a turn is drawn; turned by chit: the printer doesn't turn pictures)
+== problems
+warning[C080 does-nothing]: this turn and the ones round it add up to 360°: its content prints upright
+  --> <chit>:8:7
+  |
+8 | {turn 180}Inner, upright{/turn}
+  |       ^
+  help: remove both turns, or turn by a different angle
+== bytes
+GS v 0 raster 576x234 dots, digest a54d8cfa
+ESC { [01] (upside down)
+GS v 0 raster 168x30 dots, digest 00972724
+ESC 3 30 (line spacing)
+ESC a 2 (align)
+"Outer         "
+LF
+ESC { [00] (upside down)
+ESC a 0 (align)
+ESC 2 (default line spacing)

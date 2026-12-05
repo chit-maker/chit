@@ -1,0 +1,9 @@
+{-- `draw text` turned by `rotate=`, at `size=` and `bold`, and anchored on its right with `align=right`. --}
+{canvas height=40}
+{draw text x=5 y=20 rotate=90 text=Up/}
+{draw text x=15 y=20 rotate=270 text=Down/}
+{draw text x=30 y=10 size=2x bold text=Big/}
+{draw text x=30 y=28 size=3x text=X/}
+{draw line x1=95% y1=30 x2=95% y2=40}
+{draw text x=95% y=35 align=right text=Right/}
+{/canvas}

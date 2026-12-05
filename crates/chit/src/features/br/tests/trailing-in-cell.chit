@@ -1,0 +1,4 @@
+{-- Trailing {br}s in a cell keep their empty lines, as at the end of a source line: three breaks after a line leave three empty lines, room to sign in. The row is as tall as that cell; the other cell stays at the top. --}
+{table 1|1 lines=all}
+{row}{cell}SALES COUNTER{br}{br}{br}{/cell}{cell}CLERK{/cell}{/row}
+{/table}

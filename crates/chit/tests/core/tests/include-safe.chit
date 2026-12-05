@@ -1,0 +1,7 @@
+{-- Under `--safe` with `--files parts`: `line.chit` is found in `parts/`, after the chit's own folder (not allowed). A file outside it is `file-outside`, an `{import}` too; a `$param` naming a file is refused before anything is read. --}
+{params part=parts/line.chit}
+{include line.chit}
+{include ../tests/include-problems.chit}
+{import ../tests/import-only.chit}
+{include $part}
+{import $part}

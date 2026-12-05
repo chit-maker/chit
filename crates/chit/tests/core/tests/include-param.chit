@@ -1,0 +1,7 @@
+{-- A parameter's value chooses the file, as if it were written in the chit: the caller's `part` (from `include-param.json`) wins over the default and its line prints, `{import $styles}` brings `shout`, and a macro's parameter chooses an include too. --}
+{params part=parts/nothere.chit styles=parts/styles.chit}
+{import $styles only=shout}
+{include $part}
+{shout}Loud{/shout}
+{def from f}{include $f}{/def}
+{from f=parts/long-word.chit}

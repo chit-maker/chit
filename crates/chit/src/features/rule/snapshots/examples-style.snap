@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/examples/style.chit
+---
+== plan
+raster picture 576x210 dots (table with a picture or rotated cell)
+== problems
+== bytes
+GS v 0 raster 576x210 dots, digest 30cacc09

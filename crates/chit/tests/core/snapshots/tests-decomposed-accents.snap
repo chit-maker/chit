@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/decomposed-accents.chit
+---
+== plan
+native Café
+native Café
+native Café and café, déjà vu
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Café"
+LF
+"Café"
+LF
+"Café and café, déjà vu"
+LF
+ESC 2 (default line spacing)

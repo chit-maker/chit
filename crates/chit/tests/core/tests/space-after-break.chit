@@ -1,0 +1,3 @@
+{-- A cut or raw bytes mid-line end the line, and the space after the tag is dropped, as at any line's start. --}
+Table 4 {cut} Table 7
+Before {raw 07} after

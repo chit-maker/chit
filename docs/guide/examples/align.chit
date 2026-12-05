@@ -1,0 +1,7 @@
+{left}Left, where every line starts{/left}
+{center}Centred{/center}
+{right}Right{/right}
+{justify wrap}
+Justified text runs to both edges. It needs wrap on, since
+only a paragraph that wraps has lines to stretch.
+{/justify}

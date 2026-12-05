@@ -1,0 +1,37 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/examples/n.chit
+---
+== plan
+native One line down:
+native feed 30 dots
+native Two lines down:
+native feed 60 dots
+native Half a line down:
+native feed 15 dots
+native 5 mm down:
+native feed 40 dots
+native 24 dots down:
+native feed 24 dots
+native Done.
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"One line down:"
+LF
+ESC J 30 (feed dots)
+"Two lines down:"
+LF
+ESC J 60 (feed dots)
+"Half a line down:"
+LF
+ESC J 15 (feed dots)
+"5 mm down:"
+LF
+ESC J 40 (feed dots)
+"24 dots down:"
+LF
+ESC J 24 (feed dots)
+"Done."
+LF
+ESC 2 (default line spacing)

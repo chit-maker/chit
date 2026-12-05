@@ -1,0 +1,23 @@
+{-- A weather forecast, filled in by a script from a forecast service: emoji for the
+   weather, the outline display face, and leaders for the days ahead. --}
+{box border=rounded pad=1,1}
+{center}{font=display}{size=3x}{bold}Forecast{/bold}{/size}
+{size=1.25x}Hometown · Saturday 5 December · 7:30am{/size}{/font}{/center}
+{rule thick}
+{center}{font=display}
+{size=1.5x}Today · Saturday{/size}
+{size=4x}🌤 {bold}29°{/bold}{/size}
+{size=1.8x}Mostly clear{/size}
+{size=1.3x}Low 17°  💧 10%{/size}
+{size=1.3x}☀ UV 10 very high  💨 NE 18 km/h{/size}
+{size=1.3x}🌅 5:41am   🌙 8:02pm{/size}
+{/font}{/center}
+{rule dashed}
+{font=display size=1.4x}
+⛅ Sun  Partly cloudy{leader char=" "}19–31°
+🌦 Mon  Showers{leader char=" "}16–24°
+☁ Tue  Cloudy{leader char=" "}15–22°
+☀ Wed  Clear{leader char=" "}14–27°
+{/font}
+{/box}
+{cut}

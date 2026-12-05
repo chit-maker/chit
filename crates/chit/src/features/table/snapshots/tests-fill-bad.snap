@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/fill-bad.chit
+---
+== plan
+native Typo                     No such fill
+== problems
+error[C004 bad-value]: `blak` is not a value for `fill`: did you mean `black`? (allowed: none, dots, hatch, crosshatch, grey25, grey50, grey75, black, paper)
+  --> <chit>:3:17
+  |
+3 | {row}{cell fill=blak}Typo{/cell}{cell fill=red}No such fill{/cell}{/row}
+  |                 ^
+error[C004 bad-value]: `red` is not a value for `fill` (allowed: none, dots, hatch, crosshatch, grey25, grey50, grey75, black, paper)
+  --> <chit>:3:44
+  |
+3 | {row}{cell fill=blak}Typo{/cell}{cell fill=red}No such fill{/cell}{/row}
+  |                                            ^
+== bytes
+ESC 3 30 (line spacing)
+"Typo                     No such fill"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,39 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/raster-never-border.chit
+---
+== plan
+native ┌───────────────────────┬──────────────────────┐
+native │ Rounded               │ square               │
+native └───────────────────────┴──────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ Dashed                 solid                 │
+native └──────────────────────────────────────────────┘
+== problems
+warning[C076 cannot-draw]: this table needs drawing (`border=rounded` isn't in the printer's characters), and raster=never forbids it: its border is `single`
+  --> <chit>:3:15
+  |
+3 | {table border=rounded lines=cols}
+  |               ^
+  help: allow drawing here (`raster=auto`), or use `border=single` or `border=double`
+warning[C076 cannot-draw]: this table needs drawing (`border=dashed` isn't in the printer's characters), and raster=never forbids it: its border is `single`
+  --> <chit>:6:15
+  |
+6 | {table border=dashed}
+  |               ^
+  help: allow drawing here (`raster=auto`), or use `border=single` or `border=double`
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────────────┬──────────────────────┐"
+LF
+"│ Rounded               │ square               │"
+LF
+"└───────────────────────┴──────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Dashed                 solid                 │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

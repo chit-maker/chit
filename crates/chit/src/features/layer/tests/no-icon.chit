@@ -1,0 +1,6 @@
+{-- `{behind}` and `{front}` are drawings layered on their block, with no line for an icon to come before, so `icon=` is an unknown option on each, and the layers are still drawn. --}
+{box}
+{behind icon=star}{draw rect x=0 y=0 w=100% h=100% fill=grey25}{/behind}
+{front icon=star}{draw line x1=0 y1=0 x2=100% y2=100%}{/front}
+Paid
+{/box}

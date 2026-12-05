@@ -1,0 +1,7 @@
+{-- Shares that don't divide evenly give the spare `ch` one at a time from the left: 46ch as 16, 15, 15; 44ch as 15, 15, 14. --}
+{table 1|1|1 lines=cols pad=0}
+{row}{cell}16{/cell}{cell}15{/cell}{cell}15{/cell}{/row}
+{/table}
+{table 1|1|1 border=single lines=cols pad=0}
+{row}{cell}15{/cell}{cell}15{/cell}{cell}14{/cell}{/row}
+{/table}

@@ -1,0 +1,37 @@
+# A generic 80 mm printer with Chinese built in (GBK), as most printers sold
+# in China are.
+#
+# An example to copy and edit. Everything not here is chit's default, which
+# follows Epson's documented behaviour, but draws QR codes, barcodes and box
+# lines until the settings say the printer's own work: generic-80mm.toml has
+# every setting, with what it means, and docs/printers/settings.md too.
+#
+# Font paths are relative to this file: copy the file elsewhere and change
+# them, or copy the fonts with it.
+
+name = "generic-chinese-80mm"
+
+width_dots = 576
+
+# The printer's own Chinese font: characters in the set print natively, in
+# double-byte mode (`FS &`), two bytes and two `mono` cells each. GBK holds
+# simplified and traditional characters. A printer whose self-test says
+# GB18030 usually reads only its two-byte codes, which are GBK: keep "gbk".
+# Others: "gb2312" (simplified only), "big5" (traditional).
+double_byte = "gbk"
+double_byte_size = "24x24"  # its characters' size at 1x; "16x16" or "20x20" on some 58 mm printers
+
+# Epson's numbers; check your printer's self-test, as generic-80mm.toml says.
+[codepages]
+cp437  = 0
+cp1252 = 16
+cp858  = 19
+
+# What the set lacks (characters outside GBK, other scripts) is drawn in a
+# fallback font, and the preview draws the printer's own Chinese in it too.
+# The repo's Noto Sans SC is cut down to the characters the docs use: for
+# real text, point `sc` at the full font (fonts/README.md says where it's from).
+[fonts]
+display = { regular = "../fonts/ChitDisplay-Regular.ttf", bold = "../fonts/ChitDisplay-Bold.ttf" }
+sc = "../fonts/NotoSansSC-Bold-subset.ttf"
+fallback = ["sc"]

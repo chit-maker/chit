@@ -1,0 +1,41 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/tests/modes-continue.chit
+---
+== plan
+native right
+native still right
+native bold
+native still bold plain
+native TWO
+native LINES
+native after
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 2 (align)
+"right"
+LF
+"still right"
+LF
+ESC a 0 (align)
+ESC E 1 (bold)
+"bold"
+LF
+"still bold "
+ESC E 0 (bold)
+"plain"
+LF
+ESC a 1 (align)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"TWO"
+LF
+"LINES"
+LF
+ESC a 0 (align)
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+"after"
+LF
+ESC 2 (default line spacing)

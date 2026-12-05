@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/examples/rtl.chit
+---
+== plan
+native Total......................................12.00
+native Paid by card
+raster Table 4 · קפה (`ק` isn't in any code page this printer has)
+native ────────────────────────
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"12.00......................................Total"
+LF
+ESC a 2 (align)
+"Paid by card"
+LF
+GS v 0 raster 168x30 dots, digest a49de653
+"────────────────────────"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

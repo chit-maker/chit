@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/drawn-lines.chit
+---
+== plan
+native Flat white..................................4.50
+raster קפה הפוך ...................................14.00 (`ק` isn't in any code page this printer has)
+native Espresso....................................3.00
+raster ข้าวผัดกุ้ง ...................................60.00 (`ข` isn't in any code page this printer has)
+raster ▣ Ready..................................7:20pm (icon: the printer lacks ESC &)
+native Long black..................................4.00
+raster עוגה ................9.50 (`ע` isn't in any code page this printer has)
+native Scone...............5.00
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Flat white..................................4.50"
+LF
+GS v 0 raster 576x30 dots, digest 80754a63
+"Espresso....................................3.00"
+LF
+GS v 0 raster 576x60 dots, digest c7cd0ffc
+"Long black..................................4.00"
+LF
+GS v 0 raster 576x60 dots, digest c3dc47f9
+GS ! 0x11 (size 2x2)
+"Scone...............5.00"
+LF
+GS ! 0x00 (size 1x1)
+ESC 2 (default line spacing)

@@ -1,0 +1,9 @@
+# A printer whose font has GB 2312, the Simplified Chinese set, for the
+# double-byte tests; Noto Sans JP (see fonts/README.md) draws its
+# characters in the preview, and what goes raster.
+name = "doublebyte"
+double_byte = "gb2312"
+
+[fonts]
+jp = "../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["jp"]

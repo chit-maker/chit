@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/length-wraps.chit
+---
+== plan
+raster picture 150x320 dots (a turned block is drawn)
+== problems
+== bytes
+GS v 0 raster 152x320 dots, digest 23dcf89c

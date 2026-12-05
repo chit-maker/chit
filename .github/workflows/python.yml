@@ -1,0 +1,283 @@
+# The Python package (crates/chit-py, published as `chit-maker`, imported as `chit`):
+# wheels for every platform, an sdist, and the tests on Python 3.11 to 3.15.
+#
+# Each platform gets three wheels:
+#   - abi3, built with 3.11: one wheel for every CPython from 3.11 on (with the GIL).
+#   - cp314t, built with 3.14t: free-threaded 3.14, which can't load abi3 wheels.
+#   - abi3t, built with 3.15: 3.15 and newer, with or without the GIL (PEP 803).
+# pip picks the right one. Free-threaded wheels aren't built for 32-bit ARM.
+#
+# A tag `v` plus the workspace version (Cargo.toml) also uploads them to PyPI: `release`
+# checks them, and `publish` uploads them.
+
+name: python
+
+on:
+  push:
+    branches: [main]
+    tags: ["*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PKG: crates/chit-py
+
+jobs:
+  linux:
+    # manylinux2014 (glibc 2.17) for the abi3 wheel, so it installs on old systems and
+    # older Raspberry Pi OS; manylinux_2_28, whose images carry 3.14t and 3.15, for the others.
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64, runner: ubuntu-latest, freethreaded: true }
+          - { target: aarch64, runner: ubuntu-24.04-arm, freethreaded: true }
+          - { target: armv7, runner: ubuntu-latest, freethreaded: false } # Raspberry Pi, 32-bit
+    steps:
+      - uses: actions/checkout@v7
+      - name: abi3 (3.11+)
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          manylinux: "2014"
+          args: --release --out dist -i python3.11
+      - name: cp314t
+        if: matrix.freethreaded
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          manylinux: "2_28"
+          args: --release --out dist -i python3.14t
+      - name: abi3t (3.15+)
+        if: matrix.freethreaded
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          manylinux: "2_28"
+          args: --release --out dist -i python3.15
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-linux-${{ matrix.target }}
+          path: ${{ env.PKG }}/dist
+
+  musllinux:
+    # Alpine and other musl systems.
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64, runner: ubuntu-latest, freethreaded: true }
+          - { target: aarch64, runner: ubuntu-24.04-arm, freethreaded: true }
+          - { target: armv7, runner: ubuntu-latest, freethreaded: false }
+    steps:
+      - uses: actions/checkout@v7
+      - name: abi3 (3.11+)
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          manylinux: musllinux_1_2
+          args: --release --out dist -i python3.11
+      - name: cp314t
+        if: matrix.freethreaded
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          manylinux: musllinux_1_2
+          args: --release --out dist -i python3.14t
+      - name: abi3t (3.15+)
+        if: matrix.freethreaded
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          manylinux: musllinux_1_2
+          args: --release --out dist -i python3.15
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-musllinux-${{ matrix.target }}
+          path: ${{ env.PKG }}/dist
+
+  macos-windows:
+    # Native runners for each: no cross-compiling, and the interpreters come from uv.
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macos-x86_64, runner: macos-15-intel, target: x86_64 }
+          - { name: macos-aarch64, runner: macos-15, target: aarch64 }
+          - { name: windows-x64, runner: windows-latest, target: x64 }
+          - { name: windows-arm64, runner: windows-11-arm, target: aarch64 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Pythons
+        id: py
+        run: |
+          uv python install 3.11 3.14t 3.15
+          echo "py311=$(uv python find 3.11)" >> "$GITHUB_OUTPUT"
+          echo "py314t=$(uv python find 3.14t)" >> "$GITHUB_OUTPUT"
+          echo "py315=$(uv python find 3.15)" >> "$GITHUB_OUTPUT"
+      - name: abi3 (3.11+)
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          args: --release --out dist -i ${{ steps.py.outputs.py311 }}
+      - name: cp314t
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          args: --release --out dist -i ${{ steps.py.outputs.py314t }}
+      - name: abi3t (3.15+)
+        uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          target: ${{ matrix.target }}
+          args: --release --out dist -i ${{ steps.py.outputs.py315 }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-${{ matrix.name }}
+          path: ${{ env.PKG }}/dist
+
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: PyO3/maturin-action@v1
+        with:
+          sccache: true
+          working-directory: ${{ env.PKG }}
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sdist
+          path: ${{ env.PKG }}/dist
+
+  test:
+    # The built wheels, installed with uv, on every supported Python. The tests compare
+    # with the `chit` command, which conftest.py builds with cargo.
+    needs: [linux, macos-windows]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15", "3.14t", "3.15t"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - run: cargo build -p chit-cli
+      - name: pytest
+        working-directory: ${{ env.PKG }}
+        # --no-project: test the wheel from dist, not a build of the source here.
+        run: >
+          uv run --isolated --no-project --python ${{ matrix.python }}
+          --find-links ../../dist --with chit-maker --with pytest --with pillow
+          pytest -q
+
+  release:
+    # Everything that could refuse a release, before the upload: a version burns on
+    # upload, and can be yanked but never replaced.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, musllinux, macos-windows, sdist]
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      # The whole history: whether the tag is on main is a question about ancestry.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: The tag and Cargo.toml name the same version
+        id: version
+        run: |
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('Cargo.toml', 'rb'))['workspace']['package']['version'])")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag is $GITHUB_REF_NAME and Cargo.toml says $version." >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: The tagged commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "$GITHUB_REF_NAME is not on main." >&2
+            exit 1
+          fi
+      - name: The version is not already on PyPI
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/chit-maker/$VERSION/json")
+          case "$status" in
+            404) echo "chit-maker $VERSION is not on PyPI." ;;
+            200) echo "chit-maker $VERSION is already on PyPI, and a version is never replaced." >&2; exit 1 ;;
+            *)   echo "PyPI answered $status, which says nothing either way." >&2; exit 1 ;;
+          esac
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: astral-sh/setup-uv@v10.4.2
+      # twine renders the README as PyPI will, so a description that won't show is found here.
+      - name: Check the metadata
+        run: uvx twine check --strict dist/*
+      - name: Every file is this version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          ls dist
+          if ls dist | grep -v -- "^chit_maker-$VERSION[-.]"; then
+            echo "The files above aren't chit-maker $VERSION." >&2
+            exit 1
+          fi
+
+  publish:
+    # Trusted publishing: PyPI trusts this workflow in this repository in the `pypi`
+    # environment, so there's no token.
+    needs: [release, test]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/chit-maker/${{ needs.release.outputs.version }}/
+    permissions:
+      # Lets this job, and only this job, prove to PyPI which workflow it is.
+      id-token: write
+    steps:
+      # The files the checks passed, not a second build.
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1

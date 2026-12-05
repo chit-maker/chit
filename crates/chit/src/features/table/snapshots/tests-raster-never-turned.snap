@@ -1,0 +1,46 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/raster-never-turned.chit
+---
+== plan
+native ┌──────┬───────────────────────────────────────┐
+native │ Row  │ never on the row                      │
+native ├──────┼───────────────────────────────────────┤
+native │ Cell │ never on the cell                     │
+native └──────┴───────────────────────────────────────┘
+native Alone a row on its own
+== problems
+warning[C076 cannot-draw]: this cell needs drawing (`rotate=90`), and raster=never forbids it: its content prints upright
+  --> <chit>:3:32
+  |
+3 | {row raster=never}{cell rotate=90}Row{/cell}{cell}never on the row{/cell}{/row}
+  |                                ^
+  help: allow drawing here (`raster=auto`), or leave out `rotate`
+warning[C076 cannot-draw]: this cell needs drawing (`rotate=270`), and raster=never forbids it: its content prints upright
+  --> <chit>:4:19
+  |
+4 | {row}{cell rotate=270 raster=never}Cell{/cell}{cell}never on the cell{/cell}{/ro…
+  |                   ^
+  help: allow drawing here (`raster=auto`), or leave out `rotate`
+warning[C076 cannot-draw]: this cell needs drawing (`rotate=90`), and raster=never forbids it: its content prints upright
+  --> <chit>:6:39
+  |
+6 | {row auto|1 raster=never}{cell rotate=90}Alone{/cell}{cell}a row on its own{/cel…
+  |                                       ^
+  help: allow drawing here (`raster=auto`), or leave out `rotate`
+== bytes
+ESC 3 24 (line spacing)
+"┌──────┬───────────────────────────────────────┐"
+LF
+"│ Row  │ never on the row                      │"
+LF
+"├──────┼───────────────────────────────────────┤"
+LF
+"│ Cell │ never on the cell                     │"
+LF
+"└──────┴───────────────────────────────────────┘"
+LF
+ESC 3 30 (line spacing)
+"Alone a row on its own"
+LF
+ESC 2 (default line spacing)

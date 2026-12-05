@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/rtl-title.chit
+---
+== plan
+raster picture 346x72 dots (box with a title in an outline font)
+raster picture 346x72 dots (box with a title in an outline font)
+== problems
+== bytes
+GS v 0 raster 344x144 dots, digest 238598da

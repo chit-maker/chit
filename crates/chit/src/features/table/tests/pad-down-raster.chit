@@ -1,0 +1,5 @@
+{-- Padding at the top and bottom in a raster table (a rotated cell makes it raster): the lines and the content move together, and `valign=middle` centres the printed letters in the cell's whole height, padding included (two lines above, none below), so they sit in the middle of the row. --}
+{table auto|1 border=single lines=all pad=1,1|2,1,0}
+{row}{cell rotate=90}Side{/cell}{cell valign=middle}middle{/cell}{/row}
+{row}{cell}a{/cell}{cell valign=bottom}bottom{/cell}{/row}
+{/table}

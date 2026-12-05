@@ -1,0 +1,32 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/big.chit
+---
+== plan
+native 大米 (the printer's own GB2312 characters)
+native 牛肉 12.50 (the printer's own GB2312 characters)
+native 茶 (the printer's own GB2312 characters)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+FS ! 0x0c (kanji size 2x2)
+GS ! 0x11 (size 2x2)
+double-byte "大米" (B4 F3 C3 D7)
+LF
+FS ! 0x04 (kanji size 2x1)
+GS ! 0x10 (size 2x1)
+double-byte "牛肉" (C5 A3 C8 E2)
+FS . (kanji mode off)
+" 12.50"
+LF
+FS & (kanji mode on)
+FS ! 0x0c (kanji size 2x2)
+GS ! 0x22 (size 3x3)
+double-byte "茶" (B2 E8)
+LF
+FS . (kanji mode off)
+FS ! 0x00 (kanji size 1x1)
+GS ! 0x00 (size 1x1)
+ESC 2 (default line spacing)

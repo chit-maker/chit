@@ -1,0 +1,3 @@
+name = "raster-never-content"
+native_box_lines = true    # as the folder's printer.toml
+native_qr = true           # so the QR code in the box stays the printer's own

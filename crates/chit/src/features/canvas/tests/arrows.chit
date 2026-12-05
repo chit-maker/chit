@@ -1,0 +1,12 @@
+{-- arrow=start, end and both on lines and paths, across, steep and diagonal; the line stops where the head begins, and a thicker line gets a bigger head. --}
+{canvas height=48mm}
+  {draw line x1=2 y1=4 x2=28 y2=4 arrow=end}
+  {draw line x1=2 y1=12 x2=28 y2=12 arrow=start style=dashed}
+  {draw line x1=2 y1=20 x2=28 y2=20 arrow=both style=thick}
+  {draw line x1=2 y1=28 x2=28 y2=36 arrow=end}
+  {draw path points="18,46 6,39" arrow=end stroke=6dots}
+  {draw line x1=34 y1=46 x2=36 y2=2 arrow=end}
+  {draw line x1=42 y1=2 x2=43 y2=46 arrow=both stroke=3dots}
+  {draw line x1=48 y1=46 x2=56 y2=2 arrow=start style=wavy}
+  {draw path points="62,46 62,34 70,26 70,2" arrow=end style=dotted}
+{/canvas}

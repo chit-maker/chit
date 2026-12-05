@@ -1,0 +1,7 @@
+# The repo's Hebrew and Thai fonts (see fonts/README.md), so some lines are drawn, and no defined characters, so icons are drawn too.
+lacks = ["ESC &"]
+
+[fonts]
+hebrew = "../../../../../../fonts/NotoSansHebrew-Bold-subset.ttf"
+thai = "../../../../../../fonts/NotoSansThai-Bold-subset.ttf"
+fallback = ["hebrew", "thai"]

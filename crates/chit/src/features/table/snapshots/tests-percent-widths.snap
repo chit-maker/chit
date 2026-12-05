@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/percent-widths.chit
+---
+== plan
+native Half                    │x   │y │Ten       │Auto
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"Half                    │x   │y │Ten       │Auto"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/blank-lines.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Tea                                    4.00  │
+native └───────────────────────────────────────┬──────┤
+native                                         │ 6.50 │
+native                                         └──────┘
+== problems
+error[C075 unused-option]: a blank cell has no lines: `lines=` is left out
+  --> <chit>:4:36
+  |
+4 |   {row lines=top}{cell blank lines=top/}{cell lines=left}6.50{/cell}{/row}
+  |                                    ^
+  help: the cells beside it can draw the line between: put `lines=` on one of them
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Tea                                    4.00  │"
+LF
+"└───────────────────────────────────────┬──────┤"
+LF
+"                                        │ 6.50 │"
+LF
+"                                        └──────┘"
+LF
+ESC 2 (default line spacing)

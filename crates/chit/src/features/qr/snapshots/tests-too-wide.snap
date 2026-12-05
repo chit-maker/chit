@@ -1,0 +1,31 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/too-wide.chit
+---
+== plan
+native QR code
+native          Too wide
+== problems
+warning[C008 does-not-fit]: the QR code would be 1232 dots wide at size=16, but there's room for 576: it's printed at size=7
+  --> <chit>:2:1
+  |
+2 | {qr size=16}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…
+  | ^
+  help: use size=7, or less data
+error[C008 does-not-fit]: the QR code is 141 modules across, but there's room for 96 dots: it doesn't fit even at size=1
+  --> <chit>:4:12
+  |
+4 | {row}{cell}{qr size=1}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…
+  |            ^
+  help: use less data, a lower `level=`, or `quiet=off`
+== bytes
+ESC 3 30 (line spacing)
+GS ( k QR model 2
+GS ( k QR module 7
+GS ( k QR level 49
+GS ( k QR store "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+GS ( k QR print
+LF
+"         Too wide"
+LF
+ESC 2 (default line spacing)

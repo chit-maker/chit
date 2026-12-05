@@ -1,0 +1,7 @@
+{-- A title in Arabic or Hebrew is drawn (no code page has it), joined and right to left, and sits at the right unless `title-align` says otherwise. --}
+{box title="طلبك" width=60%}
+قهوتان
+{/box}
+{box title="הזמנה" title-align=left width=60%}
+שתי כוסות קפה
+{/box}

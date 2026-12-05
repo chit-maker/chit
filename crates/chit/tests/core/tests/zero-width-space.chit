@@ -1,0 +1,6 @@
+{-- A zero-width space (U+200B) takes no room and prints nothing, not a box, and a long word breaks there instead of between letters. --}
+ab​cd|
+{wrap}
+Supercalifragilisticexpialidocious​antidisestablishmentarianism
+{/wrap}
+Supercalifragilisticexpialidocious​antidisestablishmentarianism

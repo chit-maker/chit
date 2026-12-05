@@ -1,0 +1,4 @@
+{-- stroke= sets a drawn rule's weight exactly, in dots or mm. --}
+{rule stroke=8dots}
+{rule dashed stroke=4dots}
+{rule stroke=1mm width=50% align=center}

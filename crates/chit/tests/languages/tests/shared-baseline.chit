@@ -1,0 +1,15 @@
+{-- On a drawn line all the text sits on one baseline: the outline fonts come down to `mono`'s (row 21 of Chit Printer A's cell), so English beside Hebrew, Arabic, Thai, Hindi or Japanese reads as one line, at 1x and big, underlined (one line under both), inverse (one band), and in a box. A line with no `mono` letters keeps the outline fonts' own baseline, row 19. --}
+Hxg תודה רבה Hxg
+Hxg شكرا Hxg
+Hxg ขอบคุณ Hxg
+Hxg धन्यवाद Hxg
+Hxg ありがとう Hxg
+{underline}Hxg תודה רבה ขอบคุณ ありがとう Hxg{/underline}
+{big}Hxg תודה ขอบคุณ Hxg{/big}
+{big}{underline}Hxg ありがとう{/underline}{/big}
+{inverse}Hxg תודה ขอบคุณ ありがとう Hxg{/inverse}
+{box}
+Thank you תודה רבה
+Total รวม 120
+{/box}
+תודה רבה ขอบคุณ ありがとう

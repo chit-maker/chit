@@ -1,0 +1,10 @@
+{-- raster=always round a table makes the whole table one picture, its lines and border too. Set on one cell, it reaches only that cell's content: the lines stay native characters. --}
+{raster=always}
+{table 1|1 lines=all border=single}
+{row}{cell}Tea{/cell}{cell}2.50{/cell}{/row}
+{row}{cell}Cake{/cell}{cell}3.00{/cell}{/row}
+{/table}
+{/raster}
+{table 1|1 lines=all border=single}
+{row}{cell raster=always}Tea{/cell}{cell}2.50{/cell}{/row}
+{/table}

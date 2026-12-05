@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/raster-always.chit
+---
+== plan
+raster picture 576x120 dots (raster=always)
+native ┌───────────────────────┬──────────────────────┐
+raster │ Tea                   │ 2.50                 │ (raster=always)
+native └───────────────────────┴──────────────────────┘
+== problems
+== bytes
+GS v 0 raster 576x120 dots, digest 67438556
+ESC 3 24 (line spacing)
+"┌───────────────────────┬──────────────────────┐"
+LF
+GS v 0 raster 576x24 dots, digest e4ee3ab0
+"└───────────────────────┴──────────────────────┘"
+LF
+ESC 2 (default line spacing)

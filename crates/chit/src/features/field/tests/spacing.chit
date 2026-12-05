@@ -1,0 +1,5 @@
+{-- A field's line is as tall as the field needs, and a `spacing=` closer than that is widened to it, with a warning. Lines of text either side keep their place. --}
+Before
+Name: {field}
+{spacing=24dots}Phone: {field}{/spacing}
+After

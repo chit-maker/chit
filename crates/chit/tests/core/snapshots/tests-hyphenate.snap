@@ -1,0 +1,44 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/hyphenate.chit
+---
+== plan
+native Accommodation is provided at the conference cen-
+native tre, extraordinarily comfortable.
+native (blank line)
+native Accommodation is provided at the conference
+native centre, extraordinarily comfortable.
+native (blank line)
+native Soft hyphens break only there, at a big confer-
+native ence centre, extraordinary.
+native (blank line)
+native After a hyphen: the plan we have is a well-
+native established arrangement.
+native (blank line)
+raster Raster text hyphenates the same way: accommoda- (italic)
+raster tion is provided, extraordinarily. (italic)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Accommodation is provided at the conference cen-"
+LF
+"tre, extraordinarily comfortable."
+LF
+LF
+"Accommodation is provided at the conference"
+LF
+"centre, extraordinarily comfortable."
+LF
+LF
+"Soft hyphens break only there, at a big confer-"
+LF
+"ence centre, extraordinary."
+LF
+LF
+"After a hyphen: the plan we have is a well-"
+LF
+"established arrangement."
+LF
+LF
+GS v 0 raster 568x60 dots, digest bd687067
+ESC 2 (default line spacing)

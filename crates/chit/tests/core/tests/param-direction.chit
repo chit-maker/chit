@@ -1,0 +1,9 @@
+{-- A parameter's value is isolated (FSI…PDI), so its direction can't reach the text beside it. `$item` ends with an RLO (U+202E), which would print the price after it backwards, as `05.21`; here it doesn't, with a leader too. `$long` has its RLO on the part that wraps onto the price's line, and `$escape` tries to close the isolate with a PDI of its own: neither turns its price. Each value's override is warned once, where it's first used. A macro's argument is isolated too. Typed in the chit, an RLO turns what follows it, as it says. --}
+{params item long escape}
+{def price name}{$name} 1.00{/def}
+{$item} 12.50
+{$item}{leader}12.50
+{$long} 9.99
+{$escape} 3.00
+{price "Tea‮"}
+Typed ‮4.00

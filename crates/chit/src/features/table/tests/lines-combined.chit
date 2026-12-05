@@ -1,0 +1,19 @@
+{-- `lines=` values join with `+`: `cols+header` is column lines and a line under the header only; `rows+cols` is every line, as `all`; `header+rows` adds nothing to `rows`. All native, with CP437 joins. --}
+{table 1|auto|auto border=single lines=cols+header}
+  {row header}{cell}Item{/cell}{cell}Qty{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Flat white{/cell}{cell}2{/cell}{cell}10.40{/cell}{/row}
+  {row}{cell}Banana bread{/cell}{cell}1{/cell}{cell}6.50{/cell}{/row}
+{/table}
+{table 1|auto|auto border=single lines=rows+cols}
+  {row header}{cell}Item{/cell}{cell}Qty{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Flat white{/cell}{cell}2{/cell}{cell}10.40{/cell}{/row}
+{/table}
+{table 1|auto|auto lines=header+rows}
+  {row header}{cell}Item{/cell}{cell}Qty{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Flat white{/cell}{cell}2{/cell}{cell}10.40{/cell}{/row}
+  {row}{cell}Banana bread{/cell}{cell}1{/cell}{cell}6.50{/cell}{/row}
+{/table}
+{table 1|auto|auto border=double lines=header+cols}
+  {row header}{cell}Item{/cell}{cell}Qty{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Flat white{/cell}{cell}2{/cell}{cell}10.40{/cell}{/row}
+{/table}

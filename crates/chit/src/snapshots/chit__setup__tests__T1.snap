@@ -1,0 +1,25 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T1 QR codes{/bold}{/big}
+Most printers can make a QR code themselves, quickly and sharply, from just its text. Some can't, and print nothing, odd characters or a broken code. Until you say yours can, chit draws each QR code as a picture, which works on every printer.
+
+Below, between the dotted lines, the printer has been asked to make a QR code itself.
+
+{bold}Look for:{/bold} a square of black and white blocks between the lines. A phone's camera should read it as CHIT T1.
+{rule dotted}
+{-- Some printers lose a code sent straight after a picture, as the dotted line above is: this line of text between clears it. --}
+{center}The printer's own QR code:{/center}
+{center}{qr CHIT T1 size=4}{/center}
+{rule dotted}
+
+Answer, one of:
+{bold}T1=yes{/bold} · there's a square code
+{bold}T1=no{/bold} · blank, odd characters, or a broken code
+If you're not sure, answer no: chit keeps drawing QR codes, which always works.
+{rule}
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T1=_
+{cut}

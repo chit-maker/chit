@@ -1,0 +1,3 @@
+{-- Trailing {br}s keep their empty lines in a box in a box, and in a turned block. --}
+{box}{box}inner{br}{br}{/box}{/box}
+{turn 180}upside{br}{br}{/turn}

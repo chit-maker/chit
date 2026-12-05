@@ -1,0 +1,5 @@
+{-- The text goes below, above, both or nowhere, and the preview draws it where the printer would. --}
+{barcode CHIT-42 text=below}
+{barcode CHIT-42 text=above}
+{barcode CHIT-42 text=both}
+{barcode CHIT-42 text=none}

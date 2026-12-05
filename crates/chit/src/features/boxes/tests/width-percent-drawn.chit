@@ -1,0 +1,2 @@
+{-- `width=33%` of 576 dots is 190, not whole characters, so the box is drawn 190 dots wide, title and all. --}
+{box width=33% title=Order}Flat white{/box}

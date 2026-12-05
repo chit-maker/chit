@@ -1,0 +1,39 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/placed.chit
+---
+== plan
+native ┌─────────────────┐
+native │   Tea     4.00  │
+native └─────────────────┘
+native ┌─────────────────┐
+native │      Tea   4.00 │
+native └─────────────────┘
+native ┌─────────────────┐
+native │ Tea      4.00   │
+native └─────────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+ESC a 1 (align)
+"┌─────────────────┐"
+LF
+"│   Tea     4.00  │"
+LF
+"└─────────────────┘"
+LF
+ESC a 2 (align)
+"┌─────────────────┐"
+LF
+"│      Tea   4.00 │"
+LF
+"└─────────────────┘"
+LF
+ESC a 0 (align)
+"┌─────────────────┐"
+LF
+"│ Tea      4.00   │"
+LF
+"└─────────────────┘"
+LF
+ESC 2 (default line spacing)

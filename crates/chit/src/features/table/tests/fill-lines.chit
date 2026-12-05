@@ -1,0 +1,10 @@
+{-- A filled cell reaches the lines beside it: with `lines=all`, the column and row lines and the border; a spanned cell fills its whole span, across the line it hides. With no lines and no border it fills only its own slot, so the `1ch` between columns stays bare, and keeps its side padding, so its text sits `1ch` in. --}
+{table 1|1|1 border=double lines=all}
+{row}{cell fill=grey50 span=2}Two columns{/cell}{cell}C{/cell}{/row}
+{row}{cell}A{/cell}{cell fill=black span=1x2}Two rows{/cell}{cell}C{/cell}{/row}
+{row}{cell fill=hatch}A{/cell}{cell}C{/cell}{/row}
+{/table}
+{table 1|1|1}
+{row}{cell fill=black}One{/cell}{cell fill=black}Two{/cell}{cell}Three{/cell}{/row}
+{row}{cell fill=grey25}Four{/cell}{cell}Five{/cell}{cell fill=dots}Six{/cell}{/row}
+{/table}

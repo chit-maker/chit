@@ -1,0 +1,9 @@
+{-- Korean in the printer's own KS C 5601 characters, wrapped and unwrapped in a narrow box. Korean puts spaces between words, and a line breaks at them. The preview has no Korean font, so it draws each character as a box. --}
+{box width=20}
+{wrap}
+감사합니다. 다음에 또 방문해 주세요. 영수증은 교환 및 환불 시 꼭 필요합니다. 합계: 12,000원 (부가세 포함)
+{/wrap}
+{/box}
+{box width=20}
+영수증은 교환 및 환불 시 꼭 필요합니다.
+{/box}

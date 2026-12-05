@@ -1,0 +1,9 @@
+{-- `align=` with one value sets every column; a cell's own mode overrides it; a cell spanning columns doesn't take a column's alignment. An empty entry (`align=|center`) leaves that column at the default. --}
+{table 1|1 align=right border=single lines=all}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{row}{cell left}Coffee{/cell}{cell}5.50{/cell}{/row}
+{row}{cell span=2}Spanned{/cell}{/row}
+{/table}
+{table 1|1 align=|center border=single lines=cols}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}

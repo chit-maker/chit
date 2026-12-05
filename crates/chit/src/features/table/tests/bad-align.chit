@@ -1,0 +1,4 @@
+{-- A bad entry in a per-column `align=` is an error at the value, and the option is left out. --}
+{table align=left|sideways}
+{row}{cell}a{/cell}{cell}b{/cell}{/row}
+{/table}

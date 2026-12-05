@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/drawn-height.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ One                                          │
+native │ Two                                          │
+native └──────────────────────────────────────────────┘
+raster picture 346x96 dots (box `width=60%` is 346 dots, not whole characters)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ One                                          │"
+LF
+"│ Two                                          │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+GS v 0 raster 344x96 dots, digest 1c29cc89
+ESC 2 (default line spacing)

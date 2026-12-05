@@ -1,0 +1,6 @@
+{now}
+{now format="%Y-%m-%d %H:%M:%S"}
+{now format="%-d/%-m/%Y"}
+{now format="%A %-d %B"}
+{now format="%-I:%M %p"}
+{now format="week %V, day %j"}

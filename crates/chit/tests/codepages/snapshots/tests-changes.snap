@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/codepages/tests/changes.chit
+---
+== plan
+native €5 ü
+raster ₧5 (`₧` isn't in any code page this printer has)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"€5 ü"
+LF
+GS v 0 raster 24x30 dots, digest eeb8492c
+ESC 2 (default line spacing)

@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/examples/wrapping.chit
+---
+== plan
+native ┌─[ Note ]─────────────────────────────────────┐
+native │ A box can carry modes, which apply only inside it. This   │
+native │ one wraps its text and uses the small font.            │
+native └──────────────────────────────────────────────┘
+native Outside the box: normal again.
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌─[ Note ]─────────────────────────────────────┐"
+LF
+"│ "
+ESC M 1 (font)
+"A box can carry modes, which apply only inside it. This "
+ESC M 0 (font)
+"   │"
+LF
+"│ "
+ESC M 1 (font)
+"one wraps its text and uses the small font. "
+ESC M 0 (font)
+"            │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 3 30 (line spacing)
+"Outside the box: normal again."
+LF
+ESC 2 (default line spacing)

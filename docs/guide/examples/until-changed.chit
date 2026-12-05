@@ -1,0 +1,9 @@
+{bold}Bold, {underline}bold and underlined,{/underline} bold again{/bold}
+{center}
+Centred, line after line,
+until the close.
+{/center}
+Back at the left.
+{align=right}
+Right from here to the end,
+{size=2x}big{/size} or not.

@@ -1,0 +1,49 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/pad-cascade.chit
+---
+== plan
+native ┌─────────────────────────┬────────────────────┐
+native │  col 2ch                │ col 1ch            │
+native ├─────────────────────────┼────────────────────┤
+native │                         │cell 0              │
+native │ row 1                   │                    │
+native │                         │                    │
+native ├─────────────────────────┼────────────────────┤
+native │   cell 3ch              │ col 1ch            │
+native │                         │                    │
+native └─────────────────────────┴────────────────────┘
+native (blank line)
+native a row                    on its own
+native (blank line)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌─────────────────────────┬────────────────────┐"
+LF
+"│  col 2ch                │ col 1ch            │"
+LF
+"├─────────────────────────┼────────────────────┤"
+LF
+"│                         │cell 0              │"
+LF
+"│ row 1                   │                    │"
+LF
+"│                         │                    │"
+LF
+"├─────────────────────────┼────────────────────┤"
+LF
+"│   cell 3ch              │ col 1ch            │"
+LF
+"│                         │                    │"
+LF
+"└─────────────────────────┴────────────────────┘"
+LF
+ESC 3 30 (line spacing)
+"                                                "
+LF
+"a row                    on its own"
+LF
+"                                                "
+LF
+ESC 2 (default line spacing)

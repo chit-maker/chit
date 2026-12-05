@@ -1,0 +1,22 @@
+{-- To compare on paper: the same turned block twice, first in upside-down mode (`ESC {`), then drawn as one picture (`raster=always`), on a printer whose settings say `native_upside_down = true`. Turned round, the two should read alike, line for line and in the same places. --}
+Upside-down mode (ESC \{):
+{center}{turn 180}
+{big}ADMIT ONE{/big}
+{left}Left in the block{/left}
+{center}{bold}Centred{/bold}, {underline}underlined{/underline}{/center}
+{right}{icon phone} 8981 0000{/right}
+{italic}Drawn, italic{/italic}
+{barcode 12345 width=2 height=40}
+{qr chit}
+{/turn}{/center}
+{rule}
+Picture (raster=always):
+{raster=always}{center}{turn 180}
+{big}ADMIT ONE{/big}
+{left}Left in the block{/left}
+{center}{bold}Centred{/bold}, {underline}underlined{/underline}{/center}
+{right}{icon phone} 8981 0000{/right}
+{italic}Drawn, italic{/italic}
+{barcode 12345 width=2 height=40}
+{qr chit}
+{/turn}{/center}{/raster}

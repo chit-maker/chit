@@ -1,0 +1,76 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raster-never-content.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Tall and not                             │
+native │ next                                         │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ one                                          │
+native │ two                                          │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ above                                        │
+native QR code
+native │ below                                        │
+native └──────────────────────────────────────────────┘
+== problems
+warning[C076 cannot-draw]: this box needs drawing (it holds text taller than a line), and raster=never forbids it: its border breaks beside it
+  --> <chit>:3:1
+  |
+3 | {box}{big}Tall{/big} and not
+  | ^
+  help: allow drawing here (`raster=auto`)
+warning[C076 cannot-draw]: this box needs drawing (its lines are spaced apart), and raster=never forbids it: they're a line apart, so its border joins
+  --> <chit>:5:1
+  |
+5 | {box spacing=30dots}one
+  | ^
+  help: allow drawing here (`raster=auto`)
+warning[C076 cannot-draw]: this box needs drawing (it holds a barcode or QR code), and raster=never forbids it: that goes out between its lines, breaking its border
+  --> <chit>:7:1
+  |
+7 | {box}above
+  | ^
+  help: allow drawing here (`raster=auto`)
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ "
+GS ! 0x11 (size 2x2)
+"Tall"
+GS ! 0x00 (size 1x1)
+" and not                             │"
+LF
+"│ next                                         │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ one                                          │"
+LF
+"│ two                                          │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ above                                        │"
+LF
+ESC 3 30 (line spacing)
+GS ( k QR model 2
+GS ( k QR module 6
+GS ( k QR level 49
+GS ( k QR store "https://example.com"
+GS ( k QR print
+LF
+ESC 3 24 (line spacing)
+"│ below                                        │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

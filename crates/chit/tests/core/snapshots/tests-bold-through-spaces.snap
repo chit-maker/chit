@@ -1,0 +1,35 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/bold-through-spaces.chit
+---
+== plan
+native Item                                       Price
+native one two
+native one two
+native one two
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+"Item                                       Price"
+LF
+"one two"
+LF
+ESC E 0 (bold)
+ESC - 1 (underline)
+"one"
+ESC - 0 (underline)
+" "
+ESC - 1 (underline)
+"two"
+LF
+ESC - 0 (underline)
+GS B 1 (inverse)
+"one"
+GS B 0 (inverse)
+" "
+GS B 1 (inverse)
+"two"
+LF
+GS B 0 (inverse)
+ESC 2 (default line spacing)

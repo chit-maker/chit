@@ -1,0 +1,7 @@
+{-- {br} is one more line break than the source has: mid-line it breaks once; at the end of a source line it's a break plus the source's, so an empty line follows; alone on a line it's an empty line plus the source's; after a block (a rule) the line is already empty, so it's an empty line. --}
+one{br}two
+three{br}
+four
+{br}
+five
+{rule}{br}six

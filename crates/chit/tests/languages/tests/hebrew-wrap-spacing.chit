@@ -1,0 +1,6 @@
+{-- A wrapped Hebrew paragraph whose lines have `mono` punctuation (`!`, `:`, `.`) on some and none on others: the punctuation belongs to the Hebrew around it, so every line sits on the same baseline and the lines are evenly spaced. --}
+{box width=22}
+{wrap}
+תודה רבה! החשבונית הזאת היא גם תעודת אחריות לשנה אחת ממועד הקנייה: נשמח לראותכם שוב בחנות שלנו.
+{/wrap}
+{/box}

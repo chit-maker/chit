@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/path-errors.chit
+---
+== plan
+raster picture 576x80 dots (canvas)
+== problems
+error[C004 bad-value]: `draw path` needs `points="x,y x,y"`, at least two
+  --> <chit>:3:21
+  |
+3 |   {draw path points="4,4"}
+  |                     ^
+error[C004 bad-value]: a brace running up and down has no `down` side
+  --> <chit>:4:40
+  |
+4 |   {draw brace x1=2 y1=2 x2=2 y2=9 side=down}
+  |                                        ^
+  help: use `side=left` or `side=right`
+== bytes
+GS v 0 raster 24x80 dots, digest afbae4ee

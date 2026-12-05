@@ -1,0 +1,4 @@
+{-- A font name that isn't built in or in the printer settings is an error with a did-you-mean and the list of fonts; the text prints in the font before. A mode with a value but no value given is an error too. --}
+{font=splen}Near miss{/font}
+{font=comic}No such font{/font}
+{font}No value{/font}

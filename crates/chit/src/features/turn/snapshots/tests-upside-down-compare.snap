@@ -1,0 +1,64 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/upside-down-compare.chit
+---
+== plan
+native Upside-down mode (ESC {):
+native ADMIT ONE (turned by the printer (`ESC {`))
+native Left in the block (turned by the printer (`ESC {`))
+native Centred, underlined (turned by the printer (`ESC {`))
+native ▣ 8981 0000 (icons as defined characters; turned by the printer (`ESC {`))
+raster Drawn, italic (italic; turned by chit: the printer doesn't turn pictures)
+raster barcode (drawn turned: not every printer turns its own barcode upside down)
+raster QR code (drawn turned: not every printer turns its own QR code upside down)
+native ────────────────────────────────────────────────
+native Picture (raster=always):
+raster picture 228x422 dots (raster=always)
+== problems
+== bytes
+ESC & 3 125 126 (define characters 125 to 126, 3 bytes tall, digest c682e955)
+ESC 3 30 (line spacing)
+"Upside-down mode (ESC {):"
+LF
+ESC { [01] (upside down)
+GS v 0 raster 368x272 dots, digest c2a77a72
+ESC a 2 (align)
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" 8981 0000"
+ESC M 1 (font)
+"  "
+ESC M 0 (font)
+"             "
+LF
+ESC a 1 (align)
+ESC E 1 (bold)
+"Centred"
+ESC E 0 (bold)
+", "
+ESC - 1 (underline)
+"underlined"
+LF
+ESC a 0 (align)
+ESC - 0 (underline)
+ESC M 1 (font)
+"  "
+ESC M 0 (font)
+"             Left in the block"
+LF
+ESC a 1 (align)
+GS ! 0x11 (size 2x2)
+"ADMIT ONE"
+LF
+ESC { [00] (upside down)
+GS ! 0x00 (size 1x1)
+"────────────────────────────────────────────────"
+LF
+ESC a 0 (align)
+"Picture (raster=always):"
+LF
+ESC a 1 (align)
+GS v 0 raster 240x422 dots, digest 826b4d71
+ESC a 0 (align)
+ESC 2 (default line spacing)

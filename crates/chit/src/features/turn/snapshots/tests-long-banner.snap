@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/long-banner.chit
+---
+== plan
+raster picture 240x3200 dots (a turned block is drawn)
+== problems
+== bytes
+GS v 0 raster 232x1024 dots, digest 224f9b41
+GS v 0 raster 232x1024 dots, digest f12d9e7f
+GS v 0 raster 232x1024 dots, digest 572a5441
+GS v 0 raster 232x128 dots, digest 8fefcfe4

@@ -1,0 +1,5 @@
+{-- A blank cell holds nothing: text, a call or a fill in it is an error and left out, and the hole stays. --}
+{table 1|1 border=single lines=all}
+  {row}{cell}A{/cell}{cell blank}B{/cell}{/row}
+  {row}{cell blank}{bold}C{/bold}{/cell}{cell blank fill=dots/}{/row}
+{/table}

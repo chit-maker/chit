@@ -1,0 +1,8 @@
+{-- A table with `leader=` whose rows are drawn (Hebrew, Thai) and native, and a bold last row: the dots after each cell's text are the printer's `.`, 12 dots apart, in the same columns in every row, and reach the column's edge. --}
+{table auto|1 leader=|.}
+{row}{cell}1{/cell}{cell}Flat white{/cell}{/row}
+{row}{cell}2{/cell}{cell}קפה הפוך{/cell}{/row}
+{row}{cell}3{/cell}{cell}Espresso{/cell}{/row}
+{row}{cell}4{/cell}{cell}ข้าวผัดกุ้ง{/cell}{/row}
+{row}{cell}{bold}5{/bold}{/cell}{cell}{bold}Total{/bold}{/cell}{/row}
+{/table}

@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/include-param-problems.chit
+---
+== plan
+native After
+== problems
+error[C013 include-missing]: can't find `parts/nothere.chit`
+  --> <chit>:3:10
+  |
+3 | {include $gone}
+  |          ^
+  help: add `missing=ignore` if it's optional
+error[C013 include-missing]: `include` names no file: the value is empty
+  --> <chit>:4:10
+  |
+4 | {include $none}
+  |          ^
+  help: give the parameter a file, or add `missing=ignore` if it's optional
+error[C013 include-missing]: can't find `parts/nothere.chit`
+  --> <chit>:6:9
+  |
+6 | {import $gone}
+  |         ^
+  help: add `missing=ignore` if it's optional
+error[C013 include-missing]: an `import`'s file must be known before the chit is read: a `{params}` value is, a macro's parameter isn't
+  --> <chit>:7:21
+  |
+7 | {def defs f}{import $f}{/def}
+  |                     ^
+  help: use `{include}` here, or name the file in the chit or a `{params}` value
+== bytes
+ESC 3 30 (line spacing)
+"After"
+LF
+ESC 2 (default line spacing)

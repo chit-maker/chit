@@ -1,0 +1,8 @@
+{-- A cell's `lines=` draws its own edges in a table with none: `top`, `bottom`, `left` and `right` one at a time, then `left+right`; each line stops at the cell's edge, and it's native. --}
+{table 1|1|1}
+  {row}{cell}a{/cell}{cell lines=top}top{/cell}{cell}c{/cell}{/row}
+  {row}{cell}a{/cell}{cell lines=bottom}bottom{/cell}{cell}c{/cell}{/row}
+  {row}{cell}a{/cell}{cell lines=left}left{/cell}{cell}c{/cell}{/row}
+  {row}{cell}a{/cell}{cell lines=right}right{/cell}{cell}c{/cell}{/row}
+  {row}{cell}a{/cell}{cell lines=left+right}both{/cell}{cell}c{/cell}{/row}
+{/table}

@@ -1,0 +1,7 @@
+{-- With raster=never, the warning for a line that starts with an item (an icon, a field) points at that line: 4, 5 and 6. --}
+Text first
+{raster=never}
+Done {icon tick}
+{icon tick} Done
+{field} after
+{/raster}

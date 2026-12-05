@@ -1,0 +1,7 @@
+{-- Hindi wraps between words, at its spaces, never inside a syllable; the danda । ends a sentence, and a price keeps its ₹ and number together. Wrapped, and with wrap off in a narrow box. --}
+{wrap}
+धन्यवाद! हमारे रेस्टोरेंट में आने के लिए आपका बहुत-बहुत शुक्रिया। कृपया यह रसीद संभाल कर रखें। कुल राशि ₹1,250.00 (कर सहित)।
+{/wrap}
+{box width=20}
+कृपया यह रसीद संभाल कर रखें।
+{/box}

@@ -1,0 +1,6 @@
+{-- A parameter's value in Hebrew is isolated, so it can't pull the text beside it into its own direction: in an English line the price stays after the name, where it was written, not before it. On a line of its own it still runs right to left, at the right; beside English, the English decides the line's direction. Written straight into the line, the Hebrew takes the price with it. --}
+{params name}
+Paid by {$name} 12.50
+{$name}
+{$name} paid 12.50
+Paid by דנה כהן 12.50

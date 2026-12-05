@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/width-and-align.chit
+---
+== plan
+raster picture 288x64 dots (canvas)
+raster picture 240x40 dots (canvas)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 368x104 dots, digest 2a4f6514
+ESC a 0 (align)

@@ -1,0 +1,9 @@
+{-- With raster=never a rule that would be drawn is made of characters, with a warning saying what changed: dashed `-`, dotted `.`, wavy `~`, a stroke or icon rule a plain native one. --}
+{raster=never}
+{rule dashed}
+{rule dotted}
+{rule wavy}
+{rule stroke=4dots}
+{rule icon=scissors}
+{rule}
+{/raster}

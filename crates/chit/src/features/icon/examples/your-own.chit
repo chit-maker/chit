@@ -1,0 +1,9 @@
+{-- Your own icon: a cup, drawn in % of a square as tall as the text. --}
+{def icon.cup}
+  {draw rect x=15% y=40% w=50% h=45% fill=black}
+  {draw circle x=70% y=58% r=12%}
+  {draw line x1=30% y1=12% x2=30% y2=30%}
+  {draw line x1=48% y1=12% x2=48% y2=30%}
+{/def}
+{icon cup} Flat white{leader}4.50
+{icon cup} Chai latte{leader}5.50

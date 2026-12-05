@@ -1,0 +1,4 @@
+{-- A {name=value} tag applies any further modes on it too, as {size=1.2x vpos=middle} expects. --}
+{size=3x}TEA{/size} {size=1x vpos=middle}in the middle{/size}
+{size=2x spacing=60dots}Two lines
+spaced apart{/size}

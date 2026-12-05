@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/chinese-wrap.chit
+---
+== plan
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 欢迎光临！本店营 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 业时间：上午九点 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 至晚上十点。“会  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 员”享受九折优    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 惠，请出示会员   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 卡。合计：一百二 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 十元（含税）。   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 谢谢惠顾，欢迎下 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 次光临！合计：   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 120元（含税）。  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 240x336 dots, digest db960114

@@ -1,0 +1,5 @@
+{-- With raster=never, a line in an outline font can't be drawn: it prints in the printer's font, with a `cannot-draw` warning saying the font is why. Japanese the fallback font has, but no code page, is the same. --}
+{raster=never}
+{font=display}Corner Cafe{/font}
+寿司
+{/raster}

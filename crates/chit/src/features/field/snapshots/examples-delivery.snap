@@ -1,0 +1,43 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/examples/delivery.chit
+---
+== plan
+native DELIVERY DOCKET
+native No. 20418
+native ────────────────────────────────────────────────
+native Deliver to: 14 Bay Rd, Sandy Bay
+raster Driver: [______________________________________] (a field is a drawn box)
+native ------------------------------------------------
+native 3 Crates, mixed veg
+native 2 Boxes, dairy
+native ------------------------------------------------
+raster Received by: [_________________________________] (a field is a drawn box)
+raster Time: [____]  Boxes: [_] (a field is a drawn box)
+raster Signature: [___________________________________] (a field is a drawn box)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"DELIVERY DOCKET"
+LF
+ESC E 0 (bold)
+"No. 20418"
+LF
+"────────────────────────────────────────────────"
+LF
+ESC a 0 (align)
+"Deliver to: 14 Bay Rd, Sandy Bay"
+LF
+GS v 0 raster 576x51 dots, digest 0a84cdda
+"------------------------------------------------"
+LF
+"3 Crates, mixed veg"
+LF
+"2 Boxes, dairy"
+LF
+"------------------------------------------------"
+LF
+GS v 0 raster 576x207 dots, digest dd59fe89
+ESC 2 (default line spacing)

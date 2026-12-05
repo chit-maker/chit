@@ -1,0 +1,5 @@
+{-- An empty turn is left out, with a warning. --}
+Before
+{turn 90}
+{/turn}
+After

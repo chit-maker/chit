@@ -1,0 +1,7 @@
+{canvas height=30mm}
+  {draw rect x=2 y=2 w=20 h=22 corner=3 fill=hatch}
+  {draw ellipse x=34 y=13 w=18 h=14 fill=grey50}
+  {draw polygon points="46,24 52,4 58,24" fill=black}
+  {draw arc x=66 y=14 r=5 from=180 to=360 stroke=4dots}
+  {draw line x1=0 y1=28 x2=100% y2=28 style=wavy}
+{/canvas}

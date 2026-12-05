@@ -1,0 +1,5 @@
+{-- Units in `pad=`: `ch` and `dots` at the sides, `lines` and `mm` at the top and bottom, all whole. `2mm` isn't a whole line, so it's rounded with a warning; and drawn boxes (a fill) pad in lines the same way. A drawn box keeps a length to the dot: see `pad-length-drawn`. --}
+{box width=24 pad=1line,2ch}lines and ch{/box}
+{box width=24 pad=0,24dots}24 dots: 2ch{/box}
+{box width=24 pad=2mm,1}2mm: rounded{/box}
+{box width=24 pad=1,0,0,1 fill=grey25}filled{/box}

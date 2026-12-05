@@ -1,0 +1,7 @@
+{-- In a box narrower than a field's 8 `ch`, the field fills the box: alone on its line, or on a line of its own after the text. No empty line. --}
+{box width=7ch}
+{field}
+{/box}
+{box width=7ch}
+A {field}
+{/box}

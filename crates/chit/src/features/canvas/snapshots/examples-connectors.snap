@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/examples/connectors.chit
+---
+== plan
+raster picture 576x272 dots (canvas)
+== problems
+== bytes
+GS v 0 raster 520x272 dots, digest ca9fecb4

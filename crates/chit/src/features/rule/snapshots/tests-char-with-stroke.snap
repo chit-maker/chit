@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/char-with-stroke.chit
+---
+== plan
+native ************************************************
+native -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+== problems
+warning[C075 unused-option]: a rule of `char=` characters has their own look: `stroke=` is left out
+  --> <chit>:2:21
+  |
+2 | {rule char=* stroke=4dots}
+  |                     ^
+  help: remove `char=` for a drawn line with `stroke=`, or remove `stroke=`
+warning[C075 unused-option]: a rule of `char=` characters has their own look: `style=` is left out
+  --> <chit>:3:21
+  |
+3 | {rule char=-= style=dashed}
+  |                     ^
+  help: remove `char=` for a drawn line with `style=`, or remove `style=`
+== bytes
+ESC 3 30 (line spacing)
+"************************************************"
+LF
+"-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-="
+LF
+ESC 2 (default line spacing)

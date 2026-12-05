@@ -1,0 +1,11 @@
+Each source line prints as a line.
+A line too long for the paper breaks at a space and carries on below.
+
+{wrap}
+With wrap on, source lines
+are joined into a paragraph
+and wrapped to fit.
+
+A blank line starts a new one.{br}{lb}br} breaks a line anywhere.
+{/wrap}
+{overflow=ellipsis}Too long for the paper, this line ends in an ellipsis.{/overflow}

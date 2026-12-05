@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/examples/single-row.chit
+---
+== plan
+native Flat white                                  5.50
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Flat white                                  5.50"
+LF
+ESC 2 (default line spacing)

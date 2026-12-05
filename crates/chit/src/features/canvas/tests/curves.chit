@@ -1,0 +1,10 @@
+{-- curve smooths a path through its points (marked): an arch from 3 points, an S-bend with an arrow from 4, a wave from 5. --}
+{def mark x y}{draw circle x=$x y=$y r=0.6mm fill=black}{/def}
+{canvas height=56mm}
+  {draw path points="4,24 16,4 32,22" curve}
+  {mark x=4 y=24/}{mark x=16 y=4/}{mark x=32 y=22/}
+  {draw path points="40,24 50,22 58,6 68,4" curve arrow=end stroke=3dots}
+  {mark x=40 y=24/}{mark x=50 y=22/}{mark x=58 y=6/}{mark x=68 y=4/}
+  {draw path points="4,52 18,32 34,48 50,34 68,52" curve style=dashed}
+  {mark x=4 y=52/}{mark x=18 y=32/}{mark x=34 y=48/}{mark x=50 y=34/}{mark x=68 y=52/}
+{/canvas}

@@ -1,0 +1,97 @@
+[package]
+name = "chit"
+description = "Plain text in, beautiful receipts out: the chit language, compiled to ESC/POS for thermal receipt printers, with a preview"
+keywords = ["escpos", "esc-pos", "receipt", "thermal-printer", "pos"]
+categories = ["hardware-support", "rendering", "encoding"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+png = "0.17"
+fontdue = "0.9"
+qrcode = { version = "0.14", default-features = false }
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = "0.10"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+# Rewrites the printer settings for `chit printer set` and `chit logo`, keeping comments and order (already used by `toml`).
+toml_edit = { version = "0.22", optional = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp"] }
+hyphenation = { version = "0.8.4", features = ["embed_en-us"] }
+serde_json = "1"
+unicode-segmentation = "1.13.3"
+rustybuzz = "0.20.1"
+# Draws `GS ( k` DataMatrix symbols in the preview (pure Rust, no_std, MIT/Apache).
+datamatrix = "0.3.3"
+# Draws `GS ( k` PDF417 symbols in the preview (ZXing port, Apache-2.0); only its PDF417 encoder.
+rxing = { version = "0.9.4", default-features = false, features = ["pdf417", "encoders", "encoding_rs"] }
+unicode-normalization = "0.1.26"
+unicode-bidi = "0.3.18"
+unicode-bidi-mirroring = "0.4"
+# The printer's double-byte sets (GBK, Big5, Shift-JIS, EUC-KR); already used by `rxing`.
+encoding_rs = "0.8"
+# Where lines may break (UAX #14), with dictionaries for Thai, Lao, Khmer and Burmese (Unicode-3.0).
+icu_segmenter = { version = "2.4", default-features = false, features = ["compiled_data"] }
+
+# Not for WebAssembly, which has no sockets: URLs there are always refused.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ureq = { version = "3", default-features = false, features = ["rustls"], optional = true }
+# A network interface's addresses, for `chit serve --listen en0:9100` (macOS, Linux, Windows; MIT/BSD-3).
+if-addrs = { version = "0.15", optional = true }
+# Listening sockets set up before they bind: IPv6 ones IPv6-only (MIT/Apache-2.0, rust-lang).
+socket2 = { version = "0.6", optional = true }
+
+# How much a network printer hasn't taken yet, when sending.
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2", optional = true }
+
+# USB printers on macOS, `--to usb:0416:5011` (pure Rust over IOKit; Apache-2.0/MIT).
+[target.'cfg(target_os = "macos")'.dependencies]
+nusb = { version = "0.2", optional = true }
+
+# USB printers on Windows through the usbprint driver: SetupAPI to find them, CreateFile to open one (MIT/Apache-2.0, already used by other dependencies).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", optional = true, features = ["Win32_Foundation", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Networking_WinSock", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Threading", "Win32_Security"] }
+
+[dev-dependencies]
+insta = "1"
+# The proxy's tests reset a connection as Linux does (SO_LINGER 0).
+socket2 = "0.6"
+
+[dev-dependencies.chrono]
+version = "0.4"
+default-features = false
+features = ["std"]
+
+# Compiling, the preview and the printer settings are always there; the
+# rest is for the `chit` command and other programs that drive printers.
+[features]
+default = ["urls"]
+# Fetch `{image https://…}` over http(s). Off for builds that can't do
+# networking (e.g. WASM); URLs then report an error.
+urls = ["dep:ureq"]
+# Send bytes to a printer over the network, USB or a device file: `send`.
+send = ["dep:libc", "dep:nusb", "dep:windows-sys"]
+# The proxy, `chit serve`: `serve`.
+serve = ["send", "dep:if-addrs", "dep:socket2"]
+# Making and changing printer settings files, and the printer tests (`chit printer`): `setup`.
+setup = ["dep:toml_edit"]
+# Storing logos in a printer and keeping its settings file in step (`chit logo`): `logos`.
+logos = ["send", "setup"]
+# The generator of the reference, `language.md` and `summary.html` (`chit docs`): `docs`.
+docs = ["setup"]
+
+# The proxy's tests need the proxy.
+[[test]]
+name = "serve"
+required-features = ["serve"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true

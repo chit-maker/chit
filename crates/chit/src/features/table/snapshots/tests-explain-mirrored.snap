@@ -1,0 +1,32 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/explain-mirrored.chit
+---
+== plan
+native ╔═══════╦════════════╦═════════╗
+native ║ Qty   ║ Item       ║ Price   ║
+native ╠═══════╬════════════╬═════════╣
+native ║ 2     ║ Flat white ║ 9.00    ║
+native ╠═══════╩════════════╬═════════╣
+native ║ Total (2 items)    ║ 9.00    ║
+native ╚════════════════════╩═════════╝
+== problems
+== bytes
+ESC 3 24 (line spacing)
+ESC a 2 (align)
+"╔═════════╦════════════╦═══════╗"
+LF
+"║   Price ║       Item ║   Qty ║"
+LF
+"╠═════════╬════════════╬═══════╣"
+LF
+"║    9.00 ║ Flat white ║     2 ║"
+LF
+"╠═════════╬════════════╩═══════╣"
+LF
+"║    9.00 ║    Total (2 items) ║"
+LF
+"╚═════════╩════════════════════╝"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/arrow-layers.chit
+---
+== plan
+raster picture 576x120 dots (box with a layer)
+== problems
+== bytes
+GS v 0 raster 576x120 dots, digest bda0c289

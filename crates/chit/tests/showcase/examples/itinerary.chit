@@ -1,0 +1,54 @@
+{-- The Emu travel itinerary.
+    Synthetic people and pictures only. --}
+{def heading center big bold/}
+{def stop x label fill=none}
+  {draw circle x=$x y=45% r=2.5mm fill=$fill}
+  {draw text x=$x y=85% align=center}{$label}{/draw}
+{/def}
+{def leg x1 x2}
+  {draw line x1=$x1 y1=45% x2=$x2 y2=45% style=dashed}
+{/def}
+
+{center}
+  {image logo.png width=60% dither=threshold}
+  {heading}TRAVEL ITINERARY{/heading}
+  Outgoing · departs {bold}Fri 5 Dec 07:40{/bold}
+{/center}
+
+{row 30%|1}
+  {cell}{image photo.jpg dither=floyd}{/cell}
+  {cell}
+    {bold}Jordan Example{/bold}
+    Student 2026-0417
+    {icon phone} 0400 000 000
+  {/cell}
+{/row}
+
+{box border=single title="Course" wrap}
+  Diploma of Theology, Class 3B, ending {bold}Thu 4 Dec{/bold}.
+  Your Dean is Sam Sample on 0400 111 222.
+{/box}
+
+{canvas height=22mm}
+  {stop x=8%  label=DRW fill=black/}
+  {leg  x1=12% x2=50%/}
+  {stop x=54% label=ASP fill=dots/}
+  {leg  x1=58% x2=88%/}
+  {stop x=92% label=Home/}
+{/canvas}
+
+{bold}Fri 5 December{/bold}
+{box border=single}
+  {row 1|auto}
+    {cell}{icon plane} QF 1234{/cell}
+    {cell right}07:40 → 09:55{/cell}
+  {/row}
+  Darwin → Alice Springs
+{/box}
+
+{box border=rounded pad=0,1 wrap small}
+  Carrier can contact travel@example.edu.
+  {bold}DISCLAIMER{/bold} The college will not accept liability for any
+  person or excess baggage not listed on the booking.
+{/box}
+{cut}

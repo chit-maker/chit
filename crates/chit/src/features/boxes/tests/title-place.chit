@@ -1,0 +1,7 @@
+{-- Where a title sits, and its ends. --}
+{box width=30 title=Left}x{/box}
+{box width=30 title=Centre title-align=center}x{/box}
+{box width=30 title=Right title-align=right}x{/box}
+{box width=30 title=Slash title-ends=slash}x{/box}
+{box width=30 title=Angle title-ends=angle title-align=center}x{/box}
+{box width=30 title=Quoted title-ends="( )" title-align=right}x{/box}

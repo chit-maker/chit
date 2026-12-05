@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/spacing.chit
+---
+== plan
+native Before
+raster Name: [________________________________________] (a field is a drawn box)
+raster Phone: [_______________________________________] (a field is a drawn box; lines 45 dots apart)
+native After
+== problems
+warning[C082 inexact]: a spacing of 24 dots is closer than the text allows: its lines are set 45 dots apart
+  --> <chit>:4:1
+  |
+4 | {spacing=24dots}Phone: {field}{/spacing}
+  | ^
+  help: lines can't be closer than their tallest characters are tall (45 dots here)
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+GS v 0 raster 576x96 dots, digest 3b01f842
+"After"
+LF
+ESC 2 (default line spacing)

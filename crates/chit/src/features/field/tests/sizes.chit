@@ -1,0 +1,5 @@
+{-- A field is the same height, with the same line, whatever the text's size; `ch` stays the mono cell, so `width=6ch` is the same width at `{big}`. The line is as tall as the field needs: at `1x` it's taller than a line of text, at `{big}` the text's own line has room. --}
+Date {field width=6ch}
+{big}Date {field width=6ch}{/big}
+{size=1x2}Tall {field}{/size}
+{size=3x}Huge {field}{/size}

@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/examples/receipt.chit
+---
+== plan
+raster בית קפה (`ב` isn't in any code page this printer has)
+raster picture 576x145 dots (box with a title in an outline font)
+native Total......................................37.00
+raster QR code (the settings don't say the printer makes its own QR codes (`native_qr`))
+== problems
+== bytes
+GS v 0 raster 576x205 dots, digest 0f48e30e
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+"37.00......................................Total"
+LF
+ESC a 2 (align)
+GS v 0 raster 120x132 dots, digest 792c73ee
+ESC a 0 (align)
+ESC E 0 (bold)
+ESC 2 (default line spacing)

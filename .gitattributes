@@ -1,0 +1,4 @@
+# Every file is checked out byte for byte as committed, on every system:
+# the snapshots, generated pages and test files (some with CRLF on purpose)
+# are compared exactly, so Git on Windows must not change line ends.
+* -text

@@ -1,0 +1,4 @@
+{-- A macro can pass the icon's name on: `{icon $name}`. --}
+{def mark name}{icon $name} {$name}{/def}
+{mark name=star/}
+{mark name=clock/}

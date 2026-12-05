@@ -1,0 +1,6 @@
+{
+  "comments": { "blockComment": ["{--", "--}"] },
+  "brackets": [["{", "}"]],
+  "autoClosingPairs": [{ "open": "{", "close": "}", "notIn": ["comment"] }],
+  "surroundingPairs": [["{", "}"], ["\"", "\""]]
+}

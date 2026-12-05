@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/rotated-auto.chit
+---
+== plan
+raster picture 192x96 dots (table with a picture or rotated cell)
+== problems
+== bytes
+GS v 0 raster 192x96 dots, digest d0bf9105

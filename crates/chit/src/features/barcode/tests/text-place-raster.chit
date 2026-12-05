@@ -1,0 +1,4 @@
+{-- Drawn on a printer without native barcodes, the text still goes above, below or both. --}
+{barcode CHIT-42 text=below}
+{barcode CHIT-42 text=above}
+{barcode CHIT-42 text=both}

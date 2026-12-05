@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/in-canvas.chit
+---
+== plan
+raster picture 576x240 dots (canvas)
+raster picture 576x72 dots (box with a layer)
+== problems
+warning[C008 does-not-fit]: the turn runs 364 dots (45.5 mm) past the bottom of the canvas: that part is cut off
+  --> <chit>:5:1
+  |
+5 | {turn 270 x=10 y=2}Long text that runs past the bottom of the canvas{/turn}
+  | ^
+  help: make the canvas taller, or give the turn a shorter `length=`
+== bytes
+GS v 0 raster 576x312 dots, digest d09d1690

@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/examples/checklist.chit
+---
+== plan
+native ▣ News headlines (icons as defined characters)
+raster ▣ My Google calendar. My user name is: [______] (a field is a drawn box)
+native ▣ 20% off your next meal at Bread & Butter (icons as defined characters)
+== problems
+== bytes
+ESC & 3 123 126 (define characters 123 to 126, 3 bytes tall, digest aa2d193d)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" News headlines"
+LF
+GS v 0 raster 576x51 dots, digest e09b593b
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" 20% off your next meal at "
+ESC E 1 (bold)
+"Bread & Butter"
+LF
+ESC E 0 (bold)
+ESC 2 (default line spacing)

@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/modes.chit
+---
+== plan
+native Tea                                         4.00
+raster picture 576x180 dots (table with spaced lines)
+native Tea                                         4.00
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+"Tea                                         4.00"
+LF
+GS v 0 raster 576x180 dots, digest e819b1ec
+ESC E 0 (bold)
+ESC M 1 (font)
+"Tea "
+ESC M 0 (font)
+"                                         4.00"
+LF
+ESC 2 (default line spacing)

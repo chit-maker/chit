@@ -1,0 +1,4 @@
+{-- A feed or space that isn't a length is an error, and the default is used: one line down, one ch across. --}
+A{space wide}B
+{feed far}
+C

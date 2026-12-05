@@ -1,0 +1,4 @@
+{-- Sizes: GS ! for every character, FS ! for the double-byte ones too --}
+{big}大米{/big}
+{size=2x1}牛肉 12.50{/size}
+{size=3x}茶{/size}

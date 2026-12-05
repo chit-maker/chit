@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/cell-words.chit
+---
+== plan
+native Flat white                                5.50 new
+== problems
+error[C005 unknown-option]: `sparkly` means nothing to `cell`
+  --> <chit>:4:64
+  |
+4 | {row}{cell small}Flat white{/cell}{cell price}5.50{/cell}{cell sparkly}new{/cell…
+  |                                                                ^
+== bytes
+ESC 3 30 (line spacing)
+ESC M 1 (font)
+"Flat white  "
+ESC M 0 (font)
+"                               "
+ESC E 1 (bold)
+"5.50 "
+ESC E 0 (bold)
+"new"
+LF
+ESC 2 (default line spacing)

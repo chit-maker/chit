@@ -1,0 +1,10 @@
+{box double title="Table 4"}
+{bold}2 guests{/bold}
+{table 1|auto}
+{row}{cell}Flat white{/cell}{cell right}9.00{/cell}{/row}
+{row}{cell}Banana bread{/cell}{cell right}6.50{/cell}{/row}
+{/table}
+{align=right}
+Paid by card
+{/box}
+Thank you!

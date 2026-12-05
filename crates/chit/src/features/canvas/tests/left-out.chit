@@ -1,0 +1,12 @@
+{-- What a canvas can't use is said, not dropped silently: an arc needs `r` and has no inside to fill, but takes a style; one line of text without `w` keeps its first line; a point that isn't `x,y` is left out; a polygon needs three points; `draw image` names its own options; a canvas's height can't be a percentage. --}
+{canvas height=22mm}
+{draw arc x=8mm y=10mm}
+{draw arc x=10mm y=10mm r=8mm from=180 to=360 style=dashed fill=black}
+{draw arc x=30mm y=10mm r=8mm style=wavy}
+{draw text x=42mm y=5mm}line one
+line two{/draw}
+{draw polygon points="42mm,20mm 52mm,12mm 5 62mm,20mm"}
+{draw polygon points="64mm,12mm 70mm,20mm"}
+{draw image w=10mm}
+{/canvas}
+{canvas height=50%}{draw circle x=5mm y=5mm r=4mm}{/canvas}

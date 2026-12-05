@@ -1,0 +1,2 @@
+{-- A `double` underline on a drawn line (italic makes it raster) is one line 2 dots thick, as the printer prints `ESC - 2`, its foot on the row a single one sits on, inside the 24-row cell. --}
+{underline=double}double{/underline} {underline}single{/underline} {italic}drawn{/italic}

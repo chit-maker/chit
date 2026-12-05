@@ -1,0 +1,7 @@
+{-- With raster=never, a native box's line that would be drawn (italic) prints upright in place, border and all, with a `cannot-draw` warning at the line. --}
+{raster=never}
+{box}
+Fresh today
+{italic}Banana bread{/italic}
+{/box}
+{/raster}

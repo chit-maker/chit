@@ -1,0 +1,2 @@
+{-- Fetching URLs is off unless the caller turns it on: an error, with a hint to use a file or embed the picture. --}
+{image https://example.com/logo.png}

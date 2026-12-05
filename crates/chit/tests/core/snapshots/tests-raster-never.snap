@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/raster-never.chit
+---
+== plan
+native Arrow → and italic (degraded: `→` isn't in any code page this printer has)
+== problems
+warning[C076 cannot-draw]: line "Arrow → and italic" needs drawing (`→` isn't in any code page this printer has), and raster=never forbids it: printed as near as native allows
+  --> <chit>:1:1
+  |
+1 | {raster=never}Arrow → and {italic}italic{/italic}
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+== bytes
+ESC 3 30 (line spacing)
+"Arrow ? and italic"
+LF
+ESC 2 (default line spacing)

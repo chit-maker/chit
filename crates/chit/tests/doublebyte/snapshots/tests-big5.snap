@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/big5.chit
+---
+== plan
+native 東京 牛肉....................................120 (the printer's own Big5 characters)
+raster 会 .............................................5 (`会` isn't in the printer's Big5 set (double_byte = big5) or its code pages)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+double-byte "東京" (AA 46 A8 CA)
+FS . (kanji mode off)
+" "
+FS & (kanji mode on)
+double-byte "牛肉" (A4 FB A6 D7)
+FS . (kanji mode off)
+"....................................120"
+LF
+GS v 0 raster 576x30 dots, digest eff2143b
+ESC 2 (default line spacing)

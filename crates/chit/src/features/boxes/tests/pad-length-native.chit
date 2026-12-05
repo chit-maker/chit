@@ -1,0 +1,4 @@
+{-- A native box pads its top and bottom in whole lines: `8dots` is rounded to none and `16dots` to one, each with a warning, and the box stays native. A native box inside another rounds its own too. --}
+{box width=24 pad=8dots,1}8 dots: none{/box}
+{box width=24 pad=16dots,1}16 dots: a line{/box}
+{box width=30 pad=1,1}{box width=fit pad=8dots,1}inner{/box}{/box}

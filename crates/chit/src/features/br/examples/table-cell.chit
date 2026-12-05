@@ -1,0 +1,6 @@
+{-- A {br} in a cell makes its row taller; the other cells stay at the top. --}
+{table widths=auto|1|auto lines=rows}
+{row header}{cell}Qty{/cell}{cell}Item{/cell}{cell right}Price{/cell}{/row}
+{row}{cell}1{/cell}{cell}Flat white{br}oat milk{br}extra hot{/cell}{cell right}5.00{/cell}{/row}
+{row}{cell}2{/cell}{cell}Banana bread{/cell}{cell right}10.40{/cell}{/row}
+{/table}

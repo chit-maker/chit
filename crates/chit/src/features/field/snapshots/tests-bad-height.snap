@@ -1,0 +1,40 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/bad-height.chit
+---
+== plan
+native A
+raster B [____________________________________________] (a field is a drawn box)
+raster C [____________________________________________] (a field is a drawn box)
+raster D [____________________________________________] (a field is a drawn box)
+== problems
+warning[C080 does-nothing]: a field with no height prints nothing
+  --> <chit>:2:17
+  |
+2 | A {field height=0}
+  |                 ^
+  help: leave `height=` off for the usual 5.25 mm, or give one like `12mm`
+warning[C004 bad-value]: a field's `height=` can't be a `%`: the default is used
+  --> <chit>:3:17
+  |
+3 | B {field height=50%}
+  |                 ^
+  help: give it in `mm` or `dots`
+warning[C080 does-nothing]: a field with `stroke=0` has no line: it prints as blank space
+  --> <chit>:4:17
+  |
+4 | C {field stroke=0}
+  |                 ^
+  help: leave `stroke=` off for the usual 2 dots
+warning[C004 bad-value]: a field's `stroke=` can't be a `%`: the default is used
+  --> <chit>:5:17
+  |
+5 | D {field stroke=10%}
+  |                 ^
+  help: give it in `mm` or `dots`
+== bytes
+ESC 3 30 (line spacing)
+"A"
+LF
+GS v 0 raster 576x153 dots, digest 5d5f49ac
+ESC 2 (default line spacing)

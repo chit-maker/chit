@@ -1,0 +1,4 @@
+{-- A halfwidth kana with its voiced mark (`ﾊﾞ`) takes two columns, as the printer prints it, and never breaks between them: here it doesn't fit after `the` and starts the next line whole. --}
+{wrap}
+Voiced halfwidth kana take two columns, so the ﾊﾞ starts the next line.
+{/wrap}

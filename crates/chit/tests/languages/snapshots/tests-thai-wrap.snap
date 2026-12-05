@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/thai-wrap.chit
+---
+== plan
+raster ราชอาณาจักรไทยเป็นประเทศที่ตั้งอยู่ในภูมิภาคเอเชียตะวันออก (`ร` isn't in any code page this printer has; grown 3 dots above, to fit its ink)
+raster เฉียงใต้มีพรมแดนติดต่อกับพม่าลาวกัมพูชาและมาเลเซีย (`เ` isn't in any code page this printer has)
+native (blank line)
+raster ราชอาณาจักรไทยเป็นประเทศที่ตั้งอยู่ในภูมิภาคเอเชียตะวัน (`ร` isn't in any code page this printer has; grown 3 dots above, to fit its ink)
+raster ออกเฉียงใต้มีพรมแดนติดต่อกับพม่าลาวกัมพูชาและมาเลเซีย (`อ` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 552x63 dots, digest 892320eb
+ESC 3 30 (line spacing)
+LF
+GS v 0 raster 536x63 dots, digest 12c98630
+ESC 2 (default line spacing)

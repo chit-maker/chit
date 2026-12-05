@@ -1,0 +1,8 @@
+{-- A word longer than the line, with nowhere UAX #14 lets it break, is broken between letters with a hint, and the hint suits the writing. Thai, Lao, Khmer, Burmese, Chinese and Japanese put no spaces between words, so it suggests a zero-width space (U+200B) where the line may break: here the Thai word ประเทศ (country), and `ショ`, whose small `ョ` can't start a line. English puts spaces between words, so it suggests `hyphenate`. Each hint points at its word, also after other words and tags, counting a column for each character. --}
+{wrap}
+{box width=6}ประเทศ{/box}
+{box width=6}ショ{/box}
+{box width=8}Accommodation{/box}
+{box width=8}ไทย {bold}ก{/bold} ประเทศ{/box}
+{box width=6}あ ショ{/box}
+{/wrap}

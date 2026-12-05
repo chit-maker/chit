@@ -1,0 +1,2 @@
+{-- A cut in the middle of a line ends the line first. --}
+Table 4{cut}Table 7

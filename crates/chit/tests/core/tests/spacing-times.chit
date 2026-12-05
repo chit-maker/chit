@@ -1,0 +1,10 @@
+{-- A number is a multiple of each line's natural height, written like a size (`1.5x`) or bare (`1.5`): at 1.5, a 30-dot line is 45 apart and a {big} 60-dot line 90. `spacing=1x` is the natural spacing again: the printer's 30 dots. --}
+{spacing=1.5x}
+Receipt
+{big}$12.40{/big}
+{/spacing}
+{spacing=1.5}
+Paid by card
+{/spacing}
+{spacing=1x}
+Natural again

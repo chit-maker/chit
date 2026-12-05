@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/body.chit
+---
+== plan
+raster picture 176x88 dots (Code 128 data with `{`, which printers misread in their own barcodes)
+== problems
+== bytes
+GS v 0 raster 160x88 dots, digest 4197fbfc

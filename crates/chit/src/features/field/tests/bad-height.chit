@@ -1,0 +1,5 @@
+{-- A height of `0` prints nothing and a `%` has nothing to be a part of, so the default is used; `stroke=0` leaves blank space. Each with a warning. --}
+A {field height=0}
+B {field height=50%}
+C {field stroke=0}
+D {field stroke=10%}

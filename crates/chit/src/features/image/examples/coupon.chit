@@ -1,0 +1,9 @@
+{box border=dashed title="Cut out and keep" pad=1}
+{table auto|1}
+{row}{cell}{image cup.png width=20mm}{/cell}{cell}
+{big}{bold}FREE COFFEE{/bold}{/big}
+with any cake, until 31 Dec
+{small}One per visit{/small}
+{/cell}{/row}
+{/table}
+{/box}

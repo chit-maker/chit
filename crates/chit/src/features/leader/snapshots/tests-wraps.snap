@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/wraps.chit
+---
+== plan
+native A very long item name that does not fit on one
+native line at all................................12.50
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"A very long item name that does not fit on one"
+LF
+"line at all................................12.50"
+LF
+ESC 2 (default line spacing)

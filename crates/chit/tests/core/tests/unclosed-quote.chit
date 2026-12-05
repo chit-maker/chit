@@ -1,0 +1,2 @@
+{-- A quote that never closes in a tag is reported as the missing quote, not as a tag missing its `}`. --}
+Five {box title="never closed}x{/box}

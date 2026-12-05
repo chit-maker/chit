@@ -1,0 +1,6 @@
+{-- A `2.4x` heading centres on its real width, with a leader line under it filling the width. --}
+{font=display}
+{center}{size=2.4x}Bread & Butter{/size}{/center}
+{center}12 Hill St{/center}
+Flat white{leader}4.50
+{size=1.5x}Total{leader}9.00{/size}

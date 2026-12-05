@@ -1,0 +1,5 @@
+{center}
+{box width=fit border=double title="TOTAL PAID" title-align=center pad=0,3}
+{big}$23.50{/big}
+{/box}
+{/center}

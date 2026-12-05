@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/kanji.bin
+---
+== notes
+warning[C044 preview-not-drawn]: FS & (kanji mode on): the printer settings name no double-byte set, so two-byte characters show as single bytes
+  --> byte 9
+  help: add `double_byte` to the printer settings, e.g. `double_byte = "gbk"`
+== bytes
+ESC @ (reset)
+"Before"
+LF
+FS & (kanji mode on)
+"ô·û{"
+FS . (kanji mode off)
+LF
+"After"
+LF

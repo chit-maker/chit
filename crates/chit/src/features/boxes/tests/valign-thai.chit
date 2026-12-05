@@ -1,0 +1,4 @@
+{-- A drawn box with Thai (its tone marks stack above the letters, so the box is drawn) and `valign=middle`: the letters with their marks are centred as a whole in the box's inner height. --}
+{box pad=1,1 valign=middle}
+ขอบคุณที่ใช้บริการ
+{/box}

@@ -1,0 +1,7 @@
+{-- Trailing {br}s in a box keep their empty lines. On one line, two after a line leave two empty lines. Over several, each {br} at a line's end adds one to the new line's own break, as anywhere: three empty lines here. The source's own blank line before the end is still dropped. --}
+{box}Signed{br}{br}{/box}
+{box}
+Signed{br}
+{br}
+
+{/box}

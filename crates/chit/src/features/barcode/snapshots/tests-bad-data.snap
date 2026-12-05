@@ -1,0 +1,42 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/bad-data.chit
+---
+== plan
+== problems
+error[C041 barcode-length]: ean13 needs 13 digits (or 12 without the check digit), not 8
+  --> <chit>:2:1
+  |
+2 | {barcode 40063813 type=ean13}
+  | ^
+  help: give 12 digits, and the check digit is added
+error[C040 barcode-character]: ean8 takes digits only, not `A`
+  --> <chit>:3:1
+  |
+3 | {barcode 12A4567 type=ean8}
+  | ^
+  help: use only 0-9
+error[C041 barcode-length]: itf takes an even number of digits, not 5
+  --> <chit>:4:1
+  |
+4 | {barcode 12345 type=itf}
+  | ^
+  help: add a leading 0: `012345`
+error[C040 barcode-character]: code39 can't take `c`: only A-Z, 0-9 and - . $ / + % space
+  --> <chit>:5:1
+  |
+5 | {barcode chit-42 type=code39}
+  | ^
+  help: use capitals, or code128 for lowercase
+error[C040 barcode-character]: code128 can't take `é`: only ASCII
+  --> <chit>:6:1
+  |
+6 | {barcode café}
+  | ^
+  help: spell it without accents or symbols
+error[C006 missing-required]: `barcode` needs data: `{barcode TRIP-0417}`
+  --> <chit>:7:1
+  |
+7 | {barcode/}
+  | ^
+== bytes

@@ -1,0 +1,27 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T9 Space before a cut{/bold}{/big}
+When chit cuts the paper, it first feeds a little blank paper past the last line, so the cut doesn't go through the text. Too little, and the cut can clip the bottom of the letters; too much wastes paper on every receipt. Printers feed and cut slightly differently, so chit needs to know how much is right on yours.
+
+Below are three blocks. Each ends with a partial cut, a slit that leaves the paper attached, after a different amount of blank paper.
+
+{bold}Look for:{/bold} the block whose cut sits just below its last line, without touching the letters.
+
+{bold}Block A:{/bold} 2 mm of blank paper
+The last line of Block A Hxg
+{cut partial}
+{bold}Block B:{/bold} 3 mm of blank paper
+The last line of Block B Hxg
+{cut partial}
+{bold}Block C:{/bold} 5 mm of blank paper
+The last line of Block C Hxg
+{cut partial}
+Answer, one of:
+{bold}T9=A{/bold} · {bold}T9=B{/bold} · {bold}T9=C{/bold}
+If all are clear of the letters, answer A: it uses the least paper. If even C's cut touches the letters, answer C.
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T9=_
+{cut}

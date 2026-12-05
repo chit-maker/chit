@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/examples/width.chit
+---
+== plan
+raster Seat [__]  Row [_] (a field is a drawn box)
+raster Initials [__________] (a field is a drawn box)
+raster Room [___________] Nights [_] (a field is a drawn box)
+raster I agree to pay [______] for any damage to the (a field is a drawn box)
+native room, as set out overleaf.
+== problems
+== bytes
+GS v 0 raster 544x204 dots, digest de0f4275
+ESC 3 30 (line spacing)
+"room, as set out overleaf."
+LF
+ESC 2 (default line spacing)

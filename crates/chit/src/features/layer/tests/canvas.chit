@@ -1,0 +1,5 @@
+{-- A layer on a canvas: drawn over the canvas's own shapes. --}
+{canvas height=12mm}
+{draw circle x=20% y=50% r=4}
+{front}{draw text x=50% y=50% align=center text=OVER/}{/front}
+{/canvas}

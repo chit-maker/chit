@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raster-always-raw.chit
+---
+== plan
+raster picture 576x96 dots (raster=always)
+== problems
+hint[C023 raw-effects]: chit doesn't track what raw bytes do; settings they change may affect what follows
+  --> <chit>:4:1
+  |
+4 | {raw 1B 40}
+  | ^
+warning[C079 misplaced]: raw bytes inside a box drawn as a picture are ignored
+  --> <chit>:4:1
+  |
+4 | {raw 1B 40}
+  | ^
+  help: put them after the box
+== bytes
+GS v 0 raster 576x96 dots, digest 6baada22

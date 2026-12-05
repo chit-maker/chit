@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/drawn-why-code-pages.chit
+---
+== plan
+raster Say שלום today (`ש` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 176x30 dots, digest 6ff4e435

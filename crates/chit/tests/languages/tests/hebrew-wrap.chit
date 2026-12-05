@@ -1,0 +1,7 @@
+{-- A Hebrew paragraph wraps between words in the order written, then each line is put right to left, with its numbers, price and brackets; with wrap off, a long line in a narrow box breaks the same way. --}
+{wrap}
+תודה רבה שקניתם אצלנו! החשבונית הזאת היא גם תעודת אחריות לשנה אחת. סך הכול לתשלום: 125.90 ₪ (כולל מע״מ). נשמח לראותכם שוב.
+{/wrap}
+{box width=20}
+סך הכול לתשלום: 125.90 ₪ (כולל מע״מ).
+{/box}

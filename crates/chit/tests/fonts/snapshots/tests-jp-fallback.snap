@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/jp-fallback.chit
+---
+== plan
+raster 寿司 (`寿` isn't in any code page this printer has)
+raster ご注文番号 42 (`ご` isn't in any code page this printer has)
+native Plain mono line
+== problems
+== bytes
+GS v 0 raster 152x120 dots, digest 87d15a84
+ESC 3 30 (line spacing)
+"Plain mono line"
+LF
+ESC 2 (default line spacing)

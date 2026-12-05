@@ -1,0 +1,7 @@
+{-- In a wrapped paragraph, a line with a leader stays a line of its own. --}
+{wrap}
+Coffee and cake,
+served all day.
+Flat white{leader}4.50
+Banana bread{leader}5.20
+{/wrap}

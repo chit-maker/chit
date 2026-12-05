@@ -1,0 +1,4 @@
+{-- In a data body {br} is a line end in the data, as a source line end is: both QR codes hold "a", a line end, "b", so they're the same. --}
+{qr}a{br}b{/qr}
+{qr}a
+b{/qr}

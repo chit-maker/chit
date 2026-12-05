@@ -1,0 +1,5 @@
+{-- ZWJ, ZWNJ and the byte-order mark take no room and print nothing, without a warning; so do direction marks (U+200E), which only steer the order of right-to-left text; another invisible format character (U+206A) is left out with a warning, once. --}
+a‍b‌c﻿d|
+abcd|
+x‎y‎z|
+x⁪y⁪z|

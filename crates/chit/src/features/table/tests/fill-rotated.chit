@@ -1,0 +1,7 @@
+{-- A rotated cell spanning every row, filled black: the fill covers the whole cell, not just the turned text, edge to edge inside the rounded border and up to the column line, with no white strip at either. --}
+{table auto|1 border=rounded lines=cols pad=0|0,1}
+{row}{cell span=1x4 rotate=270 fill=black}{big}{bold}ADMIT ONE{/bold}{/big}{/cell}{cell}{bold}Jordan Example{/bold}{/cell}{/row}
+{row}{cell}Fri 28 Nov, 7pm{/cell}{/row}
+{row}{cell}Table 4 · Seat 2{/cell}{/row}
+{row}{cell}{small}Order #48151{/small}{/cell}{/row}
+{/table}

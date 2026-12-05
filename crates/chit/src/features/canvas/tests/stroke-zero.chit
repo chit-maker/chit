@@ -1,0 +1,13 @@
+{-- `stroke=0` on a filled rect, circle, ellipse or polygon draws the fill with no edge (the last circle has its usual edge, to compare); a shape with no fill, or one that is only a line, warns and draws nothing. --}
+{canvas height=12}
+{draw rect x=2 y=1 w=10 h=10 fill=grey50 stroke=0}
+{draw circle x=20 y=6 r=5 fill=dots stroke=0}
+{draw ellipse x=34 y=6 w=12 h=8 fill=black stroke=0dots}
+{draw polygon points="42,11 47,1 52,11" fill=hatch stroke=0}
+{draw circle x=60 y=6 r=5 fill=dots}
+{/canvas}
+{canvas height=6}
+{draw rect x=1 y=1 w=5 h=4 stroke=0}
+{draw line x1=10 y1=3 x2=30 y2=3 stroke=0}
+{draw arc x=40 y=3 r=2 stroke=0}
+{/canvas}

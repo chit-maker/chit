@@ -1,0 +1,3 @@
+{-- A thick box drawn round tall text has its lines where the characters' are round plain text, one above the other, and square corners as theirs meet. --}
+{box thick}Plain{/box}
+{box thick}{size=2x}Tall{/size}{/box}

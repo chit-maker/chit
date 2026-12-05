@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/examples/order-number.chit
+---
+== plan
+raster picture 576x112 dots (table with a filled cell)
+== problems
+== bytes
+GS v 0 raster 576x112 dots, digest fdc50ae0

@@ -1,0 +1,4 @@
+{-- A `33%` column is 190 dots, not whole characters, so the table is drawn with it that wide; with no share column, the table is only as wide as its columns. --}
+{table 33%|auto border=single lines=cols}
+{row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+{/table}

@@ -1,0 +1,4 @@
+{-- `icon=` is only offered on tags that hold text, so a table or canvas rejects it. --}
+{table icon=tick}
+{row}{cell}A{/cell}{/row}
+{/table}

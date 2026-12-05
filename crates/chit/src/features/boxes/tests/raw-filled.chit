@@ -1,0 +1,6 @@
+{-- Raw bytes in a filled box can't go out in place (the box is a picture), so they're ignored with a warning at the raw tag; raw bytes after the box still go out. --}
+{box fill=grey25}
+Paid
+{raw 1b 42 03 02}
+{/box}
+{raw 1b 42 03 02}

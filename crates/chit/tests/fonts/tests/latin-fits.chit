@@ -1,0 +1,5 @@
+{-- Latin in an outline font whose ink fits its line (accents on small letters, descenders like g, j and y) is drawn exactly its usual height: 30 dots at `1x`, 60 at `{big}`. --}
+{font=display}
+Crème brûlée, Éclair
+{bold}Façade, jelly, quaygrip{/bold}
+{big}Quay Gypsy{/big}

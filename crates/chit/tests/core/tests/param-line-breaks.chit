@@ -1,0 +1,4 @@
+{-- A parameter's line breaks (given here as "12 Smith St\r\nDarwin") break the line where {$addr} is in text, with the modes going on; in an option's value they're a space, with a warning pointing at it. --}
+{params addr}
+{center}{bold}{$addr}{/bold}{/center}
+{box title=$addr}x{/box}

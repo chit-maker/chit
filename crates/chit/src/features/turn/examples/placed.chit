@@ -1,0 +1,4 @@
+{-- Placed like a picture: the alignment outside a turn puts the turned block at the left, centre or right. Alignment inside runs along the turned line. --}
+{center}{turn 90}{barcode T4-0417 width=3 height=80}{/turn}{/center}
+{right}{turn 270}{bold}ROW 12{/bold}
+Seat 4{/turn}{/right}

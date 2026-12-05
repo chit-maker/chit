@@ -1,0 +1,6 @@
+{-- Modes and alignment carry on across a {br}, as across a source line; a {br} inside a style ({heading}, a macro of modes) keeps the style on the next line. --}
+{def heading center big bold/}
+{right}right{br}still right{/right}
+{bold}bold{br}still bold{/bold} plain
+{heading}TWO{br}LINES{/heading}
+after

@@ -1,0 +1,37 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/box-lines-gap-never.chit
+---
+== plan
+native Before
+native ┌──┐ (box lines gap here: the printer steps at least 27 dots)
+native │ok│ (box lines gap here: the printer steps at least 27 dots)
+native └──┘ (box lines gap here: the printer steps at least 27 dots)
+native ┌──────────────────────────────────────────────┐ (box lines gap here: the printer steps at least 27 dots)
+native │ In a box                                     │ (box lines gap here: the printer steps at least 27 dots)
+native └──────────────────────────────────────────────┘ (box lines gap here: the printer steps at least 27 dots)
+== problems
+warning[C051 box-lines-gap]: box-drawing lines won't join on this printer: they're 24 dots tall, and it steps at least 27 (`min_line_dots`), so a 3-dot gap shows between rows
+  --> <chit>:4:1
+  |
+4 | ┌──┐
+  | ^
+  help: raster=never keeps them native: allow drawing here (`raster=auto`) and chit draws them joined
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+ESC 3 24 (line spacing)
+"┌──┐"
+LF
+"│ok│"
+LF
+"└──┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ In a box                                     │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

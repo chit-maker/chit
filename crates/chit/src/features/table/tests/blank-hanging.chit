@@ -1,0 +1,8 @@
+{-- Blank cells under the item column make the totals a box hanging off the table: the border steps in with `┴` and `└`, the columns stay lined up, and it's all native. --}
+{table 1|auto|auto border=single lines=cols+header}
+  {row header}{cell}Item{/cell}{cell}Qty{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Flat white{/cell}{cell}2{/cell}{cell}10.40{/cell}{/row}
+  {row}{cell}Banana bread{/cell}{cell}1{/cell}{cell}6.50{/cell}{/row}
+  {row}{cell blank/}{cell}Tax{/cell}{cell}1.54{/cell}{/row}
+  {row}{cell blank/}{cell}Total{/cell}{cell}16.90{/cell}{/row}
+{/table}

@@ -1,0 +1,9 @@
+{-- raster=always round a box makes the whole box one picture, its border too, as when a box is drawn for other reasons. --}
+{raster=always}
+{box}In a box{/box}
+{box title=Order}titled{/box}
+{box fill=dots}filled{/box}
+{box title=Outer}
+{box border=double}nested{/box}
+{/box}
+{/raster}

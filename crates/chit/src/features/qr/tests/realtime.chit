@@ -1,0 +1,4 @@
+{-- QR data that holds a real-time command is an error, and the code is left out. 1037 bytes of data would make its length bytes 10 04: it's drawn as a picture instead, with a warning. --}
+{params kick long}
+{qr $kick}
+{qr $long size=1 level=L}

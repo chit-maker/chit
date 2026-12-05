@@ -1,0 +1,3 @@
+{-- `changes`: € prints natively as byte 0x9E; ₧ is now on no page, so its line is raster --}
+€5 ü
+₧5

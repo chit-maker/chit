@@ -1,0 +1,9 @@
+{-- Code 128 picks its code sets: C for digits only, a leading or trailing run of 4+, a run of 6+ between; an odd run leaves its first digit in B; a run of 4 or 5 between stays B; A only for a control character (a tab). --}
+{barcode 123456 text=none}
+{barcode 1234AB text=none}
+{barcode AB1234 text=none}
+{barcode AB123456CD text=none}
+{barcode AB1234CD text=none}
+{barcode 12345AB text=none}
+{barcode AB1234567 text=none}
+{barcode "TAB	x" text=none}

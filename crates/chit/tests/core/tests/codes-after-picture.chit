@@ -1,0 +1,7 @@
+{-- With the quirk codes_lost_after_picture, a native barcode or QR code straight after a picture gets ESC J 0 before it; one after text doesn't. --}
+{rule dotted}
+{barcode CHIT-A}
+{rule dotted}
+{qr CHIT B}
+Text between
+{barcode CHIT-C}

@@ -1,0 +1,6 @@
+{-- A layer on the whole table makes it drawn, lines and all, with the drawing over the table's full size. --}
+{table 1|auto border=single lines=cols}
+{behind}{draw rect x=0 y=0 w=100% h=100% fill=grey25}{/behind}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{row}{cell}Coffee{/cell}{cell}5.50{/cell}{/row}
+{/table}

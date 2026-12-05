@@ -1,0 +1,25 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T2 Barcodes{/bold}{/big}
+Most printers can make a barcode themselves, quickly and sharply, from just its text. Some can't, and print nothing, odd characters or broken bars. Until you say yours can, chit draws each barcode as a picture, which works on every printer.
+
+Below, between the dotted lines, the printer has been asked to make a barcode itself.
+
+{bold}Look for:{/bold} black bars of different widths between the lines, with CHIT-T2 printed under them.
+{rule dotted}
+{-- Some printers lose a code sent straight after a picture, as the dotted line above is: this line of text between clears it. --}
+{center}The printer's own barcode:{/center}
+{center}{barcode CHIT-T2 height=60}{/center}
+{rule dotted}
+
+Answer, one of:
+{bold}T2=yes{/bold} · there are bars, with CHIT-T2 under them
+{bold}T2=no{/bold} · blank, odd characters, or broken bars
+If you're not sure, answer no: chit keeps drawing barcodes, which always works.
+{rule}
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T2=_
+{cut}

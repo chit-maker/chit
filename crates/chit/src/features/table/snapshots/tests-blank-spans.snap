@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/blank-spans.chit
+---
+== plan
+native                                 ┌──────────────┐
+native                                 │ Total        │
+native ┌───────────────┬───────────────┼──────────────┘
+native │ A             │ B             │
+native ├───────────────┼───────────────┤
+native │ C             │ D             │
+native └───────────────┴───────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"                                ┌──────────────┐"
+LF
+"                                │ Total        │"
+LF
+"┌───────────────┬───────────────┼──────────────┘"
+LF
+"│ A             │ B             │"
+LF
+"├───────────────┼───────────────┤"
+LF
+"│ C             │ D             │"
+LF
+"└───────────────┴───────────────┘"
+LF
+ESC 2 (default line spacing)

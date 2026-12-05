@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/halfwidth-voiced-mark.chit
+---
+== plan
+native Voiced halfwidth kana take two columns, so the
+native ﾊﾞ starts the next line. (code page katakana)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Voiced halfwidth kana take two columns, so the"
+LF
+ESC t 1 (code page katakana)
+"ﾊﾞ starts the next line."
+LF
+ESC t 0 (code page cp437)
+ESC 2 (default line spacing)

@@ -1,0 +1,6 @@
+name = "fs-p-left"
+quirks = ["fs_p_ignores_align"]
+
+[logos]
+A1 = "../logos/shop.png"
+1  = "../logos/shop.png"

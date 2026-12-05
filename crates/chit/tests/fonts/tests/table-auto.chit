@@ -1,0 +1,6 @@
+{-- An `auto` column sized around outline-font text: the price column is as wide as its widest price in the display font, not in mono, and the prices are right-aligned in it. --}
+{font=display}
+{table 1|auto align=left|right}
+{row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+{row}{cell}Banana bread{/cell}{cell}16.50{/cell}{/row}
+{/table}

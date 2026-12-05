@@ -1,0 +1,6 @@
+{-- A `{front}` that comes from a macro used inside a box is the box's layer: the stamp is drawn over the box. --}
+{def stamp}{front}{draw text x=50% y=50% align=center size=2x bold text=VOID/}{/front}{/def}
+{box}
+{stamp}
+Flat white{leader}4.50
+{/box}

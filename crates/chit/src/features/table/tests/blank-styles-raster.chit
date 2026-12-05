@@ -1,0 +1,21 @@
+{-- The stepped outlines of `blank-styles`, drawn (a cell filled with `paper` makes each table raster): they look as the text ones do. --}
+{table 1|auto border=single}
+  {row}{cell fill=paper}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=double}
+  {row}{cell fill=paper}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=thick}
+  {row}{cell fill=paper}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=rounded}
+  {row}{cell fill=paper}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=dashed}
+  {row}{cell fill=paper}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell blank/}{cell}4.00{/cell}{/row}
+{/table}

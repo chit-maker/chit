@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/invisible-format.chit
+---
+== plan
+native abcd|
+native abcd|
+native xyz|
+native xyz|
+== problems
+warning[C012 control-character]: invisible format character U+206A is left out
+  --> <chit>:5:2
+  |
+5 | x⁪y⁪z|
+  |  ^
+  help: chit prints nothing for it and doesn't use it to lay out the line: remove it if it isn't wanted
+== bytes
+ESC 3 30 (line spacing)
+"abcd|"
+LF
+"abcd|"
+LF
+"xyz|"
+LF
+"xyz|"
+LF
+ESC 2 (default line spacing)

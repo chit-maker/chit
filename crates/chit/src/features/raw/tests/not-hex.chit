@@ -1,0 +1,3 @@
+{-- Letters that aren't hex, and a `0x` prefix, are errors with a hint; nothing is sent. --}
+{raw 1b zz}
+{raw 0x1b}

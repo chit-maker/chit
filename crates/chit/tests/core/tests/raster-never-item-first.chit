@@ -1,0 +1,2 @@
+{-- With raster=never, a line that starts with an item has a position even when nothing came before it. --}
+{raster=never}{icon tick} Done{/raster}

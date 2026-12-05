@@ -1,0 +1,8 @@
+# Code pages for the code-page tests: CP437 first, then the pages for the
+# euro and typographic quotes, and Cyrillic.
+name = "codepages"
+
+[codepages]
+cp437 = 0
+cp1252 = 16
+cp866 = 17

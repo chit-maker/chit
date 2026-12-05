@@ -1,0 +1,41 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/drawn-why-gbk.chit
+---
+== plan
+native 本日：10:00-18:00 (the printer's own GBK characters)
+raster 本日：10:00〜18:00 (`〜` isn't in the printer's GBK set (double_byte = gbk) or its code pages)
+raster ﾚｼﾞ#1 (`ﾚ` isn't in the printer's GBK set (double_byte = gbk) or its code pages)
+raster 本日 (font jp is an outline font)
+raster Coffee ▣ to go (emoji `☕` is always drawn)
+raster ▣ Muffin of the day (icon: the printer lacks ESC &)
+raster Iced ▣ 10:00〜18:00 (emoji `☕` is always drawn)
+== problems
+warning[C007 missing-glyph]: no font has `ﾚ` (U+FF9A): it prints as a box
+  --> <chit>:12:1
+   |
+12 | ﾚｼﾞ#1
+   | ^
+  help: add a font that has it to the printer settings' `[fonts]` and to `fallback`
+warning[C007 missing-glyph]: no font has `ｼ` (U+FF7C): it prints as a box
+  --> <chit>:12:2
+   |
+12 | ﾚｼﾞ#1
+   |  ^
+  help: add a font that has it to the printer settings' `[fonts]` and to `fallback`
+warning[C007 missing-glyph]: no font has `ﾞ` (U+FF9E): it prints as a box
+  --> <chit>:12:3
+   |
+12 | ﾚｼﾞ#1
+   |   ^
+  help: add a font that has it to the printer settings' `[fonts]` and to `fallback`
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+double-byte "本日：" (B1 BE C8 D5 A3 BA)
+FS . (kanji mode off)
+"10:00-18:00"
+LF
+GS v 0 raster 240x180 dots, digest cd0c6c52
+ESC 2 (default line spacing)

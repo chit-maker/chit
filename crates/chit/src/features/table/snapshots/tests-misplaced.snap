@@ -1,0 +1,37 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/misplaced.chit
+---
+== plan
+native Tea                                         4.00
+== problems
+error[C079 misplaced]: `cell` belongs inside a `row`
+  --> <chit>:2:1
+  |
+2 | {cell}Lost{/cell}
+  | ^
+warning[C079 misplaced]: text directly inside a table is ignored: put it in a `{cell}`
+  --> <chit>:4:1
+  |
+4 | Stray words
+  | ^
+error[C079 misplaced]: `rule` can't go directly in a table: put it in a `{cell}`
+  --> <chit>:5:1
+  |
+5 | {rule}
+  | ^
+warning[C079 misplaced]: text directly inside a row is ignored: put it in a `{cell}`
+  --> <chit>:6:6
+  |
+6 | {row}Loose text{cell}Tea{/cell}{feed}{cell}4.00{/cell}{/row}
+  |      ^
+error[C079 misplaced]: `feed` can't go directly in a row: put it in a `{cell}`
+  --> <chit>:6:32
+  |
+6 | {row}Loose text{cell}Tea{/cell}{feed}{cell}4.00{/cell}{/row}
+  |                                ^
+== bytes
+ESC 3 30 (line spacing)
+"Tea                                         4.00"
+LF
+ESC 2 (default line spacing)

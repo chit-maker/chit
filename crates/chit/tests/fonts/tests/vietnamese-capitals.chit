@@ -1,0 +1,6 @@
+{-- Vietnamese capitals with two accents (Ẩ, Ự, Ộ) reach above the 24-dot cell in an outline font, so the line grows to fit them, regular, bold and big. --}
+{font=display}
+ẨM THỰC VIỆT
+{bold}PHỞ BÒ, CHẢ GIÒ{/bold}
+{big}ĐỒ UỐNG{/big}
+Cà phê sữa đá

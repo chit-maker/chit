@@ -1,0 +1,4 @@
+{-- A native table moves a cell only in whole lines, so `valign=middle` there is as before: the cell's line, inside its padding, goes in the middle line of the room left. --}
+{table auto|auto border=single lines=cols pad=1,1,0}
+{row}{cell valign=middle}Mid{/cell}{cell}1{br}2{br}3{br}4{br}5{/cell}{/row}
+{/table}

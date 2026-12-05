@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raster-never.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Fresh today                                  │
+native │ Banana bread                                 │ (degraded: italic)
+native └──────────────────────────────────────────────┘
+== problems
+warning[C076 cannot-draw]: line "│ Banana bread                                 │" needs drawing (italic), and raster=never forbids it: printed as near as native allows
+  --> <chit>:5:1
+  |
+5 | {italic}Banana bread{/italic}
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Fresh today                                  │"
+LF
+"│ Banana bread                                 │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

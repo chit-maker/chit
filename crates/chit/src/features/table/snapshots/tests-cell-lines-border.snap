@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/cell-lines-border.chit
+---
+== plan
+native                                          ──────┐
+native  Note                                    0.00  │
+native │ Tea                                   │ 4.00 │
+native └───────────────────────────────────────┴──────┘
+native │ Tea                                       4.00
+native  Cake                                       6.50 (lines 24 dots apart)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"                                         ──────┐"
+LF
+" Note                                    0.00  │"
+LF
+"│ Tea                                   │ 4.00 │"
+LF
+"└───────────────────────────────────────┴──────┘"
+LF
+"│ Tea                                       4.00"
+LF
+" Cake                                       6.50"
+LF
+ESC 2 (default line spacing)

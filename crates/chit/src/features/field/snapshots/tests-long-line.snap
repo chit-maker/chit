@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/long-line.chit
+---
+== plan
+native This is a long line of text that goes on and on
+raster until it fills the line [______________________] (a field is a drawn box)
+native Write the name of your favourite dish here:
+raster [______________________________________________] (a field is a drawn box)
+native Joined onto one paragraph
+raster with a field: [________________________________] (a field is a drawn box)
+native and on after it.
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"This is a long line of text that goes on and on"
+LF
+GS v 0 raster 576x51 dots, digest 66431048
+"Write the name of your favourite dish here:"
+LF
+GS v 0 raster 576x51 dots, digest 8e79429a
+"Joined onto one paragraph"
+LF
+GS v 0 raster 576x51 dots, digest b261fb4b
+"and on after it."
+LF
+ESC 2 (default line spacing)

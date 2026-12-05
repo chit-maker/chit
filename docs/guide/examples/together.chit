@@ -1,0 +1,7 @@
+{def heading center big bold/}
+{heading}Corner Cafe{/heading}
+{center small}12 Smith St, Darwin{/center}
+{box wrap small title=Allergens}
+Our kitchen handles nuts, gluten and dairy. Ask us about any dish.
+{/box}
+Flat white{leader}4.50

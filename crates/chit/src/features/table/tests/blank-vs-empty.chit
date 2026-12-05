@@ -1,0 +1,10 @@
+{-- An empty cell keeps its lines and border; a blank one has none. A row or column all blank is just space. --}
+{table 1|1|1 border=single lines=all}
+  {row}{cell}A{/cell}{cell/}{cell}C{/cell}{/row}
+  {row}{cell}D{/cell}{cell}{/cell}{cell}F{/cell}{/row}
+{/table}
+{table 1|1|1 border=single lines=all}
+  {row}{cell}A{/cell}{cell blank/}{cell}C{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell blank/}{/row}
+  {row}{cell}G{/cell}{cell blank/}{cell}I{/cell}{/row}
+{/table}

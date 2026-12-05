@@ -1,0 +1,4 @@
+{-- `{reset}` puts every mode back to its start value at once: bold, size and alignment all end there. --}
+{center}{bold}{big}Heading
+{reset}
+Plain and left

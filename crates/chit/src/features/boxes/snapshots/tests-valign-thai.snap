@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/valign-thai.chit
+---
+== plan
+raster picture 576x124 dots (box containing text that reaches past its line)
+== problems
+== bytes
+GS v 0 raster 576x124 dots, digest 0fcf7671

@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/unknown-lang.chit
+---
+== plan
+native Accommodation is provided at the conference
+native centre, extraordinarily comfortable.
+native L'hébergement est assuré au centre, extra-
+native ordinairement confortable.
+== problems
+warning[C004 bad-value]: no hyphenation patterns for `lang=eng`: only soft hyphens `{-}` will break words
+  --> <chit>:2:22
+  |
+2 | {wrap hyphenate lang=eng}
+  |                      ^
+  help: did you mean `en`?
+warning[C004 bad-value]: no hyphenation patterns for `lang=fr`: only soft hyphens `{-}` will break words
+  --> <chit>:5:22
+  |
+5 | {wrap hyphenate lang=fr}
+  |                      ^
+  help: languages with patterns: en, en-us, en-ca, en-gb, en-au, en-nz, en-ie, en-za, en-in
+== bytes
+ESC 3 30 (line spacing)
+"Accommodation is provided at the conference"
+LF
+"centre, extraordinarily comfortable."
+LF
+"L'hébergement est assuré au centre, extra-"
+LF
+"ordinairement confortable."
+LF
+ESC 2 (default line spacing)

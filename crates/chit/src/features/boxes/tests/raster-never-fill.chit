@@ -1,0 +1,5 @@
+{-- With raster=never, a box has no fill and square corners: each `fill=` and `corners=rounded` gets a `cannot-draw` warning, and the box prints as text. --}
+{raster=never}
+{box fill=grey25}filled{/box}
+{box border=none fill=black corners=rounded pad=0,2}black, rounded{/box}
+{/raster}

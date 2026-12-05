@@ -1,0 +1,49 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/split-by-cut.chit
+---
+== plan
+native ┌──────────────┬───────┐
+native │ Item         │ Price │
+native ├──────────────┼───────┤
+native │ Tea          │ 4.00  │
+native └──────────────┴───────┘
+native cut
+native ┌──────────────┬───────┐
+native │ Banana bread │ 5.00  │
+native └──────────────┴───────┘
+== problems
+warning[C079 misplaced]: a cut inside a table cell is ignored
+  --> <chit>:6:41
+  |
+6 | {row}{cell}Banana bread{/cell}{cell}5.00{cut}{/cell}{/row}
+  |                                         ^
+  help: put it between rows to split the table
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────┬───────┐"
+LF
+"│ "
+ESC E 1 (bold)
+"Item         "
+ESC E 0 (bold)
+"│ "
+ESC E 1 (bold)
+"Price "
+ESC E 0 (bold)
+"│"
+LF
+"├──────────────┼───────┤"
+LF
+"│ Tea          │ 4.00  │"
+LF
+"└──────────────┴───────┘"
+LF
+GS V 65 24 (cut)
+"┌──────────────┬───────┐"
+LF
+"│ Banana bread │ 5.00  │"
+LF
+"└──────────────┴───────┘"
+LF
+ESC 2 (default line spacing)

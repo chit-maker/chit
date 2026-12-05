@@ -1,0 +1,25 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/drawn-pattern.chit
+---
+== plan
+native 1 Flat white -----------------------------------
+raster 2 קפה הפוך ------------------------------------- (`ק` isn't in any code page this printer has)
+native 3 Espresso -------------------------------------
+native Flat white. . . . . . . . . . . . . . . . . 4.50
+raster קפה הפוך . . . . . . . . . . . . . . . . . .14.00 (`ק` isn't in any code page this printer has)
+native Long black. . . . . . . . . . . . . . . . . 4.00
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"1 Flat white -----------------------------------"
+LF
+GS v 0 raster 576x30 dots, digest 5f6311d0
+"3 Espresso -------------------------------------"
+LF
+"Flat white. . . . . . . . . . . . . . . . . 4.50"
+LF
+GS v 0 raster 576x30 dots, digest 8f621409
+"Long black. . . . . . . . . . . . . . . . . 4.00"
+LF
+ESC 2 (default line spacing)

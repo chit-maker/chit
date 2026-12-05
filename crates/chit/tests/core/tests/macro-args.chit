@@ -1,0 +1,6 @@
+{-- Macro arguments: by name, by position, or left to the default; a name the macro doesn't have is a warning at the call, and the call still works. --}
+{def item name price=0.00}{$name}{leader}{$price}{/def}
+{item name=Tea price=4.00/}
+{item Coffee 5.50/}
+{item name=Water/}
+{item name=Cake size=large/}

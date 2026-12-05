@@ -1,0 +1,8 @@
+{-- With raster=never, a border the printer has no characters for (rounded, thick, dashed, dotted) prints as `single`, with a `cannot-draw` warning at each `border=`; `double` stays. --}
+{raster=never}
+{box border=rounded title=Rounded}square corners{/box}
+{box border=thick}thick{/box}
+{box border=dashed}dashed{/box}
+{box border=dotted}dotted{/box}
+{box border=double}double{/box}
+{/raster}

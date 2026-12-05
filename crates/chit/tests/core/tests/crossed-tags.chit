@@ -1,0 +1,6 @@
+{-- Blocks closed out of order: the inner one is reported as not closed before the outer's close, and the text prints. --}
+{box}
+{table 1|1}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/box}
+After

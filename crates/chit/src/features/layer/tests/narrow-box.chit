@@ -1,0 +1,7 @@
+{-- A centred box narrower than the paper: the layer is sized to the box. --}
+{center}
+{box width=20ch}
+{behind}{draw rect x=0 y=0 w=100% h=100% fill=dots}{/behind}
+Hello
+{/box}
+{/center}

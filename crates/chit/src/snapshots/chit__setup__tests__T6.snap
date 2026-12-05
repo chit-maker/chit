@@ -1,0 +1,27 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T6 Sideways barcodes{/bold}{/big}
+A barcode printed on its side has its bars running across the paper. The print head heats each bar's dots as the paper moves past, and that heat spreads along the paper, so bars running across come out slightly thicker than they should. Thick bars can make a barcode hard to scan. Chit can make each bar thinner by a dot or two to make up for it.
+
+Below are three barcodes, all on their side, all with the same data. Each has its bars thinned by a different amount.
+
+{bold}Look for:{/bold} scan each with a barcode scanner or a scanning app. Which scans first time, most easily?
+
+{bold}Barcode A:{/bold} bars as drawn
+{turn 90}{barcode SIDE-A width=3 height=60 text=none}{/turn}
+
+{bold}Barcode B:{/bold} 1 dot off each bar
+{turn 90}{barcode SIDE-B width=3 height=60 text=none}{/turn}
+
+{bold}Barcode C:{/bold} 2 dots off each bar
+{turn 90}{barcode SIDE-C width=3 height=60 text=none}{/turn}
+
+Answer, one of:
+{bold}T6=A{/bold} · {bold}T6=B{/bold} · {bold}T6=C{/bold}
+If they all scan equally well, answer B, the middle one, which leaves room either way. If none scans, answer B too: the barcode may be too small, so use a wider one (width=3 or more) on your receipts.
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T6=_
+{cut}

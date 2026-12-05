@@ -1,0 +1,53 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/bad-values.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Wide                                         │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ Pad                                          │
+native └──────────────────────────────────────────────┘
+native ┌─ Ends ───────────┐
+native │ Ends             │
+native └──────────────────┘
+== problems
+error[C004 bad-value]: `wide` is not a length
+  --> <chit>:2:12
+  |
+2 | {box width=wide}Wide{/box}
+  |            ^
+error[C004 bad-value]: `lots` isn't a padding
+  --> <chit>:3:10
+  |
+3 | {box pad=lots}Pad{/box}
+  |          ^
+  help: use 1 to 4 values in CSS order: `1` (all sides), `0,1` (top and bottom, then left and right), `0,1,2` (top, left and right, bottom) or `0,1,2,1` (top, right, bottom, left); it's taken as `0,1`
+error[C004 bad-value]: `stars` isn't a pair of title ends
+  --> <chit>:4:37
+  |
+4 | {box width=20 title=Ends title-ends=stars}Ends{/box}
+  |                                     ^
+  help: use `bar`, `slash`, `bracket`, `angle`, or two characters with a space between, quoted: `"( )"`; it's taken as `none`
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Wide                                         │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Pad                                          │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌─ Ends ───────────┐"
+LF
+"│ Ends             │"
+LF
+"└──────────────────┘"
+LF
+ESC 2 (default line spacing)

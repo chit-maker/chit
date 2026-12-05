@@ -1,0 +1,5 @@
+{-- `quiet` written on a native QR code does nothing, and warns; in a box the code is drawn and takes it. --}
+{qr https://example.com size=4 quiet=off}
+{box}
+{qr https://example.com size=3 quiet=off}
+{/box}

@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/positions.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+"Item"
+ESC $ [2C, 01] (absolute position)
+"Qty"
+ESC $ [E0, 01] (absolute position)
+"Sum"
+LF
+"Tea"
+ESC $ [2C, 01] (absolute position)
+"2"
+ESC \ [B4, 00] (relative position)
+"7.00"
+LF
+"Back"
+ESC \ [E8, FF] (relative position)
+"XX"
+LF
+GS L [60, 00] (left margin)
+GS W [20, 01] (print area width)
+ESC a 1 (align)
+"Centred in 96..384"
+LF
+"Wraps within the narrower area, not the paper"
+LF
+ESC @ (reset)
+"Reset: whole width"
+LF

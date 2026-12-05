@@ -1,0 +1,35 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/break-at-spaces.chit
+---
+== plan
+raster ┌──────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Another long one     │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ that also goes on    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Short                │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌─────────────────────────────────┬────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Ham & cheese toastie on         │ A long     │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ sourdough                       │ note here  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └─────────────────────────────────┴────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ A            │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Supercalifra │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ gilistic     │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ word         │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Two spaces   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ at the break │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native A very long item name that does not fit on one
+native line at all................................12.50
+== problems
+== bytes
+GS v 0 raster 576x456 dots, digest f56c65c4
+ESC 3 30 (line spacing)
+"A very long item name that does not fit on one"
+LF
+"line at all................................12.50"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,28 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/not-on-items.chit
+---
+== plan
+native ────────────────────────────────────────────────
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ A typo in a provided option.                 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+error[C005 unknown-option]: `rule` has no option `behind`
+  --> <chit>:2:7
+  |
+2 | {rule behind=frame}
+  |       ^
+  help: options: style, char, width, align, stroke, height, icon
+error[C005 unknown-option]: `box` has no option `behnd`
+  --> <chit>:3:6
+  |
+3 | {box behnd=frame}
+  |      ^
+  help: did you mean `behind`?
+== bytes
+ESC 3 30 (line spacing)
+"────────────────────────────────────────────────"
+LF
+GS v 0 raster 576x72 dots, digest 143cf5cd
+ESC 2 (default line spacing)

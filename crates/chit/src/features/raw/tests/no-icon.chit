@@ -1,0 +1,4 @@
+{-- Raw bytes put nothing on the line for an icon to come before, so `icon=` is an unknown option, and the bytes are still sent. --}
+Before
+{raw 1b40 icon=star}
+After

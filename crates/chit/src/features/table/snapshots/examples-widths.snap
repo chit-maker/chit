@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/examples/widths.chit
+---
+== plan
+native 1|1                     │ Flat white
+native 2|1                            │ Flat white
+native 1|auto                              │ Flat white
+native 10ch|1     │ Flat white
+native 25%|auto     │ Flat white
+native auto|auto │ Flat white
+native no widths              │ Flat white
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"1|1                     │ Flat white"
+LF
+"2|1                            │ Flat white"
+LF
+"1|auto                              │ Flat white"
+LF
+"10ch|1     │ Flat white"
+LF
+"25%|auto     │ Flat white"
+LF
+"auto|auto │ Flat white"
+LF
+"no widths              │ Flat white"
+LF
+ESC 2 (default line spacing)

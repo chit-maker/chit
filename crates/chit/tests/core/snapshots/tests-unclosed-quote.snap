@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/unclosed-quote.chit
+---
+== plan
+native Five x
+== problems
+error[C084 bad-tag]: quoted value is missing its closing `"`
+  --> <chit>:2:6
+  |
+2 | Five {box title="never closed}x{/box}
+  |      ^
+error[C003 mismatched-close]: `{/box}` closes nothing: no `{box}` is open
+  --> <chit>:2:32
+  |
+2 | Five {box title="never closed}x{/box}
+  |                                ^
+== bytes
+ESC 3 30 (line spacing)
+"Five x"
+LF
+ESC 2 (default line spacing)

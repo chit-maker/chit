@@ -1,0 +1,14 @@
+{-- Languages mixed in one wrapped paragraph and in one long unwrapped line, in narrow boxes: English, Thai, Hebrew, Japanese and Hindi side by side, where a line may break at each change of writing. A number keeps the currency or unit sign after it: in the last box `1,200円` goes to the next line whole, where UAX #14 alone would leave `円` to start one, and `12.50€`, `100%` and `5kg` stay whole too. --}
+{box width=30}
+{wrap}
+Thank you ขอบคุณที่ใช้บริการร้านอาหารของเรา and תודה רבה שקניתם אצלנו, ありがとうございました。 and धन्यवाद, see you soon!
+{/wrap}
+{/box}
+{box width=20}
+Total รวมทั้งสิ้น 120 บาท, סך הכול 120, 合計1,200円.
+{/box}
+{box width=14}
+{wrap}
+ありがとう合計1,200円 Total: 12.50€ 100% 5kg
+{/wrap}
+{/box}

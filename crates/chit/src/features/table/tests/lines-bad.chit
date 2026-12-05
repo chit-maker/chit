@@ -1,0 +1,12 @@
+{-- Bad `lines=` values: `all` with others is still every line, `none` with others adds nothing, and a word that isn't a kind of line is left out; each is an error pointing at the word. --}
+{table 1|auto lines=all+header}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto lines=none+cols}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto lines=cols+header+rws}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}

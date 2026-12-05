@@ -1,0 +1,2 @@
+{-- A bare number for `stroke=` is lines, as a rule's: it warns, naming the dots it became, and is kept as written. --}
+Name {field stroke=0.1}

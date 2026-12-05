@@ -1,0 +1,42 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/borders.chit
+---
+== plan
+native ╔═══════════════════════════════════════╦══════╗
+native ║ Tea                                   ║ 4.00 ║
+native ╠═══════════════════════════════════════╬══════╣
+native ║ Coffee                                ║ 5.50 ║
+native ╚═══════════════════════════════════════╩══════╝
+raster ▣───────────────────────────────────────┬──────▣ (rounded corner)
+native │ Tea                                   │ 4.00 │
+native ├───────────────────────────────────────┼──────┤
+native │ Coffee                                │ 5.50 │
+raster ▣───────────────────────────────────────┴──────▣ (rounded corner)
+raster ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┬╌╌╌╌╌╌┐ (`╌` isn't in any code page this printer has)
+raster ╎ Tea                                   ╎ 4.00 ╎ (`╎` isn't in any code page this printer has)
+raster ├╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┼╌╌╌╌╌╌┤ (`╌` isn't in any code page this printer has)
+raster ╎ Coffee                                ╎ 5.50 ╎ (`╎` isn't in any code page this printer has)
+raster └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┴╌╌╌╌╌╌┘ (`╌` isn't in any code page this printer has)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"╔═══════════════════════════════════════╦══════╗"
+LF
+"║ Tea                                   ║ 4.00 ║"
+LF
+"╠═══════════════════════════════════════╬══════╣"
+LF
+"║ Coffee                                ║ 5.50 ║"
+LF
+"╚═══════════════════════════════════════╩══════╝"
+LF
+GS v 0 raster 576x24 dots, digest 0e446649
+"│ Tea                                   │ 4.00 │"
+LF
+"├───────────────────────────────────────┼──────┤"
+LF
+"│ Coffee                                │ 5.50 │"
+LF
+GS v 0 raster 576x144 dots, digest 5e8032b3
+ESC 2 (default line spacing)

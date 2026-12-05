@@ -1,0 +1,48 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/examples/glance.chit
+---
+== plan
+native CORNER CAFE
+native 12 Smith St, Darwin
+native Open 7 till 3
+native ────────────────────────────────────────────────
+native Flat white..................................4.50
+native Banana bread................................5.20
+native ────────────────────────────────────────────────
+native Thanks for coming in.
+native See you tomorrow!
+native (blank line)
+native Our hours change on public holidays: see the
+native board by the door.
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"CORNER CAFE"
+LF
+ESC E 0 (bold)
+"12 Smith St, Darwin"
+LF
+"Open 7 till 3"
+LF
+"────────────────────────────────────────────────"
+LF
+"Flat white..................................4.50"
+LF
+"Banana bread................................5.20"
+LF
+"────────────────────────────────────────────────"
+LF
+ESC a 0 (align)
+"Thanks for coming in."
+LF
+"See you tomorrow!"
+LF
+LF
+"Our hours change on public holidays: see the"
+LF
+"board by the door."
+LF
+ESC 2 (default line spacing)

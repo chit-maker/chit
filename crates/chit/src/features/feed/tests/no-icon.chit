@@ -1,0 +1,4 @@
+{-- A feed and a space put no content on the line for an icon to come before, so `icon=` is an unknown option on each, and they still feed and move. --}
+Top
+{feed 2 icon=star}
+a{space 4 icon=star}b

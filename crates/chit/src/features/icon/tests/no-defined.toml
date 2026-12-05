@@ -1,0 +1,2 @@
+# A printer without user-defined characters.
+lacks = ["ESC &"]

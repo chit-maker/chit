@@ -1,0 +1,11 @@
+{-- A number keeps the multipliers and the currency sign after it: in narrow boxes `1万円` and `1万2千円` each go to the next line whole, where UAX #14 alone would break before and after `万` and `千`. --}
+{box width=10}
+{wrap}
+お会計は約1万円です。
+{/wrap}
+{/box}
+{box width=12}
+{wrap}
+ありがとう合計1万2千円です。
+{/wrap}
+{/box}

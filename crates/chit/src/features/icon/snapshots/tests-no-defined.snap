@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/no-defined.chit
+---
+== plan
+raster ▣ Muffin of the day........................5.00 (icon: the printer lacks ESC &)
+== problems
+== bytes
+GS v 0 raster 576x30 dots, digest 79137636

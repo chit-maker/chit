@@ -1,0 +1,48 @@
+{-- A to-do as a sticky note, pinned at the top. The task is in the display face,
+   wrapped; the note, its pin and its folded corner are drawn by the macros below. --}
+{params task="Put out the bins" date="Thu 3 Dec · 4:37pm"}
+{note date=$date}{font=display size=2.6x}{$task}{/font}{/note}
+{cut}
+{-- The note: 63 mm wide, its sides drawn behind the task so it grows with the
+   text, the pin in front over its top edge, and a foot of fixed height. --}
+{def note date &body}
+{center}{box width=504dots border=none pad=15mm,0,0,0 front=pin}
+{box border=none pad=11mm,3ch,2mm,3ch behind=sides}{$body}{/box}
+{foot date=$date/}
+{/box}{/center}
+{/def}
+{def sides}
+  {draw line x1=0.1 y1=0 x2=0.1 y2=100%}
+  {draw line x1=62.9 y1=0 x2=62.9 y2=100%}
+{/def}
+{-- The pin, in mm from the top-left of the note's box (its top edge is 15 mm
+   down): the edge, the hole and creases, the needle, then the body and cap,
+   each a white fill with stroke=0 and one smooth outline over it. --}
+{def pin}
+  {-- the note's top edge, under the pin --}
+  {draw line x1=0 y1=15.1 x2=63 y2=15.1}
+  {-- the paper puckers round the hole --}
+  {draw line x1=29.6 y1=18.7 x2=27.1 y2=19}
+  {draw line x1=29.9 y1=18.9 x2=28.8 y2=19.4}
+  {draw line x1=31.1 y1=18.9 x2=32.2 y2=19.4}
+  {draw line x1=31.4 y1=18.7 x2=33.9 y2=19}
+  {draw ellipse x=30.5 y=18.5 w=1.9 h=0.8 fill=black stroke=0}
+  {-- the needle, its point through the paper --}
+  {draw polygon points="29.9,18.3 31.1,18.7 32.3,15.5 31,15.1" fill=paper stroke=3dots}
+  {-- the body and bell: a white fill, then one smooth outline over it --}
+  {draw polygon points="32.1,5.7 31.4,8.7 30.9,11.3 29.4,11.2 27.8,11.7 27,12.8 27.3,14 29.1,15.2 31.3,16.3 33.7,16.9 35.9,17.1 36.8,16.4 36.9,15 36,13.6 34.8,12.7 36.1,10.4 37.5,7.7" fill=paper stroke=0}
+  {draw path curve stroke=3dots points="32.1,5.7 31.4,8.7 30.9,11.3 29.4,11.2 27.8,11.7 27,12.8 27.3,14 29.1,15.2 31.3,16.3 33.7,16.9 35.9,17.1 36.8,16.4 36.9,15 36,13.6 34.8,12.7 36.1,10.4 37.5,7.7"}
+  {-- the cap, seen from above --}
+  {draw polygon points="39,7.9 38.8,6.8 37.5,5.6 35.5,4.7 33.4,4.1 31.7,4.2 30.8,4.9 31.1,5.9 32.3,7.1 34.3,8.1 36.4,8.6 38.2,8.5" fill=paper stroke=0}
+  {draw path curve stroke=3dots points="39,7.9 38.8,6.8 37.5,5.6 35.5,4.7 33.4,4.1 31.7,4.2 30.8,4.9 31.1,5.9 32.3,7.1 34.3,8.1 36.4,8.6 38.2,8.5 39,7.9 38.8,6.8"}
+{/def}
+{-- The foot: the bottom edge stops short of the corner, which is folded over. --}
+{def foot date}
+{canvas height=13}
+  {draw line x1=0.1 y1=0 x2=0.1 y2=12.9}
+  {draw line x1=0.1 y1=12.9 x2=54 y2=12.9}
+  {draw line x1=62.9 y1=0 x2=62.9 y2=3.9}
+  {draw polygon points="54,12.9 62.9,3.9 54,3.9" fill=dots}
+  {draw text x=4 y=8}{$date}{/draw}
+{/canvas}
+{/def}

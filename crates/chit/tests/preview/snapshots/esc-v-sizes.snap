@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/esc-v-sizes.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+"dw "
+ESC V [01] (90° rotation)
+GS ! 0x10 (size 2x1)
+"AB"
+GS ! 0x00 (size 1x1)
+ESC V [00] (90° rotation)
+" dh "
+ESC V [01] (90° rotation)
+GS ! 0x01 (size 1x2)
+"AB"
+GS ! 0x00 (size 1x1)
+ESC V [00] (90° rotation)
+" ul "
+ESC V [01] (90° rotation)
+ESC - 1 (underline)
+"AB"
+ESC - 0 (underline)
+ESC V [00] (90° rotation)
+" end"
+LF

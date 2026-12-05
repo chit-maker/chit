@@ -1,0 +1,3 @@
+{-- An empty box prints just its border, top and bottom; a titled one keeps its title. --}
+{box width=20}{/box}
+{box width=20 title=Notes}{/box}

@@ -1,0 +1,10 @@
+{-- With raster=never, a box whose content would make it drawn prints as text all the same, with a `cannot-draw` warning at the box: its border breaks beside tall text and round a QR code, and spaced lines are a line apart so it joins. --}
+{raster=never}
+{box}{big}Tall{/big} and not
+next{/box}
+{box spacing=30dots}one
+two{/box}
+{box}above
+{qr}https://example.com{/qr}
+below{/box}
+{/raster}

@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/examples/height.chit
+---
+== plan
+native barcode
+native barcode
+native barcode
+== problems
+== bytes
+ESC 3 30 (line spacing)
+GS h 30 (bar height)
+GS w 2 (bar width)
+GS H 0 (bar text)
+GS k 73 "{BCC-2{C0417" (barcode)
+LF
+GS h 60 (bar height)
+GS k 73 "{BCC-2{C0417" (barcode)
+LF
+GS h 120 (bar height)
+GS k 73 "{BCC-2{C0417" (barcode)
+LF
+ESC 2 (default line spacing)

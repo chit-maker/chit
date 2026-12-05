@@ -1,0 +1,9 @@
+{-- Under raster=never, box-drawing lines stay native on a printer that never steps less than 27 dots, and gap: one warning, at the first such line. --}
+{raster=never}
+Before
+┌──┐
+│ok│
+└──┘
+{box}
+In a box
+{/box}

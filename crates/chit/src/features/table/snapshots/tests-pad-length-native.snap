@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/pad-length-native.chit
+---
+== plan
+native ┌───────────────────────────────────────┬──────┐
+native │ Flat white                            │ 5.50 │
+native └───────────────────────────────────────┴──────┘
+== problems
+warning[C082 inexact]: `8dots` is rounded to 0 lines: padding at the top and bottom is whole lines
+  --> <chit>:2:44
+  |
+2 | {table 1|auto border=single lines=cols pad=8dots,1}
+  |                                            ^
+  help: write `0` to say so
+warning[C082 inexact]: `1mm` is rounded to 0 lines: padding at the top and bottom is whole lines
+  --> <chit>:3:39
+  |
+3 | {row}{cell}Flat white{/cell}{cell pad=1mm,1}5.50{/cell}{/row}
+  |                                       ^
+  help: write `0` to say so
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────────────────────────────┬──────┐"
+LF
+"│ Flat white                            │ 5.50 │"
+LF
+"└───────────────────────────────────────┴──────┘"
+LF
+ESC 2 (default line spacing)

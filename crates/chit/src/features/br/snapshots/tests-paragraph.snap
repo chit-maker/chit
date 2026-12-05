@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/tests/paragraph.chit
+---
+== plan
+native First line, which is joined to this one.
+native (blank line)
+native A new line that is long enough to wrap onto the
+native next line at the right edge.
+native Mid-line break.
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"First line, which is joined to this one."
+LF
+LF
+"A new line that is long enough to wrap onto the"
+LF
+"next line at the right edge."
+LF
+"Mid-line break."
+LF
+ESC 2 (default line spacing)

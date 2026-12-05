@@ -1,0 +1,8 @@
+# The repo's Thai and Japanese fonts (see fonts/README.md).
+name = "languages"
+native_box_lines = true    # as the folder's printer.toml
+
+[fonts]
+thai = "../../../../../../fonts/NotoSansThai-Bold-subset.ttf"
+jp = "../../../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["thai", "jp"]

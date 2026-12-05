@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/not-in-set.chit
+---
+== plan
+raster 米飯 ........................................3.00 (`飯` isn't in the printer's GB2312 set (double_byte = gb2312) or its code pages)
+native 米..........................................1.00 (the printer's own GB2312 characters)
+== problems
+== bytes
+GS v 0 raster 576x30 dots, digest 940668aa
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+double-byte "米" (C3 D7)
+FS . (kanji mode off)
+"..........................................1.00"
+LF
+ESC 2 (default line spacing)

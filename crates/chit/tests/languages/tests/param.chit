@@ -1,0 +1,4 @@
+{-- A parameter's value in Hebrew is laid out like any text: right to left, at the right. --}
+{params name}
+{bold}{$name}{/bold}
+שלום {$name}!

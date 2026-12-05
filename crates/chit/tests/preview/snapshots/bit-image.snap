@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/bit-image.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+ESC 3 24 (line spacing)
+"m0 "
+ESC * [00, 28, 00, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF] (bit image)
+" m1 "
+ESC * [01, 28, 00, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF, AA, AA, FF, FF] (bit image)
+LF
+"m32 "
+ESC * [20, 28, 00, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF] (bit image)
+" m33 "
+ESC * [21, 28, 00, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF, 81, 81, 81, FF, FF, FF] (bit image)
+LF
+ESC 2 (default line spacing)
+"Text after"
+LF

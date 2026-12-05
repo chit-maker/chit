@@ -1,0 +1,5 @@
+{-- A `span=` that isn't a span (`0`, `wide`, `2x`, `1x0`) is an error at the cell, and the cell takes one place: the rows keep their columns. --}
+{table 1|1 border=single lines=all}
+{row}{cell span=0}A{/cell}{cell span=wide}B{/cell}{/row}
+{row}{cell span=2x}C{/cell}{cell span=1x0}D{/cell}{/row}
+{/table}

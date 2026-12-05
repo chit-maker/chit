@@ -1,0 +1,4 @@
+{-- Japanese in mono text comes from the `fallback` font, at the size given: one line high at 1x, three at huge. Those lines are raster; the plain line stays native. No warnings. --}
+{huge}寿司{/huge}
+ご注文番号 42
+Plain mono line

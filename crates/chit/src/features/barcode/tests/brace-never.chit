@@ -1,0 +1,6 @@
+{-- Under raster=never, a Code 128 barcode whose data holds `{` is left out, with a `cannot-draw` warning, rather than sent natively to scan as something else; the lines round it print. --}
+{raster=never}
+Before
+{barcode "AB{CD"}
+After
+{/raster}

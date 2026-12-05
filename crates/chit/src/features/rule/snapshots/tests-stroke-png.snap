@@ -1,0 +1,6 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/stroke.chit
+extension: png
+snapshot_kind: binary
+---

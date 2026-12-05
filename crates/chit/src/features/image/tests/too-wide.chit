@@ -1,0 +1,3 @@
+{-- A width or height past the paper is held to it, with a warning, and the picture keeps its shape: both come out 576x288, with no white bands. --}
+{image width=200mm data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}
+{image height=100mm data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}

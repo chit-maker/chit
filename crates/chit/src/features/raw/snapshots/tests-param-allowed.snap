@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/raw/tests/param-allowed.chit
+---
+== plan
+native raw 5 bytes (a command that changes no print settings)
+== problems
+== bytes
+ESC p [00, 19, FA] (drawer kick)

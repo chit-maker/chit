@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/raster-never.chit
+---
+== plan
+native Before
+native After
+== problems
+warning[C076 cannot-draw]: this picture needs drawing (pictures are always drawn), and raster=never forbids it: it's left out
+  --> <chit>:4:1
+  |
+4 | {image data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//…
+  | ^
+  help: allow drawing here (`raster=auto`)
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+"After"
+LF
+ESC 2 (default line spacing)

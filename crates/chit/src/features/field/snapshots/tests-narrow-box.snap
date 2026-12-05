@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/narrow-box.chit
+---
+== plan
+raster picture 144x117 dots (box containing a field)
+== problems
+== bytes
+GS v 0 raster 144x117 dots, digest 99e66cff

@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/span-clipped.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Wide                                         │
+native ├───────────────────────┬──────────────────────┤
+native │ Tall                  │ Last row             │
+native └───────────────────────┴──────────────────────┘
+== problems
+warning[C083 too-many-cells]: this cell spans 3 columns, but the table has only 2 from here
+  --> <chit>:3:17
+  |
+3 | {row}{cell span=3}Wide{/cell}{/row}
+  |                 ^
+  help: it's cut to 2 columns
+warning[C083 too-many-cells]: this cell spans 4 rows, but the table has only 1 from here
+  --> <chit>:4:17
+  |
+4 | {row}{cell span=1x4}Tall{/cell}{cell}Last row{/cell}{/row}
+  |                 ^
+  help: it's cut to 1 row
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Wide                                         │"
+LF
+"├───────────────────────┬──────────────────────┤"
+LF
+"│ Tall                  │ Last row             │"
+LF
+"└───────────────────────┴──────────────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,28 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/share-keeps-words.chit
+---
+== plan
+native Diploma Class Ending Thursday 4 December, after
+native         3B    the last exam
+native ┌────────────────────┐
+native │ Diplo Class 2026-0 │
+native │ ma    3B    417    │
+native └────────────────────┘
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Diploma Class Ending Thursday 4 December, after"
+LF
+"        3B    the last exam"
+LF
+ESC 3 24 (line spacing)
+"┌────────────────────┐"
+LF
+"│ Diplo Class 2026-0 │"
+LF
+"│ ma    3B    417    │"
+LF
+"└────────────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,15 @@
+{-- Tables follow their cells' spacing. When every cell shares one, rows are counted in lines of it: without lines the table stays text. Column lines would only join at 24 dots, so that table is drawn. A cell spaced unlike the others makes rows that aren't whole lines, so that table is drawn too. --}
+{spacing=40dots}
+{table 1|auto}
+  {row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+  {row}{cell}Banana bread{/cell}{cell}5.20{/cell}{/row}
+{/table}
+{table 1|auto lines=cols}
+  {row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+  {row}{cell}Banana bread{/cell}{cell}5.20{/cell}{/row}
+{/table}
+{/spacing}
+{table 1|auto lines=cols}
+  {row}{cell spacing=40dots}Flat white{/cell}{cell}4.50{/cell}{/row}
+  {row}{cell}Banana bread{/cell}{cell}5.20{/cell}{/row}
+{/table}

@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/raster-never.chit
+---
+== plan
+native Name: [________________________________________] (degraded: a field is a drawn box)
+native Seat [____] Row [_] (degraded: a field is a drawn box)
+== problems
+warning[C076 cannot-draw]: line "Name: [________________________________________]" needs drawing (a field is a drawn box), and raster=never forbids it: printed as near as native allows
+  --> <chit>:3:1
+  |
+3 | Name: {field}
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+warning[C076 cannot-draw]: line "Seat [____] Row [_]" needs drawing (a field is a drawn box), and raster=never forbids it: printed as near as native allows
+  --> <chit>:4:1
+  |
+4 | Seat {field width=6ch} Row {field width=3}
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+== bytes
+ESC 3 30 (line spacing)
+"Name: __________________________________________"
+LF
+"Seat ______ Row ___"
+LF
+ESC 2 (default line spacing)

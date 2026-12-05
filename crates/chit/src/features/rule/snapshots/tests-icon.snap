@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/icon.chit
+---
+== plan
+raster picture 576x30 dots (rule with an icon)
+raster picture 346x30 dots (rule with an icon)
+raster picture 360x78 dots (box containing a picture)
+== problems
+== bytes
+GS v 0 raster 576x138 dots, digest d25574eb

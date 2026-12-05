@@ -1,0 +1,16 @@
+{-- A shopping list, as a script writes it: one line per item, and the count at the foot. --}
+{box border=rounded pad=1,1}
+{center}{font=display}{size=3x}{bold}Shopping{/bold}{/size}
+{size=1.25x}Saturday 5 December · 7:30am{/size}{/font}{/center}
+{rule thick}
+{font=display size=1.8x spacing=1.2x}
+{icon checkbox} Milk
+{icon checkbox} Sourdough
+{icon checkbox} Lemons
+{icon checkbox} Coffee beans
+{icon checkbox} Dishwasher tablets
+{/font}
+{rule dashed}
+{center}{font=display size=1.25x}5 things{/font}{/center}
+{/box}
+{cut}

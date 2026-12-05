@@ -1,0 +1,4 @@
+{-- A leader in a right-to-left line: the line is reordered whole, so the item is at the right and the price at the left. The English line is as always. --}
+הפוך{leader}12.50
+قهوة تركية{leader}4.00
+Flat white{leader}4.50

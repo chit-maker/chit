@@ -1,0 +1,4 @@
+{-- Logos follow the alignment, with ESC a, on their own lines between text. --}
+left {logo B2} after
+{center}{logo B2}{/center}
+{right}{logo 1}{/right}

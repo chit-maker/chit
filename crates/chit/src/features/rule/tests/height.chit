@@ -1,0 +1,15 @@
+{-- height= sets how much paper a rule takes, in dots, mm or lines (a bare number), the line through the middle. A whole line stays native; any other height is drawn, with stroke=, styles, width= and align= as usual. --}
+Above
+{rule height=6dots}
+{rule height=1mm}
+{rule height=1}
+{rule height=1line}
+{rule height=2}
+{rule double height=8dots}
+{rule thick height=6dots}
+{rule stroke=1dots height=5dots}
+{rule dashed stroke=3dots height=9dots}
+{rule zigzag height=12dots}
+{rule height=6dots width=50% align=center}
+{right}{rule height=6dots width=12ch}{/right}
+Below

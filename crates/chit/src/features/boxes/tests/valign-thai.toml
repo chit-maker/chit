@@ -1,0 +1,7 @@
+# The repo's Thai font (see fonts/README.md), whose tone marks stack.
+name = "thai"
+native_box_lines = true    # as the folder's printer.toml
+
+[fonts]
+thai = "../../../../../../fonts/NotoSansThai-Bold-subset.ttf"
+fallback = ["thai"]

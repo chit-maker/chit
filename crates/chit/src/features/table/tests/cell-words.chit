@@ -1,0 +1,5 @@
+{-- Words on a cell: a style macro (`small`, or the chit's own `price`, which is `right bold`) applies its modes to the cell; a word that is neither is an error at that word, and the cell prints as if it weren't there. --}
+{def price right bold/}
+{table 1|auto|auto}
+{row}{cell small}Flat white{/cell}{cell price}5.50{/cell}{cell sparkly}new{/cell}{/row}
+{/table}

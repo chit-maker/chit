@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/codepages/tests/no-page.chit
+---
+== plan
+raster €5 → €4 (`→` isn't in any code page this printer has)
+native Ж ok (code page cp866)
+== problems
+== bytes
+GS v 0 raster 88x30 dots, digest 066a6a48
+ESC 3 30 (line spacing)
+ESC t 17 (code page cp866)
+"Ж ok"
+LF
+ESC t 0 (code page cp437)
+ESC 2 (default line spacing)

@@ -1,0 +1,4 @@
+{-- A bare number for `stroke=` is lines: it warns, naming the dots it became, and is kept as written. --}
+{rule stroke=1}
+{rule stroke=0.1}
+{rule stroke=2dots}

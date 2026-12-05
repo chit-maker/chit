@@ -1,0 +1,11 @@
+{-- In front of a block, `fill=paper` and `bg=paper` clear what they cover: a white panel cut out of a black box, and a label on bare paper over the text. --}
+{box fill=black}{bold}{size=2x}WHITE ON BLACK{/size}{/bold}
+Over the whole of the box
+{front}
+  {draw rect x=60% y=10% w=30% h=80% fill=paper}
+  {draw text x=75% y=50% align=center bold}PANEL{/draw}
+{/front}
+{/box}
+{box fill=dots}Some text written all the way across the line, under a label
+{front}{draw text x=50% y=50% align=center bg=paper bold}LABEL{/draw}{/front}
+{/box}

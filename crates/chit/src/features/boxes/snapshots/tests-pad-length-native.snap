@@ -1,0 +1,72 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/pad-length-native.chit
+---
+== plan
+native ┌──────────────────────┐
+native │ 8 dots: none         │
+native └──────────────────────┘
+native ┌──────────────────────┐
+native │                      │
+native │ 16 dots: a line      │
+native │                      │
+native └──────────────────────┘
+native ┌────────────────────────────┐
+native │                            │
+native │ ┌───────┐                  │
+native │ │ inner │                  │
+native │ └───────┘                  │
+native │                            │
+native └────────────────────────────┘
+== problems
+warning[C082 inexact]: `8dots` is rounded to 0 lines: padding at the top and bottom is whole lines
+  --> <chit>:2:19
+  |
+2 | {box width=24 pad=8dots,1}8 dots: none{/box}
+  |                   ^
+  help: write `0` to say so
+warning[C082 inexact]: `16dots` is rounded to 1 line: padding at the top and bottom is whole lines
+  --> <chit>:3:19
+  |
+3 | {box width=24 pad=16dots,1}16 dots: a line{/box}
+  |                   ^
+  help: write `1` to say so
+warning[C082 inexact]: `8dots` is rounded to 0 lines: padding at the top and bottom is whole lines
+  --> <chit>:4:42
+  |
+4 | {box width=30 pad=1,1}{box width=fit pad=8dots,1}inner{/box}{/box}
+  |                                          ^
+  help: write `0` to say so
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────┐"
+LF
+"│ 8 dots: none         │"
+LF
+"└──────────────────────┘"
+LF
+"┌──────────────────────┐"
+LF
+"│                      │"
+LF
+"│ 16 dots: a line      │"
+LF
+"│                      │"
+LF
+"└──────────────────────┘"
+LF
+"┌────────────────────────────┐"
+LF
+"│                            │"
+LF
+"│ ┌───────┐                  │"
+LF
+"│ │ inner │                  │"
+LF
+"│ └───────┘                  │"
+LF
+"│                            │"
+LF
+"└────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

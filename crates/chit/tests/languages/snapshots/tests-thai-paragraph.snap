@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/thai-paragraph.chit
+---
+== plan
+raster picture 288x559 dots (box containing text that reaches past its line)
+raster picture 240x152 dots (box containing text that reaches past its line)
+== problems
+== bytes
+GS v 0 raster 288x711 dots, digest c6466fe2

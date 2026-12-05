@@ -1,0 +1,9 @@
+{-- `icon=` on a tag whose body is its data (`{qr}…{/qr}`, `{barcode}`, `{image}`) goes before it, as on the item form, rather than into the data, where it was lost. --}
+{qr icon=star}hello{/qr}
+{qr hello icon=star}
+{barcode icon=tick}12345{/barcode}
+{image width=4ch icon=phone}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAR0lEQVR42k2MIQ6AMADEuoLAgUQi
+  eAgvhyX7Bg+Y3AdgmEEQlyZNc6GCvMuN58/tEOkEKIwOTPYsyvY1N1FmZEUSXPUI7fcB8YkMYSb8
+  AH0AAAAASUVORK5CYII=
+{/image}

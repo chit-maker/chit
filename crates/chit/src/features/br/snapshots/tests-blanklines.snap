@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/tests/blanklines.chit
+---
+== plan
+native one
+native two
+native (blank line)
+native three
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"one"
+LF
+"two"
+LF
+LF
+"three"
+LF
+ESC 2 (default line spacing)

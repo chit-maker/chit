@@ -1,0 +1,4 @@
+{-- Styles nest and mix on one line: bold inside underline inside inverse prints as text; adding italic or strike to part of a line makes only that line raster. --}
+{inverse}{underline}Under {bold}bold{/bold} under{/underline}{/inverse} plain
+{bold}Bold {italic}bold italic{/italic} {strike}struck{/strike}{/bold}
+Plain text again

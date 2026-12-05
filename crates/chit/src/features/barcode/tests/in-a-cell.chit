@@ -1,0 +1,4 @@
+{-- A barcode in a table cell beside text. --}
+{table auto|1 border=single}
+  {row}{cell}{barcode 42 height=40}{/cell}{cell}Order 42, two flat whites{/cell}{/row}
+{/table}

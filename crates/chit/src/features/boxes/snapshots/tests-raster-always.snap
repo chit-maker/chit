@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raster-always.chit
+---
+== plan
+raster picture 576x72 dots (raster=always)
+raster picture 576x72 dots (raster=always)
+raster picture 576x72 dots (box with a fill)
+raster picture 576x120 dots (raster=always)
+== problems
+== bytes
+GS v 0 raster 576x336 dots, digest c58775ee

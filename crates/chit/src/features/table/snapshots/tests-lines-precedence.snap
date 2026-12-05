@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/lines-precedence.chit
+---
+== plan
+native a              │ b              │ c
+native                └────────────────┘
+native d               top              f (lines 24 dots apart)
+native g              │ h              │ i
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"a              │ b              │ c"
+LF
+"               └────────────────┘"
+LF
+"d               top              f"
+LF
+"g              │ h              │ i"
+LF
+ESC 2 (default line spacing)

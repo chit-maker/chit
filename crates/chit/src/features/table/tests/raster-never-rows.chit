@@ -1,0 +1,14 @@
+{-- With raster=never, a table whose rows would be drawn prints as lines of text, with a `cannot-draw` warning at the table: its lines break beside tall text, spaced lines are a line apart so its lines join, and a middle cell that can't be centred in whole lines sits half a line high. --}
+{raster=never}
+{table border=single lines=all}
+{row}{cell}{big}Tall{/big}{/cell}{cell}beside{/cell}{/row}
+{/table}
+{table border=single spacing=30dots}
+{row}{cell}spaced{/cell}{cell}one
+two{/cell}{/row}
+{/table}
+{table border=single lines=cols}
+{row}{cell valign=middle}middle{/cell}{cell}one
+two{/cell}{/row}
+{/table}
+{/raster}

@@ -1,0 +1,12 @@
+{-- An open path in every line style: the pattern runs on round the corners, wavy and zigzag come back to the middle at each corner, and double bevels its sharpest turn. --}
+{canvas height=60mm}
+  {draw path points="2,14 8,3 14,14 22,5"}
+  {draw path points="26,14 32,3 38,14 46,5" style=dashed}
+  {draw path points="50,14 56,3 62,14 70,5" style=dotted}
+  {draw path points="2,32 8,21 14,32 22,23" style=thick}
+  {draw path points="26,32 32,21 38,32 46,23" style=wavy}
+  {draw path points="50,32 56,21 62,32 70,23" style=zigzag}
+  {draw path points="2,50 8,39 14,50 22,41" style=double}
+  {draw path points="26,40 44,40 26,46 44,58" stroke=3dots}
+  {draw path points="50,40 68,40 68,58 56,58" stroke=4dots}
+{/canvas}

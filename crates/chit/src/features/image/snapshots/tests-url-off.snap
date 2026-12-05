@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/url-off.chit
+---
+== plan
+== problems
+error[C032 urls-disabled]: fetching URLs is turned off by the caller
+  --> <chit>:2:1
+  |
+2 | {image https://example.com/logo.png}
+  | ^
+  help: download the picture and use the file, or embed it with `data=`; or allow URLs with `--urls` (`urls=True` in Python)
+== bytes

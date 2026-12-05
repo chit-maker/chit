@@ -1,0 +1,9 @@
+{table 8ch|1}
+{row}{cell}solid{/cell}{cell}{rule}{/cell}{/row}
+{row}{cell}double{/cell}{cell}{rule double}{/cell}{/row}
+{row}{cell}dashed{/cell}{cell}{rule dashed}{/cell}{/row}
+{row}{cell}dotted{/cell}{cell}{rule dotted}{/cell}{/row}
+{row}{cell}thick{/cell}{cell}{rule thick}{/cell}{/row}
+{row}{cell}wavy{/cell}{cell}{rule wavy}{/cell}{/row}
+{row}{cell}zigzag{/cell}{cell}{rule zigzag}{/cell}{/row}
+{/table}

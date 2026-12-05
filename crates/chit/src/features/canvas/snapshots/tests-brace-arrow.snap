@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/brace-arrow.chit
+---
+== plan
+raster picture 576x320 dots (canvas)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 512x320 dots, digest 401e6ff7
+ESC a 0 (align)

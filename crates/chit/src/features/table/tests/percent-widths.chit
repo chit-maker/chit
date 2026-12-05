@@ -1,0 +1,4 @@
+{-- Widths of every kind together, on 48 columns with 4 between them: `50%` (24ch) and `10ch` are fixed, `auto` fits "Auto" (4ch), and `2` and `1` share the 6ch left two to one (4 and 2). --}
+{table 50%|2|1|10ch|auto lines=cols pad=0}
+{row}{cell}Half{/cell}{cell}x{/cell}{cell}y{/cell}{cell}Ten{/cell}{cell}Auto{/cell}{/row}
+{/table}

@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/pad-columns.chit
+---
+== plan
+native ┌─────┬──────────────────────────────────┬─────┐
+native │     │   two                            │three│
+native │ one │                                  │     │
+native │     │                                  │     │
+native └─────┴──────────────────────────────────┴─────┘
+native ┌─────┬──────────────────────────────┬─────────┐
+native │ one │two                           │  three  │
+native └─────┴──────────────────────────────┴─────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌─────┬──────────────────────────────────┬─────┐"
+LF
+"│     │   two                            │three│"
+LF
+"│ one │                                  │     │"
+LF
+"│     │                                  │     │"
+LF
+"└─────┴──────────────────────────────────┴─────┘"
+LF
+"┌─────┬──────────────────────────────┬─────────┐"
+LF
+"│ one │two                           │  three  │"
+LF
+"└─────┴──────────────────────────────┴─────────┘"
+LF
+ESC 2 (default line spacing)

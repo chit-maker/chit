@@ -1,0 +1,61 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/blank-styles.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Tea                                    4.00  │
+native └───────────────────────────────────────┐      │
+native                                         │ 4.00 │
+native                                         └──────┘
+native ╔══════════════════════════════════════════════╗
+native ║ Tea                                    4.00  ║
+native ╚═══════════════════════════════════════╗      ║
+native                                         ║ 4.00 ║
+native                                         ╚══════╝
+raster ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ (`┏` isn't in any code page this printer has)
+raster ┃ Tea                                    4.00  ┃ (`┃` isn't in any code page this printer has)
+raster ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓      ┃ (`┗` isn't in any code page this printer has)
+raster                                         ┃ 4.00 ┃ (`┃` isn't in any code page this printer has)
+raster                                         ┗━━━━━━┛ (`┗` isn't in any code page this printer has)
+raster ▣──────────────────────────────────────────────▣ (rounded corner; lines 24 dots apart)
+native │ Tea                                    4.00  │
+raster ▣───────────────────────────────────────┐      │ (rounded corner)
+native                                         │ 4.00 │
+raster                                         ▣──────▣ (rounded corner; lines 24 dots apart)
+raster ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐ (`╌` isn't in any code page this printer has)
+raster ╎ Tea                                    4.00  ╎ (`╎` isn't in any code page this printer has)
+raster └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐      ╎ (`╌` isn't in any code page this printer has)
+raster                                         ╎ 4.00 ╎ (`╎` isn't in any code page this printer has)
+raster                                         └╌╌╌╌╌╌┘ (`╌` isn't in any code page this printer has)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Tea                                    4.00  │"
+LF
+"└───────────────────────────────────────┐      │"
+LF
+"                                        │ 4.00 │"
+LF
+"                                        └──────┘"
+LF
+"╔══════════════════════════════════════════════╗"
+LF
+"║ Tea                                    4.00  ║"
+LF
+"╚═══════════════════════════════════════╗      ║"
+LF
+"                                        ║ 4.00 ║"
+LF
+"                                        ╚══════╝"
+LF
+GS v 0 raster 576x144 dots, digest 77cdf1d1
+"│ Tea                                    4.00  │"
+LF
+GS v 0 raster 576x24 dots, digest 0e67cd95
+"                                        │ 4.00 │"
+LF
+GS v 0 raster 576x144 dots, digest 5003ae6d
+ESC 2 (default line spacing)

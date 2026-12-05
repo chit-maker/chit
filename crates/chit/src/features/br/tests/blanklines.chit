@@ -1,0 +1,5 @@
+{-- {br}{br} is written on purpose, so blanklines=ignore (which drops the source's blank line here) doesn't drop its empty line. --}
+{blanklines=ignore}
+one
+
+two{br}{br}three

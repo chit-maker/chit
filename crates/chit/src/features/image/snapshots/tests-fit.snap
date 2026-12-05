@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/fit.chit
+---
+== plan
+raster picture 160x160 dots (images are always raster)
+raster picture 160x160 dots (images are always raster)
+== problems
+== bytes
+GS v 0 raster 160x320 dots, digest 6690db0a

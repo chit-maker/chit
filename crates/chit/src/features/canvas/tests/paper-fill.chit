@@ -1,0 +1,8 @@
+{-- fill=paper clears under a shape, so later shapes cover earlier ones. --}
+{canvas height=20mm}
+  {draw line x1=0 y1=50% x2=100% y2=50% style=thick}
+  {draw rect x=30% y=20% w=40% h=60% fill=paper}
+  {draw circle x=85% y=50% r=6 fill=grey50}
+  {draw ellipse x=85% y=50% w=6 h=4 fill=paper}
+  {draw polygon points="5%,20% 20%,20% 12%,80%" fill=paper}
+{/canvas}

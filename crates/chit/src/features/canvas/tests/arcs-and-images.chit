@@ -1,0 +1,8 @@
+{-- Arcs run clockwise from east (0 to 90 is the lower right); a rect with no `w`/`h` fills to the canvas's edges; `draw image` at its own size, or scaled to `w=`. --}
+{canvas height=20}
+{draw image x=2 y=2 data=iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQAAAAB/ecQqAAAAZElEQVR4nC3QsRECIRRFUTqzFEswNHBcOpNOpAPJlhmRjzseb3Kil7yUdFpHkc644Iob7tiQMwoqGjoGJgIro6CioWNgInAMfxRUNHQMTARWRkFFQ8fARGBteOCJF3a88fn/+AVX7PZGrcuhxgAAAABJRU5ErkJggg==}
+{draw image x=20 y=2 w=12 data=iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQAAAAB/ecQqAAAAZElEQVR4nC3QsRECIRRFUTqzFEswNHBcOpNOpAPJlhmRjzseb3Kil7yUdFpHkc644Iob7tiQMwoqGjoGJgIro6CioWNgInAMfxRUNHQMTARWRkFFQ8fARGBteOCJF3a88fn/+AVX7PZGrcuhxgAAAABJRU5ErkJggg==}
+{draw arc x=60 y=10 r=6 from=0 to=90 stroke=3dots}
+{draw arc x=60 y=10 r=6 from=180 to=270}
+{draw rect x=50% y=14 corner=1}
+{/canvas}

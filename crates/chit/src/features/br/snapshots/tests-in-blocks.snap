@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/tests/in-blocks.chit
+---
+== plan
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ a                                            │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ b                                            │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster picture 72x60 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+raster picture 576x96 dots (canvas)
+== problems
+== bytes
+GS v 0 raster 576x252 dots, digest e65c8015

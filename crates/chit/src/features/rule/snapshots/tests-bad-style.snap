@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/bad-style.chit
+---
+== plan
+native ────────────────────────────────────────────────
+native ────────────────────────────────────────────────
+raster picture 576x30 dots (dashed rule is drawn)
+== problems
+error[C005 unknown-option]: `dashd` means nothing to `rule`
+  --> <chit>:1:7
+  |
+1 | {rule dashd}
+  |       ^
+  help: did you mean `dashed`?
+error[C004 bad-value]: `wobbly` is not a value for `style` (allowed: solid, dashed, dotted, double, thick, wavy, zigzag)
+  --> <chit>:2:13
+  |
+2 | {rule style=wobbly}
+  |             ^
+error[C085 set-twice]: `dotted` sets `style`, which is already set
+  --> <chit>:3:14
+  |
+3 | {rule dashed dotted}
+  |              ^
+== bytes
+ESC 3 30 (line spacing)
+"────────────────────────────────────────────────"
+LF
+"────────────────────────────────────────────────"
+LF
+GS v 0 raster 568x30 dots, digest 2ebc671b
+ESC 2 (default line spacing)

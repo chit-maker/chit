@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/spacing.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+"spacing 0"
+LF
+ESC   [06] (character spacing)
+"spacing 6"
+LF
+GS ! 0x10 (size 2x1)
+"wide 6"
+LF

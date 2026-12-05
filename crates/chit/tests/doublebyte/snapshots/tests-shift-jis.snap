@@ -1,0 +1,28 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/shift-jis.chit
+---
+== plan
+native 東京駅 すし................................¥1200 (the printer's own Shift-JIS characters)
+native お茶........................................¥150 (the printer's own Shift-JIS characters)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS C [01] (kanji code system)
+FS & (kanji mode on)
+double-byte "東京駅" (93 8C 8B 9E 89 77)
+FS . (kanji mode off)
+" "
+FS & (kanji mode on)
+double-byte "すし" (82 B7 82 B5)
+FS . (kanji mode off)
+"................................¥1200"
+LF
+FS & (kanji mode on)
+double-byte "お茶" (82 A8 92 83)
+FS . (kanji mode off)
+"........................................¥150"
+LF
+FS C [00] (kanji code system)
+ESC 2 (default line spacing)

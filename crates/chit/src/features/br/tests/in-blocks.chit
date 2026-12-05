@@ -1,0 +1,6 @@
+{-- {br} works in any block that holds text: a box, a turn and a canvas's text block. --}
+{box}a{br}b{/box}
+{turn 180}upside{br}down{/turn}
+{canvas height=12mm}
+  {draw text x=2mm y=50% w=30mm}first{br}second{/draw}
+{/canvas}

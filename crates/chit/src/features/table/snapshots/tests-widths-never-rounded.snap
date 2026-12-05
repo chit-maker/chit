@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/widths-never-rounded.chit
+---
+== plan
+native ┌────────────────────────────┬─────────────────┐
+native │ Flat white                 │ 4.50            │
+native └────────────────────────────┴─────────────────┘
+== problems
+warning[C076 cannot-draw]: this table needs drawing (`40mm` isn't whole characters), and raster=never forbids it: its column is 26ch (312 dots) wide, not 320 dots
+  --> <chit>:3:8
+  |
+3 | {table 40mm|1 border=single lines=cols}
+  |        ^
+  help: allow drawing here (`raster=auto`), or give the column a width in whole characters (`ch`)
+== bytes
+ESC 3 24 (line spacing)
+"┌────────────────────────────┬─────────────────┐"
+LF
+"│ Flat white                 │ 4.50            │"
+LF
+"└────────────────────────────┴─────────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,13 @@
+{-- `pad=` around cell content beside lines. pad=0 packs text against the lines; the default is 0,1; pad=0,2 leaves two. The `1|auto` tables fill the paper exactly either way, and without lines between them columns stay 1ch apart. --}
+{table 1|auto border=single pad=0}
+{row}{cell}Flat white{/cell}{cell}5.50{/cell}{/row}
+{/table}
+{table 1|auto border=single}
+{row}{cell}Flat white{/cell}{cell}5.50{/cell}{/row}
+{/table}
+{table 1|auto border=single lines=cols pad=0,2}
+{row}{cell}Flat white{/cell}{cell}5.50{/cell}{/row}
+{/table}
+{table 1|auto pad=0,3}
+{row}{cell}No lines: pad doesn't apply{/cell}{cell}5.50{/cell}{/row}
+{/table}

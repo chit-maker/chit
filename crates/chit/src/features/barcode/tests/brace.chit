@@ -1,0 +1,4 @@
+{-- A Code 128 barcode whose data holds `{` is drawn, with its text below as chit draws it, on a printer with native barcodes (`barcode-brace`); one without a `{` stays native. --}
+{barcode "AB{CD"}
+{barcode ABCD}
+{barcode "{"}

@@ -1,0 +1,10 @@
+{-- A printer whose double-byte font is 16x16 (`double_byte_size`): each character steps 16 dots, so the leaders run longer and the prices stay in one column, and a narrow box fits more to a line. The characters sit on the line's bottom, as the printer lines them up. --}
+牛肉定食{leader}12.50
+Tea 茶{leader}3.00
+{box width=20}
+{wrap}
+欢迎光临！本店营业时间：上午九点至晚上十点。
+{/wrap}
+{/box}
+{big}大米{/big}
+{raster=always}牛肉 Beef{/raster}

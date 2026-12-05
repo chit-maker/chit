@@ -1,0 +1,13 @@
+{-- `dir` sets a paragraph's direction. Under `rtl` a line starts at the right whatever its letters: `Total` and the item names print at the right, prices at the left, and an English line keeps its own order. `{left}` still wins. Under `ltr` a Hebrew line keeps the written order of its parts, at the left; `auto` (the start) takes the direction of the first letter. --}
+{dir=rtl}
+Total{leader}12.50
+Total 12.50 ₪
+שוקו{leader}12
+Pay 12.50 for قهوة today
+{left}Total 12.50{/left}
+{/dir}
+{dir=ltr}
+שלום עולם
+שוקו{leader}12
+{/dir}
+שוקו{leader}12

@@ -1,0 +1,50 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/left-out.chit
+---
+== plan
+raster picture 576x176 dots (canvas)
+raster picture 576x80 dots (canvas)
+== problems
+error[C006 missing-required]: `draw arc` needs `r=`, its radius: nothing is drawn
+  --> <chit>:3:1
+  |
+3 | {draw arc x=8mm y=10mm}
+  | ^
+warning[C075 unused-option]: `fill` does nothing on an arc
+  --> <chit>:4:65
+  |
+4 | {draw arc x=10mm y=10mm r=8mm from=180 to=360 style=dashed fill=black}
+  |                                                                 ^
+  help: an arc has no inside to fill: for a filled slice, draw a `polygon`
+warning[C081 length-needed]: `draw text` without `w=` is one line: the other line is left out
+  --> <chit>:6:1
+  |
+6 | {draw text x=42mm y=5mm}line one
+  | ^
+  help: give `w=` for a block of text, its lines as written
+warning[C004 bad-value]: `5` isn't a point: left out
+  --> <chit>:8:22
+  |
+8 | {draw polygon points="42mm,20mm 52mm,12mm 5 62mm,20mm"}
+  |                      ^
+  help: write each point as `x,y`, with no space after the comma: `points="0,0 10,5 20,0"`
+error[C004 bad-value]: `draw polygon` needs `points="x,y x,y x,y"`, at least three: nothing is drawn
+  --> <chit>:9:22
+  |
+9 | {draw polygon points="64mm,12mm 70mm,20mm"}
+  |                      ^
+  help: for a line through two points, draw a `path`
+error[C006 missing-required]: `draw image` needs `src=` or `data=`: `{draw image src=logo.png}`
+  --> <chit>:10:1
+   |
+10 | {draw image w=10mm}
+   | ^
+warning[C004 bad-value]: a canvas's height can't be a percentage (`50%`): it's taken as 10mm
+  --> <chit>:12:16
+   |
+12 | {canvas height=50%}{draw circle x=5mm y=5mm r=4mm}{/canvas}
+   |                ^
+  help: give it in mm, `dots` or `line`s
+== bytes
+GS v 0 raster 504x256 dots, digest 2a46b1b0

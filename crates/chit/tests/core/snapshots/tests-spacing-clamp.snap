@@ -1,0 +1,34 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/spacing-clamp.chit
+---
+== plan
+native Order 1042 (lines 24 dots apart)
+native Pickup 12:30 (lines 24 dots apart)
+native Ask at the counter for (lines 20 dots apart)
+native allergen information. (lines 20 dots apart)
+native After: back to the natural spacing.
+== problems
+warning[C082 inexact]: a spacing of 20 dots is closer than the text allows: its lines are set 24 dots apart
+  --> <chit>:2:1
+  |
+2 | {spacing=20dots}
+  | ^
+  help: lines can't be closer than their tallest characters are tall (24 dots here)
+== bytes
+ESC 3 24 (line spacing)
+"Order 1042"
+LF
+"Pickup 12:30"
+LF
+ESC 3 20 (line spacing)
+ESC M 1 (font)
+"Ask at the counter for"
+LF
+"allergen information."
+LF
+ESC 3 30 (line spacing)
+ESC M 0 (font)
+"After: back to the natural spacing."
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,9 @@
+{-- Leader lines drawn (Hebrew, Thai, a drawn icon, Hebrew at {big}) between native ones: every line's dots are the printer's `.`, 12 dots apart (24 at {big}), in the same columns as the native lines', and the text reaches both edges, as on a native line. --}
+Flat white{leader}4.50
+קפה הפוך{leader}14.00
+Espresso{leader}3.00
+ข้าวผัดกุ้ง{leader}60.00
+{icon clock} Ready{leader}7:20pm
+Long black{leader}4.00
+{big}עוגה{leader}9.50{/big}
+{big}Scone{leader}5.00{/big}

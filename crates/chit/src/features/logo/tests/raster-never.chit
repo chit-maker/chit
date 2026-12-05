@@ -1,0 +1,5 @@
+{-- With raster=never a stored logo still prints, and one that must be drawn is left out. --}
+{raster=never}
+{logo A1}
+{logo 2}
+{/raster}

@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/header.chit
+---
+== plan
+native Item                                       Price
+native ────────────────────────────────────────────────
+native Flat white                                 5.50
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+"Item                                       Price"
+LF
+ESC E 0 (bold)
+"────────────────────────────────────────────────"
+LF
+"Flat white                                 5.50"
+LF
+ESC 2 (default line spacing)

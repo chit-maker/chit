@@ -1,0 +1,6 @@
+{-- The printer keeps a QR code's model, size and level from one code to the next (as printers tested do), so each is sent only when it changes; after raw bytes that reset the printer (`ESC @`), all three again. --}
+{qr A size=8}
+{qr B size=4}
+{qr C size=4}
+{raw 1B 40}
+{qr D size=4}

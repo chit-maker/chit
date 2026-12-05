@@ -1,0 +1,35 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/justify-hyphenate.chit
+---
+== plan
+native Accommodation  is  provided  at  the  conference
+native centre,  which  is  extraordinarily comfortable,
+native and international participants are welcome.
+native (blank line)
+native Accommodation is provided at the conference cen-
+native tre,  which  is extraordinarily comfortable, and
+native international participants are welcome.
+native (blank line)
+raster Accommodation is provided at the conference cen- (font spleen is raster)
+raster tre,  which  is extraordinarily comfortable, and (font spleen is raster)
+raster international participants are welcome. (font spleen is raster)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Accommodation  is  provided  at  the  conference"
+LF
+"centre,  which  is  extraordinarily comfortable,"
+LF
+"and international participants are welcome."
+LF
+LF
+"Accommodation is provided at the conference cen-"
+LF
+"tre,  which  is extraordinarily comfortable, and"
+LF
+"international participants are welcome."
+LF
+LF
+GS v 0 raster 576x90 dots, digest ffe13b5b
+ESC 2 (default line spacing)

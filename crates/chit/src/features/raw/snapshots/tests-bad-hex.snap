@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/raw/tests/bad-hex.chit
+---
+== plan
+== problems
+error[C004 bad-value]: `1b2` isn't hex bytes
+  --> <chit>:1:6
+  |
+1 | {raw 1b 2}
+  |      ^
+  help: write pairs of hex digits: `{raw 1b 2d 01}`
+== bytes

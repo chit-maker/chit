@@ -1,0 +1,5 @@
+{-- A {br} in a macro's body breaks the line where the macro is used, and one in its body parameter too. --}
+{def sign name}{bold}{$name}{/bold}{br}Darwin NT{/def}
+{def card &body}{box}{$body}{/box}{/def}
+{sign name=Jordan/}
+{card}Line one{br}Line two{/card}

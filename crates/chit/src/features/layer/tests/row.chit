@@ -1,0 +1,5 @@
+{-- A layer on a row outside a table: the core draws it, not the row. --}
+{row 2|1}
+{cell}Flat white{/cell}{cell right}4.50{/cell}
+{behind}{draw rect x=0 y=0 w=100% h=100% corner=2 fill=dots}{/behind}
+{/row}

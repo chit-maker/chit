@@ -1,0 +1,11 @@
+{-- Connectors: a brace adds up two figures, and arrows lead on. --}
+{canvas height=34mm}
+  {draw text x=15% y=10% align=center size=2x}12{/draw}
+  {draw text x=45% y=10% align=center size=2x}30{/draw}
+  {draw brace x1=3% y1=26% x2=57% y2=26%}
+  {draw line x1=30% y1=37% x2=30% y2=58% arrow=end}
+  {draw rect x=18% y=62% w=24% h=36% corner=2mm}
+  {draw text x=30% y=80% align=center size=2x bold}42{/draw}
+  {draw path points="42%,80% 62%,80% 80%,40%" curve arrow=end}
+  {draw text x=86% y=22% align=center size=2x}84{/draw}
+{/canvas}

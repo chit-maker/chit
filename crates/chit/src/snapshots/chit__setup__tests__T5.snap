@@ -1,0 +1,73 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T5 Code pages{/bold}{/big}
+Printers keep their characters in code pages: tables of 256, one character for each byte. Chit picks the page that has each character you write and sends its byte. But some printers' pages differ from the standard ones, so a byte prints a different character from the one chit meant.
+
+Below, each row of a page is printed twice: first by the printer, from its own page, then drawn by chit underneath, showing what that page should have. Each pair is followed by a gap.
+
+{bold}Look for:{/bold} a character in a printed row that differs from the one drawn under it. Each row is labelled 8x to Fx, and the columns 0 to F, so a character's name is its row and column: A4 is row Ax, column 4.
+
+{bold}Page cp437{/bold}, selected as number 0
+{space 3}0 1 2 3 4 5 6 7 8 9 A B C D E F
+{raw 1b740038782080208120822083208420852086208720882089208a208b208c208d208e208f200a}
+{raster=always}8x Ç ü é â ä à å ç ê ë è ï î ì Ä Å{/raster}
+{feed 1mm}
+{raw 1b740039782090209120922093209420952096209720982099209a209b209c209d209e209f200a}
+{raster=always}9x É æ Æ ô ö ò û ù ÿ Ö Ü ¢ £ ¥ ₧ ƒ{/raster}
+{feed 1mm}
+{raw 1b7400417820a020a120a220a320a420a520a620a720a820a920aa20ab20ac20ad20ae20af200a}
+{raster=always}Ax á í ó ú ñ Ñ ª º ¿ ⌐ ¬ ½ ¼ ¡ « »{/raster}
+{feed 1mm}
+{raw 1b7400427820b020b120b220b320b420b520b620b720b820b920ba20bb20bc20bd20be20bf200a}
+{raster=always}Bx ░ ▒ ▓ │ ┤ ╡ ╢ ╖ ╕ ╣ ║ ╗ ╝ ╜ ╛ ┐{/raster}
+{feed 1mm}
+{raw 1b7400437820c020c120c220c320c420c520c620c720c820c920ca20cb20cc20cd20ce20cf200a}
+{raster=always}Cx └ ┴ ┬ ├ ─ ┼ ╞ ╟ ╚ ╔ ╩ ╦ ╠ ═ ╬ ╧{/raster}
+{feed 1mm}
+{raw 1b7400447820d020d120d220d320d420d520d620d720d820d920da20db20dc20dd20de20df200a}
+{raster=always}Dx ╨ ╤ ╥ ╙ ╘ ╒ ╓ ╫ ╪ ┘ ┌ █ ▄ ▌ ▐ ▀{/raster}
+{feed 1mm}
+{raw 1b7400457820e020e120e220e320e420e520e620e720e820e920ea20eb20ec20ed20ee20ef200a}
+{raster=always}Ex α ß Γ π Σ σ µ τ Φ Θ Ω δ ∞ φ ε ∩{/raster}
+{feed 1mm}
+{raw 1b7400467820f020f120f220f320f420f520f620f720f820f920fa20fb20fc20fd20fe20ff200a}
+{raster=always}Fx ≡ ± ≥ ≤ ⌠ ⌡ ÷ ≈ ° ∙ · √ ⁿ ² ■{/raster}
+{feed 1mm}
+
+{bold}Page cp1252{/bold}, selected as number 16
+{space 3}0 1 2 3 4 5 6 7 8 9 A B C D E F
+{raw 1b741038782080202020822083208420852086208720882089208a208b208c2020208e2020200a}
+{raster=always}8x €   ‚ ƒ „ … † ‡ ˆ ‰ Š ‹ Œ   Ž{/raster}
+{feed 1mm}
+{raw 1b741039782020209120922093209420952096209720982099209a209b209c2020209e209f200a}
+{raster=always}9x   ‘ ’ “ ” • – — ˜ ™ š › œ   ž Ÿ{/raster}
+{feed 1mm}
+{raw 1b7410417820a020a120a220a320a420a520a620a720a820a920aa20ab20ac202020ae20af200a}
+{raster=always}Ax   ¡ ¢ £ ¤ ¥ ¦ § ¨ © ª « ¬   ® ¯{/raster}
+{feed 1mm}
+{raw 1b7410427820b020b120b220b320b420b520b620b720b820b920ba20bb20bc20bd20be20bf200a}
+{raster=always}Bx ° ± ² ³ ´ µ ¶ · ¸ ¹ º » ¼ ½ ¾ ¿{/raster}
+{feed 1mm}
+{raw 1b7410437820c020c120c220c320c420c520c620c720c820c920ca20cb20cc20cd20ce20cf200a}
+{raster=always}Cx À Á Â Ã Ä Å Æ Ç È É Ê Ë Ì Í Î Ï{/raster}
+{feed 1mm}
+{raw 1b7410447820d020d120d220d320d420d520d620d720d820d920da20db20dc20dd20de20df200a}
+{raster=always}Dx Ð Ñ Ò Ó Ô Õ Ö × Ø Ù Ú Û Ü Ý Þ ß{/raster}
+{feed 1mm}
+{raw 1b7410457820e020e120e220e320e420e520e620e720e820e920ea20eb20ec20ed20ee20ef200a}
+{raster=always}Ex à á â ã ä å æ ç è é ê ë ì í î ï{/raster}
+{feed 1mm}
+{raw 1b7410467820f020f120f220f320f420f520f620f720f820f920fa20fb20fc20fd20fe20ff200a}
+{raster=always}Fx ð ñ ò ó ô õ ö ÷ ø ù ú û ü ý þ ÿ{/raster}
+{feed 1mm}
+
+Answer, one of:
+{bold}T5=same{/bold} · every printed row matches
+{bold}T5=cp437:A4,B5{/bold} · the characters that differ, after their page's name (cp437:A4,B5,cp1252:9B for two pages)
+Chit then draws those characters as pictures, so they print as you wrote them. If you're not sure whether two match, list it: a drawn character always prints right.
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T5=_
+{cut}

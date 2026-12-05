@@ -1,0 +1,7 @@
+{-- Bold doesn't show on a space, so a bold line keeps bold on through the plain spaces between its words: the header is one bold run, and "two" after a plain space keeps the run going. Underline and inverse do show, so a plain space between underlined (or inverse) words turns them off and on again. --}
+{table 1|auto}
+{row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+{/table}
+{bold}one{/bold} {bold}two{/bold}
+{underline}one{/underline} {underline}two{/underline}
+{inverse}one{/inverse} {inverse}two{/inverse}

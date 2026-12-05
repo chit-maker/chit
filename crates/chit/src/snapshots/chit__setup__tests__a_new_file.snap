@@ -1,0 +1,21 @@
+---
+source: crates/chit/src/setup.rs
+expression: text
+---
+# kitchen.toml: settings for one printer. Made by chit printer new, 2026-12-04.
+# Every setting is in the book: Printers > The settings file.
+# Change one: chit printer set kitchen.toml has_cutter=false
+name = "kitchen"
+width_dots = 576            # 80 mm paper
+# address = "kitchen:9100"    where chit sends, unless --to or CHIT_TO says
+# Found by the quick check (chit printer check kitchen.toml):
+native_qr = false           # T1: does the printer make QR codes? false: chit draws them
+native_barcode = false      # T2: does it make barcodes? false: chit draws them
+native_box_lines = false    # T3: do its box lines join? false: chit draws them
+has_cutter = true           # T4: is there a cutter? false: a cut feeds the paper to tear off
+# Troubleshooting tests set these, if you need them (chit printer test kitchen.toml):
+# bar_shave_dots = 1          T6
+# raster_baseline_offset = 0  T7
+# smallest_text_mm = 2.1      T8
+# feed_before_cut_mm = 3.0    T9
+# native_upside_down = false  T10

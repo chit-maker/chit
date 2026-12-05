@@ -1,0 +1,5 @@
+{-- `valign=middle` in a drawn table centres the printed letters in the cell's whole height, padding included; the padding still sets how tall the row is. The order number as a one-cell table, white on black: 17 dots above the digits and 17 below, in a cell 76 dots tall (8 + 60 + 8). Then, in a row made tall by big text (which makes the table drawn): two lines centred as a block in the full height, a cell with padding at the top only still centred, and `top` and `bottom` for contrast, which sit inside their padding. --}
+{table auto pad=8dots,2 valign=middle}{row}{cell fill=black}{size=2x}•686{/size}{/cell}{/row}{/table}
+{table auto|auto|auto|auto|1 border=single lines=all}
+{row}{cell valign=middle}Two{br}lines{/cell}{cell valign=middle pad=2,1,0}Pad{/cell}{cell valign=top pad=1,1}Top{/cell}{cell valign=bottom pad=1,1}Bot{/cell}{cell}{size=2x}Tall{br}row{br}here{/size}{/cell}{/row}
+{/table}

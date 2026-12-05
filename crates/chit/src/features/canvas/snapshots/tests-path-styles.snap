@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/path-styles.chit
+---
+== plan
+raster picture 576x480 dots (canvas)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 560x480 dots, digest 71fabd82
+ESC a 0 (align)

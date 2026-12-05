@@ -1,0 +1,13 @@
+{-- A receipt-shaped frame: torn (zigzag) edges top and bottom, straight sides. --}
+{def torn}
+  {draw line x1=0 y1=1 x2=100% y2=1 style=zigzag}
+  {draw line x1=0 y1=99% x2=100% y2=99% style=zigzag}
+  {draw line x1=1 y1=0 x2=1 y2=100%}
+  {draw line x1=99.7% y1=0 x2=99.7% y2=100%}
+{/def}
+
+{box border=none pad=1,2 behind=torn}
+{center}{bold}CORNER CAFE{/bold}{/center}
+Flat white{leader}4.50
+Banana bread{leader}5.20
+{/box}

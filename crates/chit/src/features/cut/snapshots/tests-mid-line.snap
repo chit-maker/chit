@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/cut/tests/mid-line.chit
+---
+== plan
+native Table 4
+native cut
+native Table 7
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Table 4"
+LF
+GS V 65 24 (cut)
+"Table 7"
+LF
+ESC 2 (default line spacing)

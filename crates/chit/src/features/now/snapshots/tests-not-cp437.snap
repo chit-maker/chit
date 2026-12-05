@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/now/tests/not-cp437.chit
+---
+== plan
+raster 19:05 → 23 Nov (`→` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 168x30 dots, digest d91252d8

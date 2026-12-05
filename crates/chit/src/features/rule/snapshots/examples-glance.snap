@@ -1,0 +1,61 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/examples/glance.chit
+---
+== plan
+native CORNER CAFE
+native 12 Harbour St · Friday 7:05pm
+native ════════════════════════════════════════════════
+native 2 Flat white................................9.00
+native 1 Banana bread..............................6.50
+native 1 Chai latte, oat...........................5.50
+raster picture 576x30 dots (dashed rule is drawn)
+native TOTAL......................................21.00
+native ────────────────────────────────────────────────
+native Thank you!
+native ~*~*~*~*~*~*~*~*~*~*~*~*
+raster picture 576x30 dots (rule with an icon)
+native 10% OFF your next visit
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"CORNER CAFE"
+LF
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+"12 Harbour St · Friday 7:05pm"
+LF
+"════════════════════════════════════════════════"
+LF
+"2 Flat white................................9.00"
+LF
+"1 Banana bread..............................6.50"
+LF
+"1 Chai latte, oat...........................5.50"
+LF
+ESC a 0 (align)
+GS v 0 raster 568x30 dots, digest 2ebc671b
+ESC E 1 (bold)
+"TOTAL......................................21.00"
+LF
+ESC E 0 (bold)
+"────────────────────────────────────────────────"
+LF
+ESC a 1 (align)
+"Thank you!"
+LF
+"~*~*~*~*~*~*~*~*~*~*~*~*"
+LF
+ESC a 0 (align)
+GS v 0 raster 576x30 dots, digest 463e8bad
+ESC a 1 (align)
+ESC E 1 (bold)
+"10% OFF "
+ESC E 0 (bold)
+"your next visit"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

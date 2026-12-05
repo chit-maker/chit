@@ -1,0 +1,2 @@
+{-- A font name that isn't built in or configured is an error with a did-you-mean, listing every font there is. The text prints in the font it was in. --}
+{font=dispaly}Corner Cafe{/font}

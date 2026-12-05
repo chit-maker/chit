@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/include-safe.chit
+---
+== plan
+native A line from a part
+== problems
+error[C063 file-outside]: can't find `../tests/include-problems.chit` in the folders the caller allows
+  --> <chit>:4:10
+  |
+4 | {include ../tests/include-problems.chit}
+  |          ^
+  help: put it in one of them, or allow its folder with `--files DIR`
+error[C063 file-outside]: can't find `../tests/import-only.chit` in the folders the caller allows
+  --> <chit>:5:9
+  |
+5 | {import ../tests/import-only.chit}
+  |         ^
+  help: put it in one of them, or allow its folder with `--files DIR`
+error[C062 param-refused]: a parameter's value can't choose the file to read: the caller doesn't let values decide which file, URL or raw bytes chit uses
+  --> <chit>:6:10
+  |
+6 | {include $part}
+  |          ^
+  help: write it in the chit, or allow it with `--param-sources` (`param_sources=True` in Python); a value printed as text is always fine
+error[C062 param-refused]: a parameter's value can't choose the file to read: the caller doesn't let values decide which file, URL or raw bytes chit uses
+  --> <chit>:7:9
+  |
+7 | {import $part}
+  |         ^
+  help: write it in the chit, or allow it with `--param-sources` (`param_sources=True` in Python); a value printed as text is always fine
+== bytes
+ESC 3 30 (line spacing)
+"A line from a part"
+LF
+ESC 2 (default line spacing)

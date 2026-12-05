@@ -1,0 +1,44 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/now/examples/glance.chit
+---
+== plan
+native KITCHEN · TABLE 4
+native 19:05
+native Monday 23 November
+native ────────────────────────────────────────────────
+native 2 Fish & chips
+native 1 Caesar salad
+native - no anchovies
+native ────────────────────────────────────────────────
+native Sent 19:05:00 by Sam
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"KITCHEN · TABLE 4"
+LF
+GS ! 0x11 (size 2x2)
+"19:05"
+LF
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+"Monday 23 November"
+LF
+"────────────────────────────────────────────────"
+LF
+ESC a 0 (align)
+GS ! 0x11 (size 2x2)
+"2 Fish & chips"
+LF
+"1 Caesar salad"
+LF
+GS ! 0x00 (size 1x1)
+"- no anchovies"
+LF
+"────────────────────────────────────────────────"
+LF
+"Sent 19:05:00 by Sam"
+LF
+ESC 2 (default line spacing)

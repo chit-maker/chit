@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/examples/stamp.chit
+---
+== plan
+raster picture 576x186 dots (box containing a picture)
+== problems
+== bytes
+GS v 0 raster 576x186 dots, digest a79b7aca

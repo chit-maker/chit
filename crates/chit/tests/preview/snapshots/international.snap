@@ -1,0 +1,66 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/international.bin
+---
+== notes
+warning[C044 preview-not-drawn]: international character set 99 (ESC R 99) isn't known: shown as USA
+  --> byte 485
+  help: the paper may show other characters for # $ @ [ \ ] ^ ` { | } ~
+== bytes
+ESC @ (reset)
+"USA        #$@[\]^`{|}~"
+LF
+ESC R [01] (international characters)
+"France     #$@[\]^`{|}~"
+LF
+ESC R [02] (international characters)
+"Germany    #$@[\]^`{|}~"
+LF
+ESC R [03] (international characters)
+"UK         #$@[\]^`{|}~"
+LF
+ESC R [04] (international characters)
+"Denmark I  #$@[\]^`{|}~"
+LF
+ESC R [05] (international characters)
+"Sweden     #$@[\]^`{|}~"
+LF
+ESC R [06] (international characters)
+"Italy      #$@[\]^`{|}~"
+LF
+ESC R [07] (international characters)
+"Spain I    #$@[\]^`{|}~"
+LF
+ESC R [08] (international characters)
+"Japan      #$@[\]^`{|}~"
+LF
+ESC R [09] (international characters)
+"Norway     #$@[\]^`{|}~"
+LF
+ESC R [0A] (international characters)
+"Denmark II #$@[\]^`{|}~"
+LF
+ESC R [0B] (international characters)
+"Spain II   #$@[\]^`{|}~"
+LF
+ESC R [0C] (international characters)
+"Latin Am.  #$@[\]^`{|}~"
+LF
+ESC R [0D] (international characters)
+"Korea      #$@[\]^`{|}~"
+LF
+ESC R [0E] (international characters)
+"Slovenia   #$@[\]^`{|}~"
+LF
+ESC R [0F] (international characters)
+"China      #$@[\]^`{|}~"
+LF
+ESC R [10] (international characters)
+"Vietnam    #$@[\]^`{|}~"
+LF
+ESC R [11] (international characters)
+"Arabia     #$@[\]^`{|}~"
+LF
+ESC R [63] (international characters)
+"Set 99     #$@[\]^`{|}~"
+LF

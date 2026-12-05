@@ -1,0 +1,5 @@
+{-- A box without a width in a turn without a length fills the turn's longest line, as it fills the paper elsewhere. --}
+{turn 90}
+{bold}The longest line sets the length{/bold}
+{box rounded}Short{/box}
+{/turn}

@@ -1,0 +1,11 @@
+One line down:
+{feed}
+Two lines down:
+{feed 2}
+Half a line down:
+{feed 0.5}
+5 mm down:
+{feed 5mm}
+24 dots down:
+{feed 24dots}
+Done.

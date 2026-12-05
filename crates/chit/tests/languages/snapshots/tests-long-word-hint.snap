@@ -1,0 +1,65 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/long-word-hint.chit
+---
+== plan
+raster ┌────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ป  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ระ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ เท  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ศ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ シ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ョ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Acco │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ mmod │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ atio │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ n    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ไทย  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ก   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ประเ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ทศ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ あ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ シ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ョ  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+hint[C008 does-not-fit]: `ประเทศ` doesn't fit the line, so it's broken between letters
+  --> <chit>:3:14
+  |
+3 | {box width=6}ประเทศ{/box}
+  |              ^
+  help: add a zero-width space (U+200B) where the line may break, widen the line, or use a smaller font
+hint[C008 does-not-fit]: `ショ` doesn't fit the line, so it's broken between letters
+  --> <chit>:4:14
+  |
+4 | {box width=6}ショ{/box}
+  |              ^
+  help: add a zero-width space (U+200B) where the line may break, widen the line, or use a smaller font
+hint[C008 does-not-fit]: `Accommodation` doesn't fit the line, so it's broken between letters
+  --> <chit>:5:14
+  |
+5 | {box width=8}Accommodation{/box}
+  |              ^
+  help: widen the line, use a smaller font, or turn on `hyphenate`
+hint[C008 does-not-fit]: `ประเทศ` doesn't fit the line, so it's broken between letters
+  --> <chit>:6:33
+  |
+6 | {box width=8}ไทย {bold}ก{/bold} ประเทศ{/box}
+  |                                 ^
+  help: add a zero-width space (U+200B) where the line may break, widen the line, or use a smaller font
+hint[C008 does-not-fit]: `ショ` doesn't fit the line, so it's broken between letters
+  --> <chit>:7:16
+  |
+7 | {box width=6}あ ショ{/box}
+  |                ^
+  help: add a zero-width space (U+200B) where the line may break, widen the line, or use a smaller font
+== bytes
+GS v 0 raster 96x648 dots, digest 7181d2c8

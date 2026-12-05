@@ -1,0 +1,7 @@
+{-- A cut between rows splits a table, keeping the column widths. A cut in a cell is ignored. --}
+{table auto|auto border=single lines=all}
+{row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{cut}
+{row}{cell}Banana bread{/cell}{cell}5.00{cut}{/cell}{/row}
+{/table}

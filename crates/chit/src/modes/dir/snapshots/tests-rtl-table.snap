@@ -1,0 +1,32 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/tests/rtl-table.chit
+---
+== plan
+raster ┌──────────────────────────────────────┬───────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Item                                 │ Price │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ├──────────────────────────────────────┼───────┤ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Flat white                           │  4.50 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Chai latte (oat)                     │  5.00 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────┴───────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native Flat white ................................ 4.50
+native Chai latte (oat) .......................... 5.00
+raster ┌───────────────────┬────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Jordan Example    │ 17 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ├──────────┬────────┼────┤ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ A        │ B      │ C  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │          ├────────┼────┤ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │          │ D      │ E  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────┴────────┴────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 576x144 dots, digest 5fe9df7c
+ESC 3 30 (line spacing)
+"4.50 ................................ Flat white"
+LF
+"5.00 .......................... Chai latte (oat)"
+LF
+ESC a 2 (align)
+GS v 0 raster 312x168 dots, digest c478aaa7
+ESC a 0 (align)
+ESC 2 (default line spacing)

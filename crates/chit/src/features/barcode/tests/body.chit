@@ -1,0 +1,4 @@
+{-- Data in the body, trimmed; a `{` in code128 data makes the barcode drawn (`barcode-brace`). --}
+{barcode type=code128}
+  A\{B
+{/barcode}

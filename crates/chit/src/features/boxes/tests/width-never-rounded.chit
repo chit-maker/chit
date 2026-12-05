@@ -1,0 +1,4 @@
+{-- With raster=never a box can't be drawn, so `width=40mm` is rounded down to 26ch (312 dots), with a warning. --}
+{raster=never}
+{box width=40mm}Flat white{/box}
+{/raster}

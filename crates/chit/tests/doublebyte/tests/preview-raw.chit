@@ -1,0 +1,4 @@
+{-- Someone else's ESC/POS: the preview reads kanji mode in the settings' set, sized by FS W (quadruple),
+    then FS ! 0 and underlined by FS -; chit turns kanji mode off before its own text --}
+{raw 1c 26 1c 57 01 d6 d0 0a 1c 21 00 1c 2d 02 d6 d0 41 0a}
+after

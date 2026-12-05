@@ -1,0 +1,6 @@
+{-- With raster=never, a block's layers are left out, each with a `cannot-draw` warning, and the block prints as it would without them. --}
+{def frame}{draw rect x=0 y=0 w=100% h=100% style=dotted}{/def}
+{raster=never}
+{box border=none behind=frame}framed behind{/box}
+{box}{front}{draw circle x=50% y=50% r=4mm}{/front}a circle in front{/box}
+{/raster}

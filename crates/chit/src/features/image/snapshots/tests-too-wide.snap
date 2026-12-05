@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/too-wide.chit
+---
+== plan
+raster picture 576x288 dots (images are always raster)
+raster picture 576x288 dots (images are always raster)
+== problems
+warning[C008 does-not-fit]: the picture would be 1600 dots wide, but there's room for 576: it's shrunk to fit
+  --> <chit>:2:1
+  |
+2 | {image width=200mm data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR4…
+  | ^
+  help: give a smaller `width=` or `height=`, or `width=100%`
+warning[C008 does-not-fit]: the picture would be 1600 dots wide, but there's room for 576: it's shrunk to fit
+  --> <chit>:3:1
+  |
+3 | {image height=100mm data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR…
+  | ^
+  help: give a smaller `width=` or `height=`, or `width=100%`
+== bytes
+GS v 0 raster 576x576 dots, digest 293e48c0

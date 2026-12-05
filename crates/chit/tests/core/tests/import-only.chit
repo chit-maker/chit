@@ -1,0 +1,4 @@
+{-- `import only=` takes just the named definitions: `shout` is defined, `whisper` isn't (an unknown tag, with no output from it). --}
+{import parts/styles.chit only=shout}
+{shout}Loud{/shout}
+{whisper}Quiet{/whisper}

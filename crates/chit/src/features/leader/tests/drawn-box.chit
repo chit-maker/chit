@@ -1,0 +1,7 @@
+{-- Leader lines in a box, drawn (Hebrew, in either direction) and native: the dots are in the same columns on every line, and the text reaches the box's padding on both sides. --}
+{box}
+Flat white{leader}4.50
+עוגה{leader}14.00
+Espresso{leader}3.00
+{dir=ltr}גבינה{leader}18.50{/dir}
+{/box}

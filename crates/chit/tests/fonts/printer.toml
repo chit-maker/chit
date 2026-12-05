@@ -1,0 +1,7 @@
+# The repo's fonts (see fonts/README.md), for the outline-font tests.
+name = "fonts"
+
+[fonts]
+jp = "../../../../fonts/NotoSansJP-Bold-subset.ttf"
+display = { regular = "../../../../fonts/ChitDisplay-Regular.ttf", bold = "../../../../fonts/ChitDisplay-Bold.ttf" }
+fallback = ["jp"]

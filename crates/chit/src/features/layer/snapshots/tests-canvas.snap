@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/canvas.chit
+---
+== plan
+raster picture 576x96 dots (canvas with a layer)
+== problems
+== bytes
+GS v 0 raster 312x96 dots, digest b440b219

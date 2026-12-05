@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/nested.chit
+---
+== plan
+raster picture 90x108 dots (a turned block is drawn)
+native Between
+raster picture 114x108 dots (a turned block is drawn)
+== problems
+warning[C080 does-nothing]: this turn and the ones round it add up to 360°: its content prints upright
+  --> <chit>:9:7
+  |
+9 | {turn 270}Upright{/turn}
+  |       ^
+  help: remove both turns, or turn by a different angle
+== bytes
+GS v 0 raster 96x108 dots, digest 55fe08fd
+ESC 3 30 (line spacing)
+"Between"
+LF
+GS v 0 raster 120x108 dots, digest 44672e52
+ESC 2 (default line spacing)

@@ -1,0 +1,9 @@
+{-- With w=, draw text lays out like any text: wrapping, lines as written, modes, alignment. --}
+{canvas height=30mm}
+  {draw rect x=0 y=0 w=100% h=100% fill=grey25}
+  {draw text x=5% y=30% w=40% bg=paper}{bold}Wrapped:{/bold} a long sentence that has to wrap inside forty per cent.{/draw}
+  {draw text x=55% y=30% w=40% align=right bg=paper}Right
+{italic}aligned{/italic}
+lines{/draw}
+  {draw text x=50% y=80% align=center bg=paper}one line, cleared behind{/draw}
+{/canvas}

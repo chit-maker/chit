@@ -1,0 +1,8 @@
+{-- With raster=never, a character no font has gets one warning: the line it's on, which would be drawn, is `cannot-draw` and prints a `?` for it. It isn't `missing-glyph` too, which says it's drawn as a box. An arrow some font has but no code page is the same. In a box, the warning points at the line in the box, not at `{box}`. --}
+{raster=never}
+Clef 𝄞 here
+Arrow → here
+{box}
+Box 𝄞 line
+{/box}
+{/raster}

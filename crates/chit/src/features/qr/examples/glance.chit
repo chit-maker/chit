@@ -1,0 +1,9 @@
+{center}
+{big}{bold}Corner Cafe{/bold}{/big}
+Table 4 · Friday 7:05pm
+{rule dashed}
+How was your coffee?
+{qr https://example.com/rate/0417 size=5}
+{bold}Scan to rate your visit{/bold}
+{small}and take 10% off the next one{/small}
+{/center}

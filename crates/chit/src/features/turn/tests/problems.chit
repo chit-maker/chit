@@ -1,0 +1,8 @@
+{-- Wrapping without `length=` (lines stay as written), only a rule inside (it's as long as the room across), `x=` in the flow (ignored), and `length=` on a 180 turn (ignored): each warns. --}
+{turn 90 wrap}
+This is one line
+and this another.
+{/turn}
+{turn 90}{rule}{/turn}
+{turn 90 x=5}Here{/turn}
+{turn 180 length=20mm}Upside down{/turn}

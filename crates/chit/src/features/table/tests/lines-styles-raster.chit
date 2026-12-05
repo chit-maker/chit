@@ -1,0 +1,26 @@
+{-- The tables of `lines-styles`, drawn (a cell filled with `paper` makes each one raster): they look as the text ones do. --}
+{table 1|1|auto border=single lines=cols}
+  {row}{cell fill=paper}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}
+{table 1|1|auto border=double lines=cols}
+  {row}{cell fill=paper}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}
+{table 1|1|auto border=thick lines=cols}
+  {row}{cell fill=paper}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}
+{table 1|1|auto border=rounded lines=cols}
+  {row}{cell fill=paper}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}
+{table 1|1|auto border=dashed lines=cols}
+  {row}{cell fill=paper}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}

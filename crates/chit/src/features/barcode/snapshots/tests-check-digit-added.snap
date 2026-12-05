@@ -1,0 +1,25 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/check-digit-added.chit
+---
+== plan
+native barcode
+native barcode
+native barcode
+native barcode
+== problems
+== bytes
+ESC 3 30 (line spacing)
+GS h 60 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 67 "4006381333931" (barcode)
+LF
+GS k 68 "96385074" (barcode)
+LF
+GS k 65 "036000291452" (barcode)
+LF
+GS H 0 (bar text)
+GS k 68 "96385074" (barcode)
+LF
+ESC 2 (default line spacing)

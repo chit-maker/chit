@@ -1,0 +1,7 @@
+{-- Mode values: a near miss gets a did-you-mean and the list allowed, and the mode stays as it was; a mode that needs a value says so; `default` puts a mode back to its start; `centre` is the same as `center`; `yes` and `no` work as on and off. --}
+{align=rigth}Left, as before
+{align}Still left
+{align=right}Right {align=default}
+Left again
+{align=centre}Centred
+{align=left}{bold=yes}Bold{bold=no} plain

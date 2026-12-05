@@ -1,0 +1,13 @@
+{-- A cell spanning `auto` columns widens them so its text fits on one line, the extra a `ch` at a time from the left; with a share column beside them, the share takes what's left. Too long for the whole room, it wraps, with a warning (C008) at its `span=`. --}
+{table auto|auto lines=all border=single}
+{row}{cell span=2}Coffee of the day{/cell}{/row}
+{row}{cell}A{/cell}{cell}B{/cell}{/row}
+{/table}
+{table auto|auto|1 lines=all border=single}
+{row}{cell span=2}Coffee of the day{/cell}{cell}x{/cell}{/row}
+{row}{cell}A{/cell}{cell}B{/cell}{cell}y{/cell}{/row}
+{/table}
+{table auto|auto lines=all border=single}
+{row}{cell span=2}A heading much too long to fit on the one line of paper there is{/cell}{/row}
+{row}{cell}A{/cell}{cell}B{/cell}{/row}
+{/table}

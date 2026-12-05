@@ -1,0 +1,6 @@
+# The same printer without a double-byte set.
+name = "no-set"
+
+[fonts]
+jp = "../../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["jp"]

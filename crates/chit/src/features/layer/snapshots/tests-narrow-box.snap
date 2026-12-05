@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/narrow-box.chit
+---
+== plan
+raster picture 240x72 dots (box with a layer)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 240x72 dots, digest f2fbe8a8
+ESC a 0 (align)

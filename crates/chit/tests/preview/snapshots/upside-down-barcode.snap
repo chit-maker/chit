@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/upside-down-barcode.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+ESC { [01] (upside down)
+GS h 40 (bar height)
+GS w 2 (bar width)
+GS H 3 (bar text)
+GS k 69 "AB12" (barcode)
+ESC a 1 (align)
+GS H 2 (bar text)
+GS k 69 "CD" (barcode)
+ESC a 0 (align)
+ESC { [00] (upside down)

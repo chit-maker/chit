@@ -1,0 +1,3 @@
+{-- raster=always on the box is the same as round it: the whole box is one picture. Set inside the box, it reaches only what it encloses: the content line is drawn, the border stays native characters and joins it. --}
+{box raster=always}on the box{/box}
+{box}{raster=always}inside the box{/raster}{/box}

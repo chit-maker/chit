@@ -1,0 +1,3 @@
+{-- A macro called without a required argument: one problem, at the call, not another inside the definition. --}
+{def item name price=0.00}{$name}{leader}{$price}{/def}
+{item price=3.00/}

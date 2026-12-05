@@ -1,0 +1,37 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/examples/wrap-and-overflow.chit
+---
+== plan
+native Wrapping joins source lines and word-wraps them
+native to the width of the paper, like a paragraph.
+native (blank line)
+native A blank line starts a new paragraph.
+native Ham & cheese toastie with a very long descrip...
+native Ham & cheese toastie with a very long descriptio
+native Ham & cheese toastie with a description of 59 chars
+native Ham & cheese toastie with a very long
+native description indeed
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Wrapping joins source lines and word-wraps them"
+LF
+"to the width of the paper, like a paragraph."
+LF
+LF
+"A blank line starts a new paragraph."
+LF
+"Ham & cheese toastie with a very long descrip..."
+LF
+"Ham & cheese toastie with a very long descriptio"
+LF
+ESC M 1 (font)
+"Ham & cheese toastie with a description of 59 chars"
+LF
+ESC M 0 (font)
+"Ham & cheese toastie with a very long"
+LF
+"description indeed"
+LF
+ESC 2 (default line spacing)

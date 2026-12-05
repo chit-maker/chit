@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/too-wide.chit
+---
+== plan
+native barcode
+== problems
+warning[C008 does-not-fit]: the barcode is 1860 dots wide, but there's room for 576: the printer may cut it off or skip it
+  --> <chit>:2:1
+  |
+2 | {barcode ORDER-2026-11-23-TABLE-04 width=6}
+  | ^
+  help: use a smaller `width=`, or less data
+== bytes
+ESC 3 30 (line spacing)
+GS h 60 (bar height)
+GS w 6 (bar width)
+GS H 2 (bar text)
+GS k 73 "{BORDER-2026-11-23-TABLE-04" (barcode)
+LF
+ESC 2 (default line spacing)

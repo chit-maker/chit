@@ -1,0 +1,6 @@
+{-- A turn in a box: the box's inside is its room across. --}
+{box rounded}
+Above
+{turn 90}{big}TURNED{/big}{/turn}
+Below
+{/box}

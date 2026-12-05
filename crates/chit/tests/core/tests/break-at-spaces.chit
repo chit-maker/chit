@@ -1,0 +1,15 @@
+{-- With wrap off, a line too long for its width breaks at the last space that fits, and splits a word only when that word alone is longer than the line. The spaces at a break go (no continuation starts with one), and source lines are never joined. Checked in a box, a table cell, a word longer than the line, a run of spaces at the break, and a leader line. --}
+{box width=24}
+Another long one that also goes on
+Short
+{/box}
+{table 1|10ch border=single lines=cols}
+{row}{cell}Ham & cheese toastie on sourdough{/cell}{cell}A long note here{/cell}{/row}
+{/table}
+{box width=16}
+A Supercalifragilistic word
+{/box}
+{box width=16}
+Two spaces    at the break
+{/box}
+A very long item name that does not fit on one line at all{leader}12.50

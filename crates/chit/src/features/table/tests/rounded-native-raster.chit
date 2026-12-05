@@ -1,0 +1,9 @@
+{-- A rounded table looks the same as text and drawn: no printer character set has a rounded corner, so each corner is drawn in its own character cell, the same picture in both. The second table is drawn (a cell filled with `paper`). --}
+{table 1|auto border=rounded lines=all}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Coffee{/cell}{cell}5.50{/cell}{/row}
+{/table}
+{table 1|auto border=rounded lines=all}
+  {row}{cell fill=paper}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Coffee{/cell}{cell}5.50{/cell}{/row}
+{/table}

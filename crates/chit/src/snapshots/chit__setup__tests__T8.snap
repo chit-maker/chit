@@ -1,0 +1,27 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T8 Smallest text{/bold}{/big}
+When a line is too long for the paper, chit can shrink it to fit instead of wrapping it. The smaller the text, the more fits, but at some size it gets hard to read. Chit needs to know how small it may go on your printer. Printers differ: on some, small text blurs; on others it stays crisp.
+
+Below are three blocks. Each has the same sentence, shrunk to a different size.
+
+{bold}Look for:{/bold} the smallest block you'd still be happy for a customer to read.
+
+{bold}Block A:{/bold} 2.1 mm tall, the printer's small font
+{small}The quick brown fox jumps over the lazy dog. 012{/small}
+
+{bold}Block B:{/bold} 2.0 mm tall, drawn
+{overflow=fit}The quick brown fox jumps over the lazy dog. 0123456789 The quick brown {/overflow}
+
+{bold}Block C:{/bold} 1.5 mm tall, drawn
+{overflow=fit}The quick brown fox jumps over the lazy dog. 0123456789 The quick brown fox jumps over{/overflow}
+
+Answer, one of:
+{bold}T8=A{/bold} · {bold}T8=B{/bold} · {bold}T8=C{/bold}
+If all are easy to read, answer C. If even A is hard to read, answer A, the largest: with it, chit shrinks text no further than the printer's small font.
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T8=_
+{cut}

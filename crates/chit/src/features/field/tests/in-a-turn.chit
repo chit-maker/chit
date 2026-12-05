@@ -1,0 +1,3 @@
+{-- Turned, a field is a box of its usual height across the turned line, at its least width when nothing gives it more. --}
+{turn 90}Name: {field}{/turn}
+{turn 90}Seat {field width=6ch}{/turn}

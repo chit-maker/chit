@@ -1,0 +1,13 @@
+{center}{big}{bold}CORNER CAFE{/bold}{/big}
+12 Harbour St · Friday 7:05pm{/center}
+{rule double}
+2 Flat white{leader}9.00
+1 Banana bread{leader}6.50
+1 Chai latte, oat{leader}5.50
+{rule dashed}
+{bold}TOTAL{leader}21.00{/bold}
+{rule}
+{center}Thank you!
+{rule char=~* width=50%}{/center}
+{rule dashed icon=scissors}
+{center}{bold}10% OFF{/bold} your next visit{/center}

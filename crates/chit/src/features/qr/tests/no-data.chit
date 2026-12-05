@@ -1,0 +1,3 @@
+{-- A QR code needs data, as an option or in the body. --}
+{qr/}
+{qr}   {/qr}

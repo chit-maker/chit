@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/tests/direction-marks.chit
+---
+== plan
+raster Say שלום! (`ש` isn't in any code page this printer has)
+raster Say שלום! (`ש` isn't in any code page this printer has)
+native Total 12.50
+raster קוד ההזמנה AB-12 x2 מוכן (`ק` isn't in any code page this printer has)
+raster שם: Jordan Example תודה (`ש` isn't in any code page this printer has)
+raster Note: שלום עולם ok (`ש` isn't in any code page this printer has)
+native end
+== problems
+== bytes
+GS v 0 raster 112x60 dots, digest 1dfa74de
+ESC 3 30 (line spacing)
+ESC a 2 (align)
+"Total 12.50"
+LF
+ESC a 0 (align)
+GS v 0 raster 576x90 dots, digest 711975ac
+"end"
+LF
+ESC 2 (default line spacing)

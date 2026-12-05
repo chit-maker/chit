@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/too-much.chit
+---
+== plan
+== problems
+error[C004 bad-value]: too much data for a QR code
+  --> <chit>:2:1
+  |
+2 | {qr level=H}
+  | ^
+== bytes

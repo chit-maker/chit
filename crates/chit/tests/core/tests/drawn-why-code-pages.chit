@@ -1,0 +1,4 @@
+{-- Hebrew on a printer whose code pages have none: why is the first
+    letter written that no code page has, ש, though the word prints right
+    to left and ם is the first of it printed. --}
+Say שלום today

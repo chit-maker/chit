@@ -1,0 +1,4 @@
+{-- A leader with nothing after it fills to the right edge; with nothing before it, the text after it is right-aligned; alone, it fills the line. --}
+Total{leader}
+{leader}End
+{leader}

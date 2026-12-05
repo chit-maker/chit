@@ -1,0 +1,118 @@
+{-- Built-in icons, used as {icon name}. Each is an ordinary macro, so
+    your own {def icon.name} replaces one. Most are 24x24 pictures; the
+    last few are drawn, so they stay sharp at any size. --}
+
+{def icon.tick}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAASklEQVR42l3MMQ5AQBRAwbePQmdv
+  wFHcxUkljqFQqmQlCoX4aoppJwXIxynsgsIqzES0Etnt6V3ugamE3QFlDK4qrGu0wZRJv+8FCSIV
+  FjK9gHIAAAAASUVORK5CYII=
+{/image}{/def}
+
+{def icon.cross}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAWElEQVR42k3MMQ5AMBiG4befJmzM
+  JoPENRq3cYrGyTiJGA0iHYzS32IwPOvjDMTn5tDFLmMlxVrV0shvnXQGDBMzIiAWMKLL7aDc73rG
+  RLKymGovEdzvfAH9SRkyPzmJ6gAAAABJRU5ErkJggg==
+{/image}{/def}
+
+{def icon.star}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAR0lEQVR42k2MIQ6AMADEuoLAgUQi
+  eAgvhyX7Bg+Y3AdgmEEQlyZNc6GCvMuN58/tEOkEKIwOTPYsyvY1N1FmZEUSXPUI7fcB8YkMYSb8
+  AH0AAAAASUVORK5CYII=
+{/image}{/def}
+
+{def icon.arrow-right}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAOUlEQVR42nXMMRWAMBAFsPQv4IJK
+  qTSkVQoSEFDeYQCGrGlFfHmEM8xwhdu0Bel2tY7Qw1Cr2s/zAky9DJeG5FNVAAAAAElFTkSuQmCC
+{/image}{/def}
+
+{def icon.arrow-up}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAANElEQVR42oXMoQ2AQAAEwfkLfdMZ
+  oRAchir+MBAkYtxmR4nXJQ6xUTWtmfZAz37dn8V4vjcn6AzHDgjW1QAAAABJRU5ErkJggg==
+{/image}{/def}
+
+{def icon.arrow-left}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAM0lEQVR42nXMwQ2AMAwEMOeEBFvR
+  /afJABVhAXj46xriy5IhD9loZ9oO9D25yEFCivp5Xj2kCoLve8WgAAAAAElFTkSuQmCC
+{/image}{/def}
+
+{def icon.arrow-down}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAANklEQVR42oXKsQmAQAAEwflr7G3N
+  2mzEzC9COBPB0GBhgh0liCXO1/+5zSCxqcZOj+rV0e97ANfQDY8QEYLoAAAAAElFTkSuQmCC
+{/image}{/def}
+
+{def icon.phone}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAALElEQVR42pXGoQ0AIRQFsPIGh+QG
+  QzEXH4E4jWjSVsTHNoKr+/9iiSlQKsoBYAsIJ5RmUikAAAAASUVORK5CYII=
+{/image}{/def}
+
+{def icon.home}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAVUlEQVR42mP8z8DAxMDAwMTwgoGJ
+  4Q4DE8M+BhaG9n+M/+yYmf45PWD48J+fOZOfgekRgw1DAwMjEweDOMON/3OZFBmYmBiOQPVCMMMP
+  BnkYmxFqLgAf5BIznWStVQAAAABJRU5ErkJggg==
+{/image}{/def}
+
+{def icon.plane}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAS0lEQVR42k2KMQ6AIADEysWdL/gQ
+  E39uTPyAD3AgYXFkcCQcAwwOTTs0GMSLYFJ/naYbGFPZKUTdfDqvprgWnD2eBfEgDjAWG8HQAafU
+  FjoXhGUVAAAAAElFTkSuQmCC
+{/image}{/def}
+
+{def icon.bus}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAASUlEQVR42k2KMQqAMBTF8l8L7eY/
+  gicVj+bmNYQuHTu6yHcoiEOGhFiAAAaLBreAnKKL2f/kx8rniUPsK42TiyIHVarYfD6GBbykaAyk
+  3X4jmwAAAABJRU5ErkJggg==
+{/image}{/def}
+
+{def icon.train}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAUUlEQVR42k3JsQmAMBBG4Xc/V9g5
+  QjKGnSs5gTM4meAGGSFYJRA4CxEsHnzwLEAYDFYNiqB6j0PAPw+bP1u9TpnQBDSSnPy+vdAiqbPp
+  ZpGTH4gCEsveJsSeAAAAAElFTkSuQmCC
+{/image}{/def}
+
+{def icon.car}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAARklEQVR42mP8z8DAxIAdM/xgkGf6
+  wfCBhfn/BaYPDD+YWBgUmB4w/GH5yciMopaJwYHhuc1zxs/emkx/HVYw/Pgvzwg1FwACcxOOAVqZ
+  6AAAAABJRU5ErkJggg==
+{/image}{/def}
+
+{def icon.clock}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAU0lEQVR42jXKsQmAMBRF0fufKYU4
+  QgrBMVzL2uVcIxAhrWUIkm/lqY85CBAnDHZ1slp9ZBxWQrbKq/wfFtERkcC8KU1Q/NIAHo/W1knh
+  TjguHAEfqvwYyVk3JQMAAAAASUVORK5CYII=
+{/image}{/def}
+
+{def icon.pin}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAS0lEQVR42i3JsQnCUAAFwPsPwSVS
+  ZBCL4GLiYuIogk02sAl5KUxx1Y0SK1W7R3bv8Ml2E3fh9DK26RrrnFgC1f89xSJCv40L/XWUAzuc
+  Fl/2QzvrAAAAAElFTkSuQmCC
+{/image}{/def}
+
+{def icon.mail}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAASklEQVR42m3MsQmAQBBE0T+zhxga
+  GhpYiNiYCFeXXAc2YBNiAWssGLz0KcF80QgDRVlpGe63wd0xWdfCuT9mxcyYEQPlVhjQz/UCo0IM
+  ghE3PjcAAAAASUVORK5CYII=
+{/image}{/def}
+
+{def icon.warning}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAUklEQVR42i3MQQpAUBiF0e/eXtmC
+  mZWYsG3JQgwURZkoBpT8Jm90ZkcBBsyWHbM9poAoQ1G3jgV/zWAE91zp3js/6dB5TekArbyeStIj
+  eQDl9weRiRr+maZIeAAAAABJRU5ErkJggg==
+{/image}{/def}
+
+{def icon.scissors}{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAAYElEQVR42i3MMQ5EQBiG4Xc+0zKV
+  3hHEAWRL5R5AnEXnWmqXMFFIdIqNgthf4znA4wwEaAHNIN+jib/gUsWmYlzYQ0iG+/C0FxZNxI87
+  c/xaNsmXThlBI6lqpB8Qzdz7PhH8GwUsvfMqAAAAAElFTkSuQmCC
+{/image}{/def}
+
+{-- Drawn icons. `%` is of the icon's square, which is as tall as the
+    text: the box is the height of a capital, sitting on the baseline. --}
+
+{def icon.checkbox}
+  {draw rect x=18.75% y=16.67% w=62.5% h=62.5%}
+{/def}
+
+{def icon.checked}
+  {draw rect x=18.75% y=16.67% w=62.5% h=62.5%}
+  {draw path points="31%,48% 45%,63% 69%,31%"}
+{/def}

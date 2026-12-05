@@ -1,0 +1,9 @@
+{-- In a box or a table cell, the alignment outside the turn places it across the box's inside or the cell's width. --}
+{box}
+{center}{turn 90}{barcode BOX-C width=3 height=60}{/turn}{/center}
+{right}{turn 270}{bold}RIGHT{/bold}{/turn}{/right}
+{turn 90}{bold}START{/bold}{/turn}
+{/box}
+{table 1|1 border=single lines=cols}
+{row}{cell center}{turn 90}{barcode CELL width=2 height=40}{/turn}{/cell}{cell right}{turn 270}{big}R{/big}{/turn}{/cell}{/row}
+{/table}

@@ -1,0 +1,6 @@
+{-- `width=` fixes the width (in `ch` by default, or `%` of the line). A
+    fixed field doesn't fill, so it wraps like a word, and text can follow
+    it. --}
+Seat {field width=6ch} Row {field width=3} please
+Initials {field width=25%}
+{wrap}A sentence with a {field width=10ch} in the middle of it, which wraps like any word would.{/wrap}

@@ -1,0 +1,10 @@
+{-- A box's title in a right-to-left box starts at the right; under `dir=ltr` a Hebrew title starts at the left. A shorter rule and a box narrower than the paper sit at the right under `dir=rtl`, which makes the right the start. --}
+{dir=rtl}
+{box title=Order width=24}
+Table 4
+{/box}
+{rule width=50%}
+{/dir}
+{box title=הזמנה dir=ltr}
+שולחן 4
+{/box}

@@ -1,0 +1,7 @@
+{-- A filled cell with layers: the drawing behind goes over the fill, with bare paper round it as round the text, and the text stays on top; a drawing in front goes over everything. --}
+{def frame}{draw rect x=0 y=0 w=100% h=100% style=dotted}{/def}
+{def ring}{draw circle x=80% y=50% r=3mm stroke=3dots}{/def}
+{table 1|1 border=single lines=cols}
+{row}{cell fill=grey25 behind=ring}Behind{/cell}{cell fill=dots front=frame}In front{/cell}{/row}
+{row}{cell fill=black behind=ring}Black{/cell}{cell}Bare{/cell}{/row}
+{/table}

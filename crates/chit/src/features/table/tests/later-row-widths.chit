@@ -1,0 +1,8 @@
+{-- Widths are set once, by the table or its first row: widths on a later row, or on the first when the table has its own, are left out with a warning. --}
+{table}
+{row 1|1}{cell}a{/cell}{cell}b{/cell}{/row}
+{row 3|1}{cell}c{/cell}{cell}d{/cell}{/row}
+{/table}
+{table auto|1}
+{row 3|1}{cell}e{/cell}{cell}f{/cell}{/row}
+{/table}

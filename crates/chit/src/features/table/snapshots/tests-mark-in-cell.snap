@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/mark-in-cell.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+raster │ abcdefghijklmnopqrstuvwxyzabcdefghijklmnoq̈ 1 │ (a mark (U+0308) drawn over its letter)
+native │ rstuvwxyz                                    │
+native └──────────────────────────────────────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+GS v 0 raster 576x24 dots, digest a19c0ca5
+"│ rstuvwxyz                                    │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

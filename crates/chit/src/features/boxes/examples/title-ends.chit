@@ -1,0 +1,8 @@
+{box title=none width=24}Table 4{/box}
+{box title=bar title-ends=bar width=24}Table 4{/box}
+{box title=bar title-ends=bar border=double width=24}Table 4{/box}
+{box title=slash title-ends=slash width=24}Table 4{/box}
+{box title=bracket title-ends=bracket width=24}Table 4{/box}
+{box title=angle title-ends=angle width=24}Table 4{/box}
+{box title=pair title-ends="( )" width=24}Table 4{/box}
+{box title=pair title-ends="* *" title-align=center width=24}Table 4{/box}

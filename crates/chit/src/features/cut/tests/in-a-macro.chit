@@ -1,0 +1,7 @@
+{-- A cut inside a macro, used to end each of two receipts. --}
+{def done}{center}Thank you{/center}
+{cut partial}{/def}
+Order 1
+{done}
+Order 2
+{done}

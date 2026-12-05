@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/leader-aligned.chit
+---
+== plan
+native Item ------------------------------------- Price
+native Flat white ------------------------------- 5.50
+native                                   Discount -1.00
+native Thank you --------------------------------------
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+"Item ------------------------------------- Price"
+LF
+ESC E 0 (bold)
+"Flat white ------------------------------- 5.50"
+LF
+"                                  Discount -1.00"
+LF
+"Thank you --------------------------------------"
+LF
+ESC 2 (default line spacing)

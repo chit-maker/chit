@@ -1,0 +1,25 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/examples/glance.chit
+---
+== plan
+native stored logo A1
+native feed 15 dots
+native CORNER CAFE
+native 12 Smith St, Darwin · 08 8900 1234
+== problems
+== bytes
+ESC a 1 (align)
+GS ( L print NV graphics "A1" 1x1
+ESC J 15 (feed dots)
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"CORNER CAFE"
+LF
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+"12 Smith St, Darwin · 08 8900 1234"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

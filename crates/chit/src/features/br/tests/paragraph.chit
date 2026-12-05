@@ -1,0 +1,5 @@
+{-- In a paragraph a source line end joins lines; {br} breaks it: mid-line once, and at the end of a source line once more, leaving an empty line; the paragraph carries on wrapping after it. --}
+{wrap}First line, which is joined
+to this one.{br}
+A new line that is long enough to wrap onto the next line at the right edge.{br}Mid-line break.
+{/wrap}

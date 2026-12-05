@@ -1,0 +1,8 @@
+{-- `valign` places a cell's content within the rows it spans: top, middle and bottom, in a native table. --}
+{table auto|auto|auto|1 border=single lines=cols}
+{row}{cell span=1x5}Top{/cell}{cell span=1x5 valign=middle}Mid{/cell}{cell span=1x5 valign=bottom}Bot{/cell}{cell}1{/cell}{/row}
+{row}{cell}2{/cell}{/row}
+{row}{cell}3{/cell}{/row}
+{row}{cell}4{/cell}{/row}
+{row}{cell}5{/cell}{/row}
+{/table}

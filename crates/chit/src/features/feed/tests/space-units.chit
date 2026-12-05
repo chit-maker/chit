@@ -1,0 +1,8 @@
+{-- Space across in ch, millimetres and dots: whole characters are spaces, a part-character gap is a move to the dot (`ESC $`); all native. A centred or right-aligned line with a move is sent left-aligned, from where it starts. --}
+A{space 3}B
+A{space 3ch}B
+A{space 36dots}B
+A{space 5dots}B
+A{space 4mm}B
+{center}A{space 5dots}B{/center}
+{right}A{space 5dots}B{/right}

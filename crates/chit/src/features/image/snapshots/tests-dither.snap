@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/dither.chit
+---
+== plan
+raster picture 576x72 dots (images are always raster)
+raster picture 576x72 dots (images are always raster)
+raster picture 576x72 dots (images are always raster)
+raster picture 576x72 dots (images are always raster)
+== problems
+hint[C056 realtime-in-picture]: this picture's data would hold a printer command (DLE EOT 16: asks for the printer's status): 5 dots cleared to break it
+  --> <chit>:2:1
+  |
+2 | {image width=100% data=iVBORw0KGgoAAAANSUhEUgAAAEAAAAAICAAAAABsCaYDAAAAFklEQVR42…
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a picture's data; the preview shows the dots as sent
+hint[C056 realtime-in-picture]: this picture's data would hold a printer command (DLE EOT 4: asks for the printer's status): 8 dots cleared to break it
+  --> <chit>:5:1
+  |
+5 | {image width=100% inverse data=iVBORw0KGgoAAAANSUhEUgAAAEAAAAAICAAAAABsCaYDAAAAF…
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a picture's data; the preview shows the dots as sent
+== bytes
+GS v 0 raster 576x288 dots, digest 4a81a2ac

@@ -1,0 +1,15 @@
+{-- A landscape ticket: the turn lays the block out across the paper and turns it, so it reads with the receipt held sideways. --}
+{turn 90}
+{table 22%|1}
+  {row}
+    {cell}{image photo.jpg}{/cell}
+    {cell}
+      {big}{bold}ADMIT ONE{/bold}{/big}
+      Corner Cafe Trivia Night
+      Fri 28 Nov, 7pm
+      {box rounded}{icon clock} Doors 6:30{/box}
+      {huge}T4{/huge}
+    {/cell}
+  {/row}
+{/table}
+{/turn}

@@ -1,0 +1,14 @@
+/* Wider pages, so an example and its printout fit side by side. */
+:root { --content-max-width: 1100px; }
+
+/* A chit and what it prints, side by side where there's room, stacked where
+   there isn't. Made by `chit docs` as .chit-example > .chit-src + .chit-out. */
+.chit-example { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: 1rem 0; }
+.chit-example > .chit-src { flex: 1 1 15rem; min-width: 0; }
+.chit-example > .chit-src pre { margin: 0; overflow-x: auto; }
+.chit-example > .chit-out { flex: 0 1 300px; max-width: 100%; }
+.chit-example > .chit-out p { margin: 0; }
+.chit-example > .chit-out img { width: 100%; max-width: 300px; height: auto; display: block; border: 1px solid #8884; }
+
+/* Chitty, the mascot, beside a page's opening. */
+img.chitty { float: right; width: 120px; height: auto; margin: 0 0 1rem 1.5rem; }

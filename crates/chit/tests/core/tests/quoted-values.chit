@@ -1,0 +1,2 @@
+{-- Quoted tag values keep spaces and braces, and take `\"` for a quote and `\\` for a backslash: the box title reads `Say "hi" {now} \ok`. --}
+{box title="Say \"hi\" {now} \\ok"}Inside{/box}

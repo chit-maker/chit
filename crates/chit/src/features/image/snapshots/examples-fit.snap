@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/examples/fit.chit
+---
+== plan
+raster picture 576x198 dots (table with a picture or rotated cell)
+== problems
+hint[C056 realtime-in-picture]: this picture's data would hold a printer command (DLE EOT 8: asks for the printer's status): 6 dots cleared to break it
+  --> <chit>:2:1
+  |
+2 | {table 1|1 align=center}
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a picture's data; the preview shows the dots as sent
+== bytes
+ESC a 1 (align)
+GS v 0 raster 560x198 dots, digest 706067da
+ESC a 0 (align)

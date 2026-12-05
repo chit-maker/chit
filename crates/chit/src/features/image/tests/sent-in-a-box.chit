@@ -1,0 +1,6 @@
+{-- A picture in a narrow centred box: the box and picture are one band, sent from the box's left border to its right. --}
+{center}
+{box width=12ch}
+{image data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}
+{/box}
+{/center}

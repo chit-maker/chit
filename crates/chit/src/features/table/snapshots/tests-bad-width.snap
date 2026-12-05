@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/bad-width.chit
+---
+== plan
+native Tea                                         4.00
+native Coffee                                large 5.50
+== problems
+error[C004 bad-value]: `auot` isn't a column width
+  --> <chit>:2:10
+  |
+2 | {table 1|auot}
+  |          ^
+  help: did you mean `auto`? It's taken as `auto`
+error[C004 bad-value]: `foo` isn't a column width
+  --> <chit>:5:10
+  |
+5 | {table 1|foo|auto}
+  |          ^
+  help: use a share like `1`, a length like `8ch` or `30%`, or `auto`; it's taken as `auto`
+== bytes
+ESC 3 30 (line spacing)
+"Tea                                         4.00"
+LF
+"Coffee                                large 5.50"
+LF
+ESC 2 (default line spacing)

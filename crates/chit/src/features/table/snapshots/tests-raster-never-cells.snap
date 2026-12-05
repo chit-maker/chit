@@ -1,0 +1,48 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/raster-never-cells.chit
+---
+== plan
+native ┌─────────────────┬────────────────────────────┐
+native │ Filled          │ Turned                     │
+native ├─────────────────┼────────────────────────────┤
+native │ Layer           │                            │
+native └─────────────────┴────────────────────────────┘
+== problems
+warning[C076 cannot-draw]: this table needs drawing (`fill=grey25`), and raster=never forbids it: the cell has no fill
+  --> <chit>:4:17
+  |
+4 | {row}{cell fill=grey25}Filled{/cell}{cell rotate=90}Turned{/cell}{/row}
+  |                 ^
+  help: allow drawing here (`raster=auto`), or leave out `fill`
+warning[C076 cannot-draw]: this table needs drawing (`rotate=90`), and raster=never forbids it: the cell's content prints upright
+  --> <chit>:4:50
+  |
+4 | {row}{cell fill=grey25}Filled{/cell}{cell rotate=90}Turned{/cell}{/row}
+  |                                                  ^
+  help: allow drawing here (`raster=auto`), or leave out `rotate`
+warning[C076 cannot-draw]: this layer needs drawing (layers are always drawn), and raster=never forbids it: it's left out
+  --> <chit>:5:12
+  |
+5 | {row}{cell}{behind}{draw circle x=50% y=50% r=3mm}{/behind}Layer{/cell}{cell}{qr…
+  |            ^
+  help: allow drawing here (`raster=auto`)
+warning[C076 cannot-draw]: this table needs drawing (a cell holds a barcode or QR code), and raster=never forbids it: that's left out
+  --> <chit>:5:78
+  |
+5 | {row}{cell}{behind}{draw circle x=50% y=50% r=3mm}{/behind}Layer{/cell}{cell}{qr…
+  |                                                                              ^
+  help: allow drawing here (`raster=auto`)
+== bytes
+ESC 3 24 (line spacing)
+"┌─────────────────┬────────────────────────────┐"
+LF
+"│ Filled          │ Turned                     │"
+LF
+"├─────────────────┼────────────────────────────┤"
+LF
+"│ Layer           │                            │"
+LF
+"└─────────────────┴────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

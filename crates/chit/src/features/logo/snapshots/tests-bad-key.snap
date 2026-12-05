@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/tests/bad-key.chit
+---
+== plan
+native stored logo A1
+== problems
+error[C004 bad-value]: `ABC` isn't a logo key: use a number from 1 to 255, or two characters like `A1`
+  --> <chit>:2:7
+  |
+2 | {logo ABC}
+  |       ^
+error[C004 bad-value]: `300` isn't a logo key: numbered logos go from 1 to 255
+  --> <chit>:3:7
+  |
+3 | {logo 300}
+  |       ^
+error[C006 missing-required]: `logo` needs a key: `{logo A1}`
+  --> <chit>:4:1
+  |
+4 | {logo}
+  | ^
+  help: the keys are in the printer settings' `[logos]`
+error[C004 bad-value]: `3x` is not a value for `size`: did you mean `1x`? (allowed: 1x, 2x, 2x1, 1x2)
+  --> <chit>:5:15
+  |
+5 | {logo A1 size=3x}
+  |               ^
+== bytes
+GS ( L print NV graphics "A1" 1x1

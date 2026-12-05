@@ -1,0 +1,15 @@
+---
+source: crates/chit/src/setup.rs
+expression: "format!(\"{}{}\", quick_head(\"kitchen.toml\", 40), quick_foot(\"kitchen.toml\"))"
+---
+{center}{big}{bold}Quick check{/bold}{/big}
+kitchen.toml · 4 tests · about 40 cm of paper{/center}
+
+4 tests of what your printer can do itself. Look at each, then type the answers it shows: the command is at the end. Skip any you're not sure of: its setting stays as it is, which on a new settings file is the safe one.
+{rule}
+{center}{bold}Then type:{/bold}{/center}
+chit printer set kitchen.toml
+  T1=yes T2=yes T3=yes T4=yes
+Change any you saw differently, and leave out any you're not sure of. Every test, and when you'd want each:
+chit printer test kitchen.toml
+{cut}

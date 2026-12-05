@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/barcode-check-digits.bin
+---
+== notes
+warning[C046 preview-bad-data]: barcode ean13: check digit is 0, should be 4
+  --> byte 70
+  help: a scanner will reject it
+== bytes
+ESC @ (reset)
+GS h 48 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 67 "490123456789" (barcode)
+GS k 68 "4901234" (barcode)
+GS k 65 "01234567890" (barcode)
+GS k 2 "4901234567894" (barcode)
+GS k 67 "4901234567890" (barcode)

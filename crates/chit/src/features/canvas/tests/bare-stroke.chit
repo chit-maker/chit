@@ -1,0 +1,5 @@
+{-- A bare number for `stroke=` is mm in a drawing: it warns, naming the dots it became, and is kept as written. --}
+{canvas height=6}
+{draw line x1=0 y1=3 x2=30 y2=3 stroke=1}
+{draw line x1=0 y1=5 x2=30 y2=5 stroke=1dot}
+{/canvas}

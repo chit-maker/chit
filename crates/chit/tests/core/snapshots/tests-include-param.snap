@@ -1,0 +1,26 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/include-param.chit
+---
+== plan
+native A line from a part
+native Loud
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Included:        │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Hippopotomonstro │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ sesquippedalioph │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ obia             │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"A line from a part"
+LF
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"Loud"
+LF
+GS v 0 raster 240x144 dots, digest bec20d0f
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+ESC 2 (default line spacing)

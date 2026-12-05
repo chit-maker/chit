@@ -1,0 +1,119 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/examples/lines.chit
+---
+== plan
+native lines=header             lines=rows
+native ┌──────────────────────┐ ┌─────────────────────┐
+native │ Item           Price │ │ Item          Price │
+native ├──────────────────────┤ ├─────────────────────┤
+native │ Tea             4.00 │ │ Tea            4.00 │
+native │ Cake            5.50 │ ├─────────────────────┤
+native └──────────────────────┘ │ Cake           5.50 │
+native                          └─────────────────────┘
+native lines=cols               lines=all
+native ┌──────────────┬───────┐ ┌─────────────┬───────┐
+native │ Item         │ Price │ │ Item        │ Price │
+native │ Tea          │  4.00 │ ├─────────────┼───────┤
+native │ Cake         │  5.50 │ │ Tea         │  4.00 │
+native └──────────────┴───────┘ ├─────────────┼───────┤
+native                          │ Cake        │  5.50 │
+native                          └─────────────┴───────┘
+native lines=cols+header        lines=none
+native ┌──────────────┬───────┐ ┌─────────────────────┐
+native │ Item         │ Price │ │ Item          Price │
+native ├──────────────┼───────┤ │ Tea            4.00 │
+native │ Tea          │  4.00 │ │ Cake           5.50 │
+native │ Cake         │  5.50 │ └─────────────────────┘
+native └──────────────┴───────┘
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"lines=header             lines=rows"
+LF
+ESC 3 24 (line spacing)
+"┌──────────────────────┐ ┌─────────────────────┐"
+LF
+"│ "
+ESC E 1 (bold)
+"Item           Price "
+ESC E 0 (bold)
+"│ │ "
+ESC E 1 (bold)
+"Item          Price "
+ESC E 0 (bold)
+"│"
+LF
+"├──────────────────────┤ ├─────────────────────┤"
+LF
+"│ Tea             4.00 │ │ Tea            4.00 │"
+LF
+"│ Cake            5.50 │ ├─────────────────────┤"
+LF
+"└──────────────────────┘ │ Cake           5.50 │"
+LF
+"                         └─────────────────────┘"
+LF
+ESC 3 30 (line spacing)
+"lines=cols               lines=all"
+LF
+ESC 3 24 (line spacing)
+"┌──────────────┬───────┐ ┌─────────────┬───────┐"
+LF
+"│ "
+ESC E 1 (bold)
+"Item         "
+ESC E 0 (bold)
+"│ "
+ESC E 1 (bold)
+"Price "
+ESC E 0 (bold)
+"│ │ "
+ESC E 1 (bold)
+"Item        "
+ESC E 0 (bold)
+"│ "
+ESC E 1 (bold)
+"Price "
+ESC E 0 (bold)
+"│"
+LF
+"│ Tea          │  4.00 │ ├─────────────┼───────┤"
+LF
+"│ Cake         │  5.50 │ │ Tea         │  4.00 │"
+LF
+"└──────────────┴───────┘ ├─────────────┼───────┤"
+LF
+"                         │ Cake        │  5.50 │"
+LF
+"                         └─────────────┴───────┘"
+LF
+ESC 3 30 (line spacing)
+"lines=cols+header        lines=none"
+LF
+ESC 3 24 (line spacing)
+"┌──────────────┬───────┐ ┌─────────────────────┐"
+LF
+"│ "
+ESC E 1 (bold)
+"Item         "
+ESC E 0 (bold)
+"│ "
+ESC E 1 (bold)
+"Price "
+ESC E 0 (bold)
+"│ │ "
+ESC E 1 (bold)
+"Item          Price "
+ESC E 0 (bold)
+"│"
+LF
+"├──────────────┼───────┤ │ Tea            4.00 │"
+LF
+"│ Tea          │  4.00 │ │ Cake           5.50 │"
+LF
+"│ Cake         │  5.50 │ └─────────────────────┘"
+LF
+"└──────────────┴───────┘"
+LF
+ESC 2 (default line spacing)

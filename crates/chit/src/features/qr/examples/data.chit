@@ -1,0 +1,8 @@
+{qr https://example.com/order size=4}
+{qr size=4}
+BEGIN:VCARD
+VERSION:3.0
+FN:Corner Cafe
+TEL:+61 8 8900 1234
+END:VCARD
+{/qr}

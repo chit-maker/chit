@@ -1,0 +1,3 @@
+{-- An argument a macro doesn't have is a warning at the argument, not the tag. --}
+{def item name}[{$name}]{/def}
+{item name=Tea colour=red/}

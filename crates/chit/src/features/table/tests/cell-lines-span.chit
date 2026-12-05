@@ -1,0 +1,7 @@
+{-- On a span, a cell's `lines=all` draws its outer edges only: none runs through it. --}
+{table 1|1|1}
+  {row}{cell}a{/cell}{cell}b{/cell}{cell}c{/cell}{/row}
+  {row}{cell}d{/cell}{cell span=2x2 lines=all}a span{/cell}{/row}
+  {row}{cell}g{/cell}{/row}
+  {row}{cell}j{/cell}{cell}k{/cell}{cell}l{/cell}{/row}
+{/table}

@@ -1,0 +1,44 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/bad-span.chit
+---
+== plan
+native ┌───────────────────────┬──────────────────────┐
+native │ A                     │ B                    │
+native ├───────────────────────┼──────────────────────┤
+native │ C                     │ D                    │
+native └───────────────────────┴──────────────────────┘
+== problems
+error[C004 bad-value]: `0` isn't a span: use `2`, `1x3` or `2x2`
+  --> <chit>:3:17
+  |
+3 | {row}{cell span=0}A{/cell}{cell span=wide}B{/cell}{/row}
+  |                 ^
+error[C004 bad-value]: `wide` isn't a span: use `2`, `1x3` or `2x2`
+  --> <chit>:3:38
+  |
+3 | {row}{cell span=0}A{/cell}{cell span=wide}B{/cell}{/row}
+  |                                      ^
+error[C004 bad-value]: `2x` isn't a span: use `2`, `1x3` or `2x2`
+  --> <chit>:4:17
+  |
+4 | {row}{cell span=2x}C{/cell}{cell span=1x0}D{/cell}{/row}
+  |                 ^
+error[C004 bad-value]: `1x0` isn't a span: use `2`, `1x3` or `2x2`
+  --> <chit>:4:39
+  |
+4 | {row}{cell span=2x}C{/cell}{cell span=1x0}D{/cell}{/row}
+  |                                       ^
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────────────┬──────────────────────┐"
+LF
+"│ A                     │ B                    │"
+LF
+"├───────────────────────┼──────────────────────┤"
+LF
+"│ C                     │ D                    │"
+LF
+"└───────────────────────┴──────────────────────┘"
+LF
+ESC 2 (default line spacing)

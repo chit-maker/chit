@@ -1,0 +1,7 @@
+{-- A line whose tone mark stacks over a vowel (ที่, น้ำ) grows to fit it, and border characters beside it wouldn't join, so the box is drawn and its border fits round it. A title with such a mark makes the box that much taller, so the mark isn't cut. --}
+{box}
+ขอบคุณที่ใช้บริการ
+{/box}
+{box title="น้ำปั้น"}
+ข้าว
+{/box}

@@ -1,0 +1,4 @@
+{-- width=fit makes room for the title, even when the content is shorter. --}
+{box width=fit title="THE TOTAL SPENT WAS:"}
+£5.14
+{/box}

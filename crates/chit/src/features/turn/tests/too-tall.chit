@@ -1,0 +1,6 @@
+{-- Content taller than the room across the paper: three 8x lines are 720 dots, the room is 576, so the bottom 144 dots are cut off and the warning says so. --}
+{turn 90}
+{size=8x}A{/size}
+{size=8x}B{/size}
+{size=8x}C{/size}
+{/turn}

@@ -1,0 +1,12 @@
+{-- A loyalty card: six stamps earned, three to go, then a free coffee. --}
+{def stamp x}{draw circle x=$x y=56% r=2.5 fill=black}{/def}
+{def todo x}{draw circle x=$x y=56% r=2.5}{/def}
+{canvas height=32}
+  {draw rect x=1% y=3% w=98% h=94% corner=3 style=double}
+  {draw text x=50% y=20% align=center size=2x bold}Coffee Club{/draw}
+  {stamp x=10%/}{stamp x=18.5%/}{stamp x=27%/}{stamp x=35.5%/}{stamp x=44%/}{stamp x=52.5%/}
+  {todo x=61%/}{todo x=69.5%/}{todo x=78%/}
+  {draw circle x=89% y=56% r=4.5 stroke=3dots fill=grey25}
+  {draw text x=89% y=56% align=center bold bg=paper}FREE{/draw}
+  {draw text x=50% y=83% align=center}Three more, then one on us{/draw}
+{/canvas}

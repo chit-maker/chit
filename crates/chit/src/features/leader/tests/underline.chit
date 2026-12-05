@@ -1,0 +1,7 @@
+{-- Underlining a label and a leader of spaces gives a native line right under the text, to the edge: the printer's underline, 1 or 2 dots. --}
+{underline}Card number{leader char=" "}{/underline}
+{underline}Expiry{leader char=" "}{/underline}
+{underline=double}Name on card{leader char=" "}{/underline}
+{table 12ch|1}
+{row}{cell}{underline}Item{leader char=" "}{/underline}{/cell}{cell}{underline}Notes{leader char=" "}{/underline}{/cell}{/row}
+{/table}

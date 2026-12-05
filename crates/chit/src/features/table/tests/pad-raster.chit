@@ -1,0 +1,7 @@
+{-- Padding in a raster table (a rotated cell makes it raster): pad=0 and pad=0,2, so the drawn lines and the content move together. --}
+{table auto|1 border=single lines=cols pad=0}
+{row}{cell rotate=270}SIDE{/cell}{cell}Packed against the lines{/cell}{/row}
+{/table}
+{table auto|1 border=single lines=cols pad=0,2}
+{row}{cell rotate=270}SIDE{/cell}{cell}Two ch of padding{/cell}{/row}
+{/table}

@@ -1,0 +1,21 @@
+{table 1|1 lines=cols}
+{row}{cell}1|1{/cell}{cell}Flat white{/cell}{/row}
+{/table}
+{table 2|1 lines=cols}
+{row}{cell}2|1{/cell}{cell}Flat white{/cell}{/row}
+{/table}
+{table 1|auto lines=cols}
+{row}{cell}1|auto{/cell}{cell}Flat white{/cell}{/row}
+{/table}
+{table 10ch|1 lines=cols}
+{row}{cell}10ch|1{/cell}{cell}Flat white{/cell}{/row}
+{/table}
+{table 25%|auto lines=cols}
+{row}{cell}25%|auto{/cell}{cell}Flat white{/cell}{/row}
+{/table}
+{table auto|auto lines=cols}
+{row}{cell}auto|auto{/cell}{cell}Flat white{/cell}{/row}
+{/table}
+{table lines=cols}
+{row}{cell}no widths{/cell}{cell}Flat white{/cell}{/row}
+{/table}

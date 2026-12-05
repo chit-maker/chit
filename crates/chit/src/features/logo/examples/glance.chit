@@ -1,0 +1,7 @@
+{-- A logo the printer holds, centred over the shop's name. --}
+{center}
+{logo A1}
+{feed 0.5}
+{big}{bold}CORNER CAFE{/bold}{/big}
+12 Smith St, Darwin · 08 8900 1234
+{/center}

@@ -1,0 +1,4 @@
+{-- Module size is held to 1-16 dots, with a warning: 0 comes out 1, 20 and 300 come out 16. --}
+{qr CHIT size=0}
+{qr CHIT size=20}
+{qr CHIT size=300}

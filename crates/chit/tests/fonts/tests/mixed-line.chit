@@ -1,0 +1,2 @@
+{-- Mono, the display font and Japanese from the fallback font on one line: one raster band, every run on the same baseline. --}
+Table 12 {font=display}Flat white{/font} 東京 {bold}x2{/bold}

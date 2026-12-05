@@ -1,0 +1,11 @@
+{params name="Jordan Example" role=Volunteer}
+{def heading center big bold/}
+{def card title &body}
+{box border=rounded title=$title}
+{$body}
+{/box}
+{/def}
+
+{heading}NAME BADGE{/heading}
+{card title=Name}{$name}{/card}
+{card title=Role body=$role/}

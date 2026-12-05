@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/cell-and-box.chit
+---
+== plan
+raster picture 576x93 dots (box containing a field)
+raster picture 576x138 dots (table with text taller than a line)
+raster picture 576x51 dots (table with text taller than a line)
+raster picture 576x51 dots (table with text taller than a line)
+== problems
+== bytes
+GS v 0 raster 576x333 dots, digest e3981874

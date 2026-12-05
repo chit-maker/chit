@@ -1,0 +1,6 @@
+{-- An RLM (U+200F) after the `!` keeps it with the Hebrew; one first makes the line right to left; LRI (U+2066) and PDI (U+2069) keep a name and its `!` together in a Hebrew line. Each prints nothing. --}
+Say שלום!
+Say שלום!‏
+‏Total 12.50
+תודה, Jordan!
+תודה, ⁦Jordan!⁩

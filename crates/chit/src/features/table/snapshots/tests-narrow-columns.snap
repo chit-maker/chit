@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/narrow-columns.chit
+---
+== plan
+native Ham and cheese        With a side of house 12.50
+native toastie on sourdough  salad and dressing
+native with tomato
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Ham and cheese        With a side of house 12.50"
+LF
+"toastie on sourdough  salad and dressing"
+LF
+"with tomato"
+LF
+ESC 2 (default line spacing)

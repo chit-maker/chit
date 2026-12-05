@@ -1,0 +1,10 @@
+{-- A turn in a canvas, its top-left corner placed by `x=` and `y=` (mm), with the canvas right of `x` as its room; and one in a layer, over a box. A turn running past the canvas's bottom is cut off with a warning. --}
+{canvas height=30mm}
+{draw rect x=0 y=0 w=100% h=100%}
+{turn 90 x=50 y=2}{bold}SIDEWAYS{/bold}{/turn}
+{turn 270 x=10 y=2}Long text that runs past the bottom of the canvas{/turn}
+{/canvas}
+{box}
+Paid in full
+{front}{turn 90 x=60 y=0}PAID{/turn}{/front}
+{/box}

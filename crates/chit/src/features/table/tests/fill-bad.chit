@@ -1,0 +1,4 @@
+{-- A `fill` that isn't one of the fills is an error at the value, with a hint, as on a box; the cell is left bare. --}
+{table 1|1}
+{row}{cell fill=blak}Typo{/cell}{cell fill=red}No such fill{/cell}{/row}
+{/table}

@@ -1,0 +1,5 @@
+{-- `--files DIR` keeps reads to those folders. A relative path is looked for beside the chit (here not allowed), then in each folder in order, so `cup.png` is found in `../examples`. A file anywhere else is `file-outside`, however it's named, and whether it's there isn't said. --}
+{image cup.png width=10}
+{image drawer-kick.png}
+{image ../tests/drawer-kick.png}
+{image /etc/hosts}

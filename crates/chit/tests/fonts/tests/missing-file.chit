@@ -1,0 +1,2 @@
+{-- With `missing-file.toml`: a font whose file is missing, and a `fallback` naming no font, are warnings about the printer settings. Using the font is an error at the tag, and its text prints in mono. --}
+{font=display}Corner Cafe{/font}

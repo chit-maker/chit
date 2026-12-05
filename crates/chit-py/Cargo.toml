@@ -1,0 +1,25 @@
+[package]
+name = "chit-py"
+description = "The chit interpreter for Python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[lib]
+# The native half of the `chit` package: `chit._chit`, wrapped by python/chit/__init__.py.
+name = "_chit"
+crate-type = ["cdylib"]
+
+[dependencies]
+chit = { path = "../chit", features = ["send"] }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+# abi3-py311: one wheel per platform for every CPython from 3.11 on (3.9 and 3.10 are past
+# end of life). abi3t-py315: built with a 3.15 interpreter, a wheel that loads on 3.15+ with
+# or without the GIL (PEP 803); a free-threaded 3.14t needs its own cp314t wheel.
+pyo3 = { version = "0.30", features = ["abi3-py311", "abi3t-py315"] }
+
+[lints]
+workspace = true

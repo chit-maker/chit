@@ -1,0 +1,4 @@
+{-- `%Z` with a time zone gives the zone's abbreviation: UTC, AEDT in daylight saving, ACST for Darwin. --}
+{now tz=UTC format="%H:%M %Z"}
+{now tz=Australia/Sydney format="%H:%M %Z"}
+{now tz=Australia/Darwin format="%H:%M %Z"}

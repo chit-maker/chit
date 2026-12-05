@@ -1,0 +1,8 @@
+{-- Rows and cells made by macros: a macro that makes a row, and one that makes a cell, sit in the table as if written out, sharing its column widths. --}
+{def item name price}{row}{cell}{$name}{/cell}{cell}{$price}{/cell}{/row}{/def}
+{def money &body}{cell right}{$body}{/cell}{/def}
+{table 1|8ch border=single lines=cols}
+{item name=Tea price=4.00/}
+{item name="Banana bread" price=6.50/}
+{row}{cell}Total{/cell}{money}10.50{/money}{/row}
+{/table}

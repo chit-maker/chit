@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/examples/one-off.chit
+---
+== plan
+raster picture 576x90 dots (box with a layer)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 528x90 dots, digest 1b07bf5f
+ESC a 0 (align)

@@ -1,0 +1,5 @@
+{-- A space between two item tags on a line of their own prints, so the icons, fields and times don't touch. --}
+{icon star} {icon star}
+{field width=4ch} {field width=4ch}
+{now format=%H} {now format=%M}
+{bold}a{/bold} {bold}b{/bold}

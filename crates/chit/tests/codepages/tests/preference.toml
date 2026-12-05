@@ -1,0 +1,4 @@
+# é is on both pages: the one listed first wins.
+[codepages]
+cp850 = 2
+cp1252 = 16

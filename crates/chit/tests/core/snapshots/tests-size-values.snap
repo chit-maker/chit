@@ -1,0 +1,48 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/size-values.chit
+---
+== plan
+native 87654
+native 3x1 1x3
+native nine zero two
+== problems
+error[C004 bad-value]: `9x` is not a size: use `1x`–`8x`, width×height like `2x1`, or a fraction like `2.5x` (down to `0.5x` for outline fonts)
+  --> <chit>:4:1
+  |
+4 | {size=9x}nine{/size} {size=0x}zero{/size} {size=2x9}two{/size}
+  | ^
+error[C004 bad-value]: `0x` is not a size: use `1x`–`8x`, width×height like `2x1`, or a fraction like `2.5x` (down to `0.5x` for outline fonts)
+  --> <chit>:4:22
+  |
+4 | {size=9x}nine{/size} {size=0x}zero{/size} {size=2x9}two{/size}
+  |                      ^
+error[C004 bad-value]: `2x9` is not a size: use `1x`–`8x`, width×height like `2x1`, or a fraction like `2.5x` (down to `0.5x` for outline fonts)
+  --> <chit>:4:43
+  |
+4 | {size=9x}nine{/size} {size=0x}zero{/size} {size=2x9}two{/size}
+  |                                           ^
+== bytes
+ESC 3 30 (line spacing)
+GS ! 0x77 (size 8x8)
+"8"
+GS ! 0x66 (size 7x7)
+"7"
+GS ! 0x55 (size 6x6)
+"6"
+GS ! 0x44 (size 5x5)
+"5"
+GS ! 0x33 (size 4x4)
+"4"
+LF
+GS ! 0x20 (size 3x1)
+"3x1"
+GS ! 0x00 (size 1x1)
+" "
+GS ! 0x02 (size 1x3)
+"1x3"
+LF
+GS ! 0x00 (size 1x1)
+"nine zero two"
+LF
+ESC 2 (default line spacing)

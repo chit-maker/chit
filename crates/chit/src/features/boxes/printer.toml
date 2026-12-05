@@ -1,0 +1,4 @@
+# The box tests' printer: one whose box-drawing lines join, so the tests
+# show the printer's own. Without this, chit draws them (`native_box_lines`).
+name = "boxes"
+native_box_lines = true

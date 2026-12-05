@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/leftover.chit
+---
+== plan
+raster picture 346x72 dots (box `width=60%` is 346 dots, not whole characters)
+native Tea ....................3.00
+== problems
+== bytes
+GS v 0 raster 344x72 dots, digest 316bd7e1
+ESC 3 30 (line spacing)
+"Tea "
+GS ! 0x11 (size 2x2)
+"...................."
+GS ! 0x00 (size 1x1)
+"3.00"
+LF
+ESC 2 (default line spacing)

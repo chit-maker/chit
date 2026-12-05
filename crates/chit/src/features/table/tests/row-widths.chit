@@ -1,0 +1,8 @@
+{-- With no widths on the table, the first row's widths are used for every row; widths on a later row are left out, with a warning. A table with no widths at all shares the leftover width equally among its auto columns. --}
+{table border=single lines=cols}
+{row 8ch|1}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{row 1|8ch}{cell}Coffee{/cell}{cell}5.50{/cell}{/row}
+{/table}
+{table border=single lines=cols}
+{row}{cell}A{/cell}{cell}B{/cell}{cell}C{/cell}{/row}
+{/table}

@@ -1,0 +1,5 @@
+{-- Arabic letters take their joined forms, lam and alef make one ligature, and a vowel mark sits on its letter. A word split by a tag still joins. --}
+مرحبا بالعالم
+لا شكرا
+مُحَمَّد
+ق{bold}هو{/bold}ة

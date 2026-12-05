@@ -1,0 +1,4 @@
+{-- The same box on a printer whose least line step is 27 dots (min_line_dots = 27): ESC 3 24 is stepped at 27, so a 3-dot gap shows between rows. --}
+@3ÚÄÄ¿
+³ok³
+ÀÄÄÙ

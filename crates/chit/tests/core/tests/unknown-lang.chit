@@ -1,0 +1,7 @@
+{-- A language with no patterns: a warning, and soft hyphens only. --}
+{wrap hyphenate lang=eng}
+Accommodation is provided at the conference centre, extraordinarily comfortable.
+{/wrap}
+{wrap hyphenate lang=fr}
+L'hébergement est assuré au centre, extra{-}ordinairement confortable.
+{/wrap}

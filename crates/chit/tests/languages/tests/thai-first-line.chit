@@ -1,0 +1,4 @@
+{-- A drawn line with nothing drawn above it, first in the printout or after a native line, grows above to fit a stacked tone mark (ที่, น้ำ); the paper feeds that much more, so the native line keeps its room. --}
+ที่นี่ น้ำ
+Native text between
+ปั้น ปี๊บ

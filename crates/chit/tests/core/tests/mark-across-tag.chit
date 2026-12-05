@@ -1,0 +1,5 @@
+{-- A mark a tag splits from its letter goes on that letter, as if the tag weren't there: `e` and U+0301 compose to a native `é`, and U+0308 is drawn over `q` in the letter's look, bold only where the letter is. --}
+Cafe{bold}́{/bold}x|
+Caféx|
+q{bold}̈x{/bold}|
+{bold}q{/bold}̈x|

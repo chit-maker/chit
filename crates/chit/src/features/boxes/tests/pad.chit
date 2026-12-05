@@ -1,0 +1,6 @@
+{-- `pad` is space inside the border, in CSS order: lines at the top and bottom, `ch` at the sides. They render as the old `across|down` forms did. --}
+{box width=20 pad=0}none{/box}
+{box width=20}default 0,1{/box}
+{box width=20 pad=0,3}across 3{/box}
+{box width=20 pad=1}across 1, down 1{/box}
+{box width=50% pad=2 border=none fill=grey25}50%, no border{/box}

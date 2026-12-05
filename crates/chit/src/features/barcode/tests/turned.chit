@@ -1,0 +1,4 @@
+{-- Turned 90 and 270 the bars are drawn 1 dot thinner (bar_shave_dots) on the edge that prints last: right turned 90, left turned 270; at width=2 there's a hint to use width=3. Upright, and turned 180, they're full width. --}
+{turn 90}{barcode AB width=2 text=none height=40}{/turn}
+{turn 270}{barcode AB width=3 text=none height=40}{/turn}
+{turn 180}{barcode AB width=2 text=none height=40}{/turn}

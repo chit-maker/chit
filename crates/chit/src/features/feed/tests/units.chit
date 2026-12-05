@@ -1,0 +1,12 @@
+{-- Feed in lines, half a line, millimetres and dots; zero feeds nothing. --}
+A
+{feed 1}
+B
+{feed 0.5}
+C
+{feed 2mm}
+D
+{feed 12dots}
+E
+{feed 0}
+F

@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/fractional-center.chit
+---
+== plan
+raster Bread & Butter (font display is an outline font)
+raster 12 Hill St (font display is an outline font)
+raster Flat white .............................................................................................................4.50 (font display is an outline font)
+raster Total .......................................................................................9.00 (font display is an outline font)
+== problems
+== bytes
+GS v 0 raster 576x177 dots, digest 992749b0

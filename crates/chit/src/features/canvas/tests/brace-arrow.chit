@@ -1,0 +1,12 @@
+{-- The infographic case: a brace under two columns, an arrow from its point down to a box, and a curved arrow from the box to a total. A paper-backed label sits over the curve. --}
+{canvas height=40mm}
+  {draw text x=18% y=8% align=center}120{/draw}
+  {draw text x=48% y=8% align=center}80{/draw}
+  {draw brace x1=6% y1=18% x2=60% y2=18% depth=4mm}
+  {draw line x1=33% y1=32% x2=33% y2=56% arrow=end stroke=3dots}
+  {draw rect x=21% y=60% w=24% h=36% corner=2mm}
+  {draw text x=33% y=78% align=center bold}200{/draw}
+  {draw path points="45%,78% 62%,78% 82%,36%" arrow=end curve}
+  {draw text x=88% y=22% align=center}TOTAL{/draw}
+  {draw text x=62% y=78% align=center bg=paper}x2{/draw}
+{/canvas}

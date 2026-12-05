@@ -1,0 +1,82 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/height-warnings.chit
+---
+== plan
+raster picture 576x2 dots (rule with a height is drawn)
+raster picture 576x4 dots (solid rule is drawn)
+raster picture 576x8 dots (wavy rule is drawn)
+raster picture 576x8 dots (rule with a height is drawn)
+raster picture 576x24 dots (rule with an icon)
+raster picture 576x30 dots (rule with an icon)
+native ────────────────────────────────────────────────
+native ************************************************
+native ────────────────────────────────────────────────
+native ------------------------------------------------
+== problems
+warning[C008 does-not-fit]: `height=0` is less than its line needs: the rule is 2 dots tall
+  --> <chit>:2:14
+  |
+2 | {rule height=0}
+  |              ^
+  help: give a height of at least 2 dots
+warning[C008 does-not-fit]: `height=2dots` is less than its line needs: the rule is 4 dots tall
+  --> <chit>:3:27
+  |
+3 | {rule stroke=4dots height=2dots}
+  |                           ^
+  help: give a height of at least 4 dots
+warning[C008 does-not-fit]: `height=4dots` is less than its line needs: the rule is 8 dots tall
+  --> <chit>:4:19
+  |
+4 | {rule wavy height=4dots}
+  |                   ^
+  help: give a height of at least 8 dots
+warning[C008 does-not-fit]: `height=2dots` is less than its line needs: the rule is 8 dots tall
+  --> <chit>:5:21
+  |
+5 | {rule double height=2dots}
+  |                     ^
+  help: give a height of at least 8 dots
+warning[C008 does-not-fit]: `height=6dots` is less than its icon needs: the rule is 24 dots tall
+  --> <chit>:6:35
+  |
+6 | {rule dashed icon=scissors height=6dots}
+  |                                   ^
+  help: give a height of at least 24 dots
+warning[C004 bad-value]: a rule's height can't be a percentage (`50%`): it takes a whole line
+  --> <chit>:8:14
+  |
+8 | {rule height=50%}
+  |              ^
+  help: give it in `mm`, `dots` or `line`s
+warning[C075 unused-option]: a rule of `char=` characters has their own look: `height=` is left out
+  --> <chit>:9:21
+  |
+9 | {rule char=* height=6dots}
+  |                     ^
+  help: remove `char=` for a drawn line with `height=`, or remove `height=`
+warning[C076 cannot-draw]: this rule needs drawing (`height=` is drawn), and raster=never forbids it: printed as a plain native rule, `height=` ignored
+  --> <chit>:11:1
+   |
+11 | {rule height=6dots}
+   | ^
+  help: allow drawing here (`raster=auto`), or use a rule the printer has: `{rule}` or `{rule double}`
+warning[C076 cannot-draw]: this rule needs drawing (the printer has no dashed line), and raster=never forbids it: printed as `-` characters, `height=` ignored
+  --> <chit>:12:1
+   |
+12 | {rule dashed height=6dots}
+   | ^
+  help: allow drawing here (`raster=auto`), or use a rule the printer has: `{rule}` or `{rule double}`
+== bytes
+GS v 0 raster 576x76 dots, digest fd0a29d4
+ESC 3 30 (line spacing)
+"────────────────────────────────────────────────"
+LF
+"************************************************"
+LF
+"────────────────────────────────────────────────"
+LF
+"------------------------------------------------"
+LF
+ESC 2 (default line spacing)

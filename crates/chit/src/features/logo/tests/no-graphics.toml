@@ -1,0 +1,8 @@
+# A printer without GS ( L: its logos have numbered keys, kept with FS q.
+name = "logos"
+lacks = ["GS ( L"]
+
+[logos]
+A1 = "../logos/shop.png"
+B2 = { file = "../logos/stamp.png", dither = "floyd", width = "20mm" }
+1  = "../logos/shop.png"

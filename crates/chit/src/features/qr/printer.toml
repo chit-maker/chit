@@ -1,0 +1,4 @@
+# The QR code tests' printer: one that makes QR codes itself, so the tests
+# show the bytes it gets. Without this, chit draws them (`native_qr`).
+name = "qr"
+native_qr = true

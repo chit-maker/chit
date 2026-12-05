@@ -1,0 +1,11 @@
+{-- Braces across, up and down, and diagonal, with the point on each side; the brace is the same whichever end is written first. --}
+{canvas height=44mm}
+  {draw brace x1=2 y1=4 x2=34 y2=4}
+  {draw brace x1=2 y1=18 x2=34 y2=18 side=up depth=4mm stroke=3dots}
+  {draw brace x1=34 y1=24 x2=2 y2=24}
+  {draw brace x1=40 y1=2 x2=40 y2=40}
+  {draw brace x1=48 y1=2 x2=48 y2=40 side=left}
+  {draw brace x1=54 y1=40 x2=70 y2=4}
+  {draw brace x1=54 y1=40 x2=70 y2=4 side=up style=dotted}
+  {draw brace x1=2 y1=34 x2=34 y2=34 depth=2mm style=thick}
+{/canvas}

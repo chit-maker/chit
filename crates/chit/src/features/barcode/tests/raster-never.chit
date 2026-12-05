@@ -1,0 +1,6 @@
+{-- On a printer without native barcodes, raster=never leaves the barcode out, with a warning. --}
+{raster=never}
+Before
+{barcode CHIT-42}
+After
+{/raster}

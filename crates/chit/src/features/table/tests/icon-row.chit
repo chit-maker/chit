@@ -1,0 +1,6 @@
+{-- An icon in a bordered table: only the line with the icon is raster; the border, lines and other rows stay native and line up with it. --}
+{table 1|auto border=single lines=all}
+{row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+{row}{cell}{icon tick} Flat white{/cell}{cell}5.50{/cell}{/row}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}

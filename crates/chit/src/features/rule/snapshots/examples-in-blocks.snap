@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/examples/in-blocks.chit
+---
+== plan
+raster ┌─ Order ────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Flat white x2              │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ────────────────────────── │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Paid by card               │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native ────────────────────────
+native ------------
+== problems
+== bytes
+GS v 0 raster 360x120 dots, digest 8cd05d9c
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+"────────────────────────"
+LF
+ESC a 2 (align)
+"------------"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

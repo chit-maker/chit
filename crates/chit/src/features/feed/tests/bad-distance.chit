@@ -1,0 +1,6 @@
+{-- A feed in `%` is an error (a percentage of nothing), and a negative one a warning; neither feeds. --}
+A
+{feed 50%}
+B
+{feed -1}
+C

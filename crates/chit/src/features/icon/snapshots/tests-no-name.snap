@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/no-name.chit
+---
+== plan
+native Before  after
+== problems
+error[C006 missing-required]: `icon` needs a name: `{icon tick}`
+  --> <chit>:2:8
+  |
+2 | Before {icon} after
+  |        ^
+== bytes
+ESC 3 30 (line spacing)
+"Before  after"
+LF
+ESC 2 (default line spacing)

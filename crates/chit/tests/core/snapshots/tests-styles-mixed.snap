@@ -1,0 +1,26 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/styles-mixed.chit
+---
+== plan
+native Under bold under plain
+raster Bold bold italic struck (italic)
+native Plain text again
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC - 1 (underline)
+GS B 1 (inverse)
+"Under "
+ESC E 1 (bold)
+"bold"
+ESC E 0 (bold)
+" under"
+ESC - 0 (underline)
+GS B 0 (inverse)
+" plain"
+LF
+GS v 0 raster 280x30 dots, digest bf54897e
+"Plain text again"
+LF
+ESC 2 (default line spacing)

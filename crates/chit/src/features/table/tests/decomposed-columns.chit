@@ -1,0 +1,7 @@
+{-- An auto column sizes around decomposed accents and emoji sequences as their letter or one emoji, so the columns line up. --}
+{table auto|auto border=single}
+{row}{cell}Café{/cell}{cell}1{/cell}{/row}
+{row}{cell}Café{/cell}{cell}2{/cell}{/row}
+{row}{cell}q̈x{/cell}{cell}3{/cell}{/row}
+{row}{cell}👨‍👩‍👧🇯🇵{/cell}{cell}4{/cell}{/row}
+{/table}

@@ -1,0 +1,41 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/placed.chit
+---
+== plan
+raster picture 88x297 dots (a turned block is drawn)
+raster picture 88x363 dots (a turned block is drawn)
+raster picture 88x363 dots (a turned block is drawn)
+raster picture 88x363 dots (a turned block is drawn)
+native ────────────────────────────────────────────────
+raster picture 88x297 dots (a turned block is drawn)
+raster picture 88x363 dots (a turned block is drawn)
+raster picture 88x363 dots (a turned block is drawn)
+native ────────────────────────────────────────────────
+raster picture 198x68 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+raster picture 242x68 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+raster picture 242x68 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+native ────────────────────────────────────────────────
+raster picture 60x120 dots (a turned block is drawn)
+raster picture 60x144 dots (a turned block is drawn)
+raster picture 60x120 dots (a turned block is drawn)
+raster picture 264x60 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+raster picture 120x60 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+== problems
+== bytes
+GS v 0 raster 576x1024 dots, digest 63b0c1e6
+GS v 0 raster 576x362 dots, digest c279ce02
+ESC 3 30 (line spacing)
+"────────────────────────────────────────────────"
+LF
+GS v 0 raster 576x1023 dots, digest 57ced41e
+"────────────────────────────────────────────────"
+LF
+ESC a 1 (align)
+GS v 0 raster 544x204 dots, digest d47ef25f
+"────────────────────────────────────────────────"
+LF
+ESC a 2 (align)
+GS v 0 raster 560x504 dots, digest 6ffe0994
+ESC a 0 (align)
+ESC 2 (default line spacing)

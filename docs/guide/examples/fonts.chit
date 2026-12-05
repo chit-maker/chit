@@ -1,0 +1,5 @@
+{font=mono}mono: the printer's Font A{/font}
+{font=mono-small}mono-small: its Font B, the same as {lb}small}{/font}
+{font=spleen}spleen: a thinner font, drawn by chit{/font}
+{font=display}{size=2x}Corner Cafe{/size}{/font}
+{font=display}{size=1.5x}{bold}An outline font, at 1.5x and bold{/bold}{/size}{/font}

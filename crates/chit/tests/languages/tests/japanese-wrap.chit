@@ -1,0 +1,8 @@
+{-- Japanese, drawn in the outline font, wrapped in a narrow box: no spaces, so a line may break between most characters, but 。、」）？ and small kana and ー belong to what comes before, and 「（ to what comes after. The same text as the double-byte `japanese-wrap`, which the printer prints in its own characters. --}
+{box width=20}
+{wrap}
+ありがとうございました。またのごらいてんを、おまちしております。「りょうしゅうしょ」は、こちらです（ぜいこみ）。ポイントカードはおもちですか？コーヒー、ショートケーキ…
+
+東京駅前店　合計　1,200円（税込）　注文番号 1234
+{/wrap}
+{/box}

@@ -1,0 +1,2 @@
+# A printer without NV graphics or page mode, as some are.
+lacks = ["GS ( L", "page mode"]

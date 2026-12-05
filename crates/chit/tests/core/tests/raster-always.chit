@@ -1,0 +1,5 @@
+{-- `raster=always` draws plain text as a picture, line by line; `raster=auto` (the start) prints it as text again. --}
+{raster=always}
+Drawn line
+{raster=auto}
+Text line

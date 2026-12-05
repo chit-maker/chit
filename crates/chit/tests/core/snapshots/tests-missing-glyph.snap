@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/missing-glyph.chit
+---
+== plan
+raster 寿司 (`寿` isn't in any code page this printer has)
+raster Again: 寿 (`寿` isn't in any code page this printer has)
+== problems
+warning[C007 missing-glyph]: no font has `寿` (U+5BFF): it prints as a box
+  --> <chit>:2:7
+  |
+2 | {huge}寿司{/huge}
+  |       ^
+  help: name a font that has it in the printer settings' `[fonts]` and list it in `fallback`
+warning[C007 missing-glyph]: no font has `司` (U+53F8): it prints as a box
+  --> <chit>:2:8
+  |
+2 | {huge}寿司{/huge}
+  |        ^
+  help: name a font that has it in the printer settings' `[fonts]` and list it in `fallback`
+== bytes
+GS v 0 raster 96x120 dots, digest dee90399

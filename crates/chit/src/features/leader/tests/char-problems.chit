@@ -1,0 +1,4 @@
+{-- A pattern in `char=` repeats, as a rule's does; an empty `char=` prints the usual dots with a warning; a character no font has prints as boxes with a warning. --}
+B{leader char=ab}2
+C{leader char=}3
+E{leader char=★}5

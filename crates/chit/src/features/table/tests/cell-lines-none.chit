@@ -1,0 +1,11 @@
+{-- `lines=none` on a cell takes all its edges away in a table with every line; `lines=all` puts them all back on one cell of a table with none. --}
+{table 1|1|1 border=single lines=all}
+  {row}{cell}a{/cell}{cell}b{/cell}{cell}c{/cell}{/row}
+  {row}{cell}d{/cell}{cell lines=none}none{/cell}{cell}f{/cell}{/row}
+  {row}{cell}g{/cell}{cell}h{/cell}{cell}i{/cell}{/row}
+{/table}
+{table 1|1|1}
+  {row}{cell}a{/cell}{cell}b{/cell}{cell}c{/cell}{/row}
+  {row}{cell}d{/cell}{cell lines=all}all{/cell}{cell}f{/cell}{/row}
+  {row}{cell}g{/cell}{cell}h{/cell}{cell}i{/cell}{/row}
+{/table}

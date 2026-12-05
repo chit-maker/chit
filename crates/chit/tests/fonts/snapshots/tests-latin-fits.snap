@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/latin-fits.chit
+---
+== plan
+raster Crème brûlée, Éclair (font display is an outline font)
+raster Façade, jelly, quaygrip (font display is an outline font)
+raster Quay Gypsy (font display is an outline font)
+== problems
+== bytes
+GS v 0 raster 240x120 dots, digest 504a0551

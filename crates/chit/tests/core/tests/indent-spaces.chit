@@ -1,0 +1,8 @@
+{-- `indent=keep` prints leading spaces (they're stripped by default); `spaces=collapse` turns runs of spaces inside a line into one (they're kept by default). --}
+    Stripped indent
+{indent=keep}
+    Kept indent
+{indent=strip}
+Kept    runs    of    spaces
+{spaces=collapse}
+Collapsed    runs    of    spaces

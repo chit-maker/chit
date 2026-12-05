@@ -1,0 +1,4 @@
+{-- A title too long for a box of fixed width is cut to fit, with a warning; it keeps a line and a space at each side. --}
+{box width=16 title="A title much too long for this"}x{/box}
+{box width=16 title="Also too long here" title-ends=bracket}x{/box}
+{box width=16 title="Just fits"}x{/box}

@@ -1,0 +1,6 @@
+{-- With raster=never a table can't be drawn, so a `40mm` column is rounded down to 26ch (312 dots), with a warning. --}
+{raster=never}
+{table 40mm|1 border=single lines=cols}
+{row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+{/table}
+{/raster}

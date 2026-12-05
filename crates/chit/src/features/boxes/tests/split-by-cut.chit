@@ -1,0 +1,8 @@
+{-- A cut splits a box: each part is a whole box, the title only on the first. --}
+{box title=Orders}
+Table 4: flat white
+{cut}
+Table 7: banana bread
+{cut partial}
+Table 9: chai
+{/box}

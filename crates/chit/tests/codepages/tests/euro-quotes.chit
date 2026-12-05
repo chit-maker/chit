@@ -1,0 +1,2 @@
+{-- € and typographic marks aren't in CP437: the line prints natively from CP1252 --}
+Total €12.50 “thanks” – see you — ™ © ®

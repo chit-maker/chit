@@ -1,0 +1,26 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/spacing-times.chit
+---
+== plan
+native Receipt (lines 45 dots apart)
+native $12.40 (lines 90 dots apart)
+native Paid by card (lines 45 dots apart)
+native Natural again
+== problems
+== bytes
+ESC 3 45 (line spacing)
+"Receipt"
+LF
+ESC 3 90 (line spacing)
+GS ! 0x11 (size 2x2)
+"$12.40"
+LF
+ESC 3 45 (line spacing)
+GS ! 0x00 (size 1x1)
+"Paid by card"
+LF
+ESC 3 30 (line spacing)
+"Natural again"
+LF
+ESC 2 (default line spacing)

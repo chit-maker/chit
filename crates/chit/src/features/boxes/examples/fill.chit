@@ -1,0 +1,4 @@
+{table 1|1|1|1}
+{row}{cell}{box fill=dots}dots{/box}{/cell}{cell}{box fill=hatch}hatch{/box}{/cell}{cell}{box fill=crosshatch}cross{/box}{/cell}{cell}{box fill=grey25}grey25{/box}{/cell}{/row}
+{row}{cell}{box fill=grey50}grey50{/box}{/cell}{cell}{box fill=grey75}grey75{/box}{/cell}{cell}{box fill=black}black{/box}{/cell}{cell}{box border=none fill=grey25 corners=rounded}none{/box}{/cell}{/row}
+{/table}

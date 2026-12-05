@@ -1,0 +1,26 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/examples/icon.chit
+---
+== plan
+native Ticket 042
+native Admit one · Saturday 8pm
+raster picture 576x30 dots (rule with an icon)
+native Stub: Ticket 042
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"Ticket 042"
+LF
+ESC E 0 (bold)
+"Admit one · Saturday 8pm"
+LF
+ESC a 0 (align)
+GS v 0 raster 576x30 dots, digest 463e8bad
+ESC a 1 (align)
+"Stub: Ticket 042"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

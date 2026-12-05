@@ -1,0 +1,3 @@
+{-- A native box can only move in whole lines, so `valign=middle` leaves it as written: the two boxes print the same bytes, the padding lines above the text and none below. --}
+{box width=20 pad=2,1,0 valign=middle}Native{/box}
+{box width=20 pad=2,1,0}Native{/box}

@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/examples/glance.chit
+---
+== plan
+raster picture 576x210 dots (box with a layer)
+== problems
+== bytes
+GS v 0 raster 576x210 dots, digest 675db3a5

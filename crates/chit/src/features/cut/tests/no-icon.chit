@@ -1,0 +1,3 @@
+{-- A cut puts nothing on the line for an icon to come before, so `icon=` is an unknown option, and the cut is still sent. --}
+Thank you
+{cut icon=star}

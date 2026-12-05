@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/examples/include-and-import.chit
+---
+== plan
+native CORNER CAFE
+native 12 High Street, Darwin
+native Thanks for visiting
+native Hello
+raster ╭─ Imported with as=hs ────────────────────────╮ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ The card macro, used as hs.card.             │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ╰──────────────────────────────────────────────╯ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"CORNER CAFE"
+LF
+ESC E 0 (bold)
+"12 High Street, Darwin"
+LF
+"Thanks for visiting"
+LF
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"Hello"
+LF
+ESC a 0 (align)
+GS v 0 raster 576x72 dots, digest 810e5206
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+ESC 2 (default line spacing)

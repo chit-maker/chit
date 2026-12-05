@@ -1,0 +1,6 @@
+{-- An option a shape doesn't read warns that it does nothing there, and the shape is drawn as without it: a circle has no corners, a line no `x` or fill, text no stroke (nor a bare-stroke warning). --}
+{canvas height=10mm}
+{draw circle x=5mm y=5mm r=4mm corner=2mm}
+{draw line x=3mm x1=12mm y1=5mm x2=30mm y2=5mm fill=black}
+{draw text x=34mm y=5mm text=Hi stroke=1/}
+{/canvas}

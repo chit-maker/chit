@@ -1,0 +1,40 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/pad.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │Flat white                                5.50│
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ Flat white                              5.50 │
+native └──────────────────────────────────────────────┘
+native ┌─────────────────────────────────────┬────────┐
+native │  Flat white                         │  5.50  │
+native └─────────────────────────────────────┴────────┘
+native No lines: pad doesn't apply                 5.50
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│Flat white                                5.50│"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Flat white                              5.50 │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌─────────────────────────────────────┬────────┐"
+LF
+"│  Flat white                         │  5.50  │"
+LF
+"└─────────────────────────────────────┴────────┘"
+LF
+ESC 3 30 (line spacing)
+"No lines: pad doesn't apply                 5.50"
+LF
+ESC 2 (default line spacing)

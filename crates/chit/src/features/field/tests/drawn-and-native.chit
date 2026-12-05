@@ -1,0 +1,6 @@
+{-- A field's line is drawn; native lines either side of it print as usual, and a mono line drawn beside the field keeps its baseline. --}
+Native line
+Name: {field} {underline}under{/underline}
+Native line
+{size=1x2}Tall{/size} {field}
+Native line

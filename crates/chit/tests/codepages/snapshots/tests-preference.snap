@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/codepages/tests/preference.chit
+---
+== plan
+native café
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC t 2 (code page cp850)
+"café"
+LF
+ESC t 0 (code page, not in the settings)
+ESC 2 (default line spacing)

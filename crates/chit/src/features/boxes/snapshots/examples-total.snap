@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/examples/total.chit
+---
+== plan
+raster picture 240x96 dots (box containing tall text)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 240x96 dots, digest 4203feb0
+ESC a 0 (align)

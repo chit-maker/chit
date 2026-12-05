@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/now/examples/tz.chit
+---
+== plan
+native Here                                 19:05 +0930
+native Sydney                                20:35 AEDT
+native Kolkata                                15:05 IST
+native London                                 09:35 GMT
+native New York                           Mon 04:35 EST
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Here                                 19:05 +0930"
+LF
+"Sydney                                20:35 AEDT"
+LF
+"Kolkata                                15:05 IST"
+LF
+"London                                 09:35 GMT"
+LF
+"New York                           Mon 04:35 EST"
+LF
+ESC 2 (default line spacing)

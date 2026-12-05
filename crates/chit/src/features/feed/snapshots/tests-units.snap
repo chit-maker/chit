@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/tests/units.chit
+---
+== plan
+native A
+native feed 30 dots
+native B
+native feed 15 dots
+native C
+native feed 16 dots
+native D
+native feed 12 dots
+native E
+native feed 0 dots
+native F
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"A"
+LF
+ESC J 30 (feed dots)
+"B"
+LF
+ESC J 15 (feed dots)
+"C"
+LF
+ESC J 16 (feed dots)
+"D"
+LF
+ESC J 12 (feed dots)
+"E"
+LF
+"F"
+LF
+ESC 2 (default line spacing)

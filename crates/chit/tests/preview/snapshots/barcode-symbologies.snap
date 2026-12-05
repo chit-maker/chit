@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/barcode-symbologies.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+GS h 48 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 66 "01234500006" (barcode)
+GS k 66 "123456" (barcode)
+GS k 1 "01234565" (barcode)
+GS k 71 "A12345B" (barcode)
+GS k 72 "CODE93" (barcode)
+GS k 72 "Code93!" (barcode)
+GS k 69 "ABC-123" (barcode)
+GS k 70 "12345678" (barcode)

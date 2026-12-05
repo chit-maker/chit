@@ -1,0 +1,7 @@
+{-- Fractional sizes in an outline font: `2.4x` sits between `2x` and `3x` in width and height, `2.5x3` stretches 2.5 wide and 3 tall, and each line is that many lines tall, so nothing reaches into the next. --}
+{font=display}
+{size=2x}Corner Cafe{/size}
+{size=2.4x}Corner Cafe{/size}
+{size=3x}Corner Cafe{/size}
+{size=2.5x3}Cafe{/size}
+next line

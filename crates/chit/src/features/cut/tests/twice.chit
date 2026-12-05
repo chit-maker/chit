@@ -1,0 +1,5 @@
+{-- A cut before anything has printed, and a cut straight after another, are each sent as written, with a warning. --}
+{cut}
+Only receipt
+{cut}
+{cut}

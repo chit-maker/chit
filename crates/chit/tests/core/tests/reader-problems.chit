@@ -1,0 +1,5 @@
+{-- Problems the reader finds: an empty tag, a bad parameter name, a tag with no closing brace (it prints as text). The lines after each still print. --}
+One {} two
+Three {$a b} four
+Six {bold seven
+Eight

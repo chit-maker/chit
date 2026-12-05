@@ -1,0 +1,6 @@
+# The repo's Thai font (see fonts/README.md), whose tone marks stack.
+name = "thai"
+
+[fonts]
+thai = "../../../../../../fonts/NotoSansThai-Bold-subset.ttf"
+fallback = ["thai"]

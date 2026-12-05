@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/emoji-sequence-missing.chit
+---
+== plan
+raster ▣| (emoji `🍔` is always drawn)
+== problems
+warning[C007 missing-glyph]: the emoji font has no picture for the sequence `🍔‍🍟` (U+1F354 U+200D U+1F35F): only its first emoji prints
+  --> <chit>:2:1
+  |
+2 | 🍔‍🍟|
+  | ^
+  help: check the sequence is a standard emoji (unicode.org/emoji/charts), or write the emoji separately
+== bytes
+GS v 0 raster 32x30 dots, digest eb6cf86a

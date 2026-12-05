@@ -1,0 +1,3 @@
+{-- A printer that lacks user-defined characters (`lacks = ["ESC &"]`):
+    a line with an icon is drawn as a raster image, as `explain` says. --}
+{icon star} Muffin of the day{leader}5.00

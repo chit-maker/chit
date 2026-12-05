@@ -1,0 +1,3 @@
+{-- Wider than the paper: sent as it is (the printer cuts it off), and shrunk where it's drawn. --}
+{logo W1}
+{box}{logo W1}{/box}

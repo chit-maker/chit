@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/percent-in-a-box.chit
+---
+== plan
+raster picture 360x102 dots (box containing a picture)
+== problems
+== bytes
+GS v 0 raster 360x102 dots, digest 9dbb91fd

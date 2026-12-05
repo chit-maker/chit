@@ -1,0 +1,6 @@
+{-- As `moves.chit`, on a printer that lacks `ESC $`: the leader line stays native and stops short of the right edge, as the printer leaves it, and a line with a gap spaces can't make is drawn. --}
+牛肉定食{leader}12.50
+{box}
+{right}大米{/right}
+茶{leader}3.00
+{/box}

@@ -1,0 +1,35 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/raw/tests/no-icon.chit
+---
+== plan
+native Before
+native raw 2 bytes (not understood by chit)
+native After
+== problems
+hint[C023 raw-effects]: chit doesn't track what raw bytes do; settings they change may affect what follows
+  --> <chit>:3:1
+  |
+3 | {raw 1b40 icon=star}
+  | ^
+error[C005 unknown-option]: `raw` has no option `icon`
+  --> <chit>:3:11
+  |
+3 | {raw 1b40 icon=star}
+  |           ^
+  help: options: bytes
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+ESC @ (reset)
+ESC 3 30 (line spacing)
+ESC a 0 (align)
+ESC E 0 (bold)
+ESC - 0 (underline)
+GS B 0 (inverse)
+ESC M 0 (font)
+GS ! 0x00 (size 1x1)
+"After"
+LF
+ESC 2 (default line spacing)

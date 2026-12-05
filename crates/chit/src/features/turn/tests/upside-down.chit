@@ -1,0 +1,18 @@
+{-- A turn of 180 prints in upside-down mode (`ESC {`): its lines last first, each turned by the printer and aligned so it lands where the picture would put it, by the alignment inside (left, centre, right) and outside (none, centre, right). Its italic line is drawn and turned by chit; its barcode and QR code are drawn turned. The second turn, centred, follows the first in the same stretch of upside-down mode. --}
+Before
+{turn 180}
+{big}ADMIT ONE{/big}
+Seat 14, row F
+{center}centred{/center}
+{right}right{/right}
+{italic}drawn, italic{/italic}
+{feed 1}
+{barcode 12345 width=2 height=40}
+{qr chit}
+{/turn}
+{center}{turn 180}
+Table 4
+{right}Flat white{/right}
+{/turn}{/center}
+{right}{turn 180}Right{/turn}{/right}
+After

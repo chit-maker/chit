@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/tests/bad-distance.chit
+---
+== plan
+native A
+native B
+native C
+== problems
+error[C004 bad-value]: `50%` isn't a distance down: a feed has nothing to be a percentage of
+  --> <chit>:3:7
+  |
+3 | {feed 50%}
+  |       ^
+  help: use lines (`{feed 2}`), `mm` or `dots`
+warning[C004 bad-value]: `-1` would feed backwards: nothing is fed
+  --> <chit>:5:7
+  |
+5 | {feed -1}
+  |       ^
+  help: the paper only goes forward: use a positive distance
+== bytes
+ESC 3 30 (line spacing)
+"A"
+LF
+"B"
+LF
+"C"
+LF
+ESC 2 (default line spacing)

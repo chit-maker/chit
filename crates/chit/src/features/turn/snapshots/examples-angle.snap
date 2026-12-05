@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/examples/angle.chit
+---
+== plan
+raster picture 60x228 dots (a turned block is drawn)
+raster picture 228x60 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+raster picture 60x228 dots (a turned block is drawn)
+== problems
+== bytes
+GS v 0 raster 232x516 dots, digest 54cb10df

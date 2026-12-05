@@ -1,0 +1,11 @@
+{-- A rule with a height in a box and in a table cell fills its width and takes only its height. --}
+{box width=30 title=Order}
+Flat white x2
+{rule height=6dots}
+Paid by card
+{/box}
+{table 12ch|1 border=single lines=cols}
+{row}{cell}Item{/cell}{cell}Notes{/cell}{/row}
+{row}{cell}{rule height=6dots}{/cell}{cell}{rule dashed height=6dots}{/cell}{/row}
+{row}{cell}Tea{/cell}{cell}Green, loose leaf{/cell}{/row}
+{/table}

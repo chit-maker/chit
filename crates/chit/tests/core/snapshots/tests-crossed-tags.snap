@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/crossed-tags.chit
+---
+== plan
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Tea                    4.00                  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native After
+== problems
+error[C002 unclosed-tag]: `table` is not closed before `{/box}`
+  --> <chit>:3:1
+  |
+3 | {table 1|1}
+  | ^
+  note: `{/box}` is here (line 5, column 1)
+  help: add `{/table}`
+== bytes
+GS v 0 raster 576x72 dots, digest ea7e09a0
+ESC 3 30 (line spacing)
+"After"
+LF
+ESC 2 (default line spacing)

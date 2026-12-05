@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/macro-recursion.chit
+---
+== plan
+== problems
+error[C070 nested-too-deep]: blocks, macros and includes are nested over 256 deep here: nothing is printed
+  --> <chit>:2:13
+  |
+2 | {def again}x{again/}{/def}
+  |             ^
+  help: is a block never closed, or does a macro use itself?
+== bytes

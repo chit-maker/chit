@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/emoji-sequences.chit
+---
+== plan
+raster ▣| (emoji `😀` is always drawn)
+raster ▣| (emoji `👨‍👩‍👧` is always drawn)
+raster ▣| (emoji `🇯🇵` is always drawn)
+raster ▣| (emoji `1️⃣` is always drawn)
+raster ▣| (emoji `🏴󠁧󠁢󠁥󠁮󠁧󠁿` is always drawn)
+raster ▣| (emoji `👩🏽‍💻` is always drawn)
+native xx|
+== problems
+== bytes
+GS v 0 raster 32x180 dots, digest 413a8e7c
+ESC 3 30 (line spacing)
+"xx|"
+LF
+ESC 2 (default line spacing)

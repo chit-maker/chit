@@ -1,0 +1,4 @@
+{-- An auto column holding a cell turned 270°: it is as wide as the turned picture (one line of text tall, 30 dots, so 3ch), not as long as the text (8ch). The table is 192 dots wide: 36 for the strip, 12 + 12 + 12 for the padding and line between, 120 for "Next to it". --}
+{table auto|auto lines=cols}
+{row}{cell rotate=270}SIDEWAYS{/cell}{cell}Next to it{/cell}{/row}
+{/table}

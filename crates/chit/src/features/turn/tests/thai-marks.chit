@@ -1,0 +1,3 @@
+{-- Turned text grows to fit a tone mark stacked over a vowel (น้ำ, ที่) as a line does, so the mark is whole on its side and upside down. --}
+{turn 90}น้ำที่นี่{/turn}
+{turn 180}ขอบคุณที่ใช้บริการ{/turn}

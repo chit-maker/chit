@@ -1,0 +1,39 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/raw/tests/safe.chit
+---
+== plan
+native Order 42
+native Thank you
+== problems
+error[C024 raw-disabled]: raw bytes are turned off by the caller: nothing sent
+  --> <chit>:2:9
+  |
+2 | Order 42{beep}
+  |         ^
+  help: `{raw}`, `{drawer}`, `{beep}` and `{status}` send them; allow them with `--raw` (`raw=True` in Python)
+error[C024 raw-disabled]: raw bytes are turned off by the caller: nothing sent
+  --> <chit>:3:1
+  |
+3 | {raw 1b 42 02 01}
+  | ^
+  help: `{raw}`, `{drawer}`, `{beep}` and `{status}` send them; allow them with `--raw` (`raw=True` in Python)
+error[C024 raw-disabled]: raw bytes are turned off by the caller: nothing sent
+  --> <chit>:4:1
+  |
+4 | {drawer}
+  | ^
+  help: `{raw}`, `{drawer}`, `{beep}` and `{status}` send them; allow them with `--raw` (`raw=True` in Python)
+error[C024 raw-disabled]: raw bytes are turned off by the caller: nothing sent
+  --> <chit>:5:1
+  |
+5 | {status}
+  | ^
+  help: `{raw}`, `{drawer}`, `{beep}` and `{status}` send them; allow them with `--raw` (`raw=True` in Python)
+== bytes
+ESC 3 30 (line spacing)
+"Order 42"
+LF
+"Thank you"
+LF
+ESC 2 (default line spacing)

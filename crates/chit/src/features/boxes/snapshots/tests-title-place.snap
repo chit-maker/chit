@@ -1,0 +1,63 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/title-place.chit
+---
+== plan
+native ┌─ Left ─────────────────────┐
+native │ x                          │
+native └────────────────────────────┘
+native ┌────────── Centre ──────────┐
+native │ x                          │
+native └────────────────────────────┘
+native ┌──────────────────── Right ─┐
+native │ x                          │
+native └────────────────────────────┘
+native ┌─/ Slash /──────────────────┐
+native │ x                          │
+native └────────────────────────────┘
+native ┌─────────< Angle >──────────┐
+native │ x                          │
+native └────────────────────────────┘
+native ┌─────────────────( Quoted )─┐
+native │ x                          │
+native └────────────────────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌─ Left ─────────────────────┐"
+LF
+"│ x                          │"
+LF
+"└────────────────────────────┘"
+LF
+"┌────────── Centre ──────────┐"
+LF
+"│ x                          │"
+LF
+"└────────────────────────────┘"
+LF
+"┌──────────────────── Right ─┐"
+LF
+"│ x                          │"
+LF
+"└────────────────────────────┘"
+LF
+"┌─/ Slash /──────────────────┐"
+LF
+"│ x                          │"
+LF
+"└────────────────────────────┘"
+LF
+"┌─────────< Angle >──────────┐"
+LF
+"│ x                          │"
+LF
+"└────────────────────────────┘"
+LF
+"┌─────────────────( Quoted )─┐"
+LF
+"│ x                          │"
+LF
+"└────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

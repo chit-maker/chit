@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/raster-never.chit
+---
+== plan
+native Done ▣ (degraded: icon: the printer lacks ESC &)
+native To do ▣ (degraded: icon: the printer lacks ESC &)
+== problems
+warning[C076 cannot-draw]: line "Done ▣" needs drawing (icon: the printer lacks ESC &), and raster=never forbids it: printed as near as native allows
+  --> <chit>:3:1
+  |
+3 | Done {icon tick}
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+warning[C076 cannot-draw]: line "To do ▣" needs drawing (icon: the printer lacks ESC &), and raster=never forbids it: printed as near as native allows
+  --> <chit>:4:1
+  |
+4 | To do {icon checkbox}
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+== bytes
+ESC 3 30 (line spacing)
+"Done ■"
+LF
+"To do ■"
+LF
+ESC 2 (default line spacing)

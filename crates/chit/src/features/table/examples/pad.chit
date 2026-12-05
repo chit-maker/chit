@@ -1,0 +1,15 @@
+{table 1|auto border=single lines=cols}
+{row}{cell}pad=0,1 (default){/cell}{cell}4.50{/cell}{/row}
+{/table}
+{table 1|auto border=single lines=cols pad=0}
+{row}{cell}pad=0{/cell}{cell}4.50{/cell}{/row}
+{/table}
+{table 1|auto border=single lines=cols pad=1,2}
+{row}{cell}pad=1,2{/cell}{cell}4.50{/cell}{/row}
+{/table}
+{table 1|auto border=single lines=cols pad=0,3|0}
+{row}{cell}pad=0,3|0{/cell}{cell}4.50{/cell}{/row}
+{/table}
+{table 1|auto pad=0,3}
+{row}{cell}pad=0,3, no lines{/cell}{cell}4.50{/cell}{/row}
+{/table}

@@ -1,0 +1,2 @@
+{-- A sequence the emoji font has no picture for (hamburger ZWJ fries) prints its first emoji, with a warning naming the sequence. --}
+🍔‍🍟|

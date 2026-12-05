@@ -1,0 +1,9 @@
+# The repo's Thai and Devanagari fonts (see fonts/README.md), on a printer
+# whose lines are 24 dots apart, so a deep tail reaches below the line.
+name = "tails"
+line_pitch_dots = 24
+
+[fonts]
+thai = "../../../../../fonts/NotoSansThai-Bold-subset.ttf"
+devanagari = "../../../../../fonts/NotoSansDevanagari-Bold-subset.ttf"
+fallback = ["thai", "devanagari"]

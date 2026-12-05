@@ -1,0 +1,56 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/pad-units.chit
+---
+== plan
+native ┌──────────────────────┐
+native │                      │
+native │  lines and ch        │
+native │                      │
+native └──────────────────────┘
+native ┌──────────────────────┐
+native │  24 dots: 2ch        │
+native └──────────────────────┘
+native ┌──────────────────────┐
+native │                      │
+native │ 2mm: rounded         │
+native │                      │
+native └──────────────────────┘
+raster picture 288x96 dots (box with a fill)
+== problems
+warning[C082 inexact]: `2mm` is rounded to 1 line: padding at the top and bottom is whole lines
+  --> <chit>:4:19
+  |
+4 | {box width=24 pad=2mm,1}2mm: rounded{/box}
+  |                   ^
+  help: write `1` to say so
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────┐"
+LF
+"│                      │"
+LF
+"│  lines and ch        │"
+LF
+"│                      │"
+LF
+"└──────────────────────┘"
+LF
+"┌──────────────────────┐"
+LF
+"│  24 dots: 2ch        │"
+LF
+"└──────────────────────┘"
+LF
+"┌──────────────────────┐"
+LF
+"│                      │"
+LF
+"│ 2mm: rounded         │"
+LF
+"│                      │"
+LF
+"└──────────────────────┘"
+LF
+GS v 0 raster 288x96 dots, digest 4435aadd
+ESC 2 (default line spacing)

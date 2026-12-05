@@ -1,0 +1,6 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/valign-middle.chit
+extension: png
+snapshot_kind: binary
+---

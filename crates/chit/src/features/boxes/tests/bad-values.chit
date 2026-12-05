@@ -1,0 +1,4 @@
+{-- A `pad` or `title-ends` that isn't one is an error at the value, and so is a `width` that isn't a length; the defaults are used. --}
+{box width=wide}Wide{/box}
+{box pad=lots}Pad{/box}
+{box width=20 title=Ends title-ends=stars}Ends{/box}

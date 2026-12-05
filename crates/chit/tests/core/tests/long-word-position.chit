@@ -1,0 +1,14 @@
+{-- The hint for a word broken between letters points at the word where it was written: after tags on its line, on a later line of a paragraph, in a table cell, after an escaped opener, in a `{def}`'s body and in what's given to it, and in an included file. --}
+{wrap}
+{box width=20}Words like {bold}supercalifragilistic{/bold} and
+more antidisestablishment, all one paragraph.{/box}
+{table 30ch|1}
+  {row}{cell}Room{/cell}{cell}Some Accommodationarrangements{/cell}{/row}
+{/table}
+{box width=20}a \{b} Pneumonoultramicroscopic{/box}
+{def card title &body}
+  {box title=$title width=20}{$body} and Floccinaucinihilipilification{/box}
+{/def}
+{card title=Course}A Theologicallyspeakingonly{/card}
+{include parts/long-word.chit}
+{/wrap}

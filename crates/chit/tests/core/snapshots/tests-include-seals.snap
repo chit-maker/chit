@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/include-seals.chit
+---
+== plan
+native Bold in the part
+native Plain after
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"Bold in the part"
+LF
+ESC a 0 (align)
+ESC E 0 (bold)
+"Plain after"
+LF
+ESC 2 (default line spacing)

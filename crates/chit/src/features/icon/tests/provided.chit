@@ -1,0 +1,6 @@
+{-- `icon=` comes from the icon feature, on tags without an `icon` option of their own. --}
+Printed {now icon=clock}
+{box icon=tick}
+Paid in full
+{/box}
+{rule dashed icon=scissors}

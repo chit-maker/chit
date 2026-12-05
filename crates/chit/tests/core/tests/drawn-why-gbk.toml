@@ -1,0 +1,8 @@
+# A GBK printer that can't define characters, with a Japanese font for
+# what it lacks: `explain` gives the lack as why, not the font drawn in.
+double_byte = "gbk"
+lacks = ["ESC &"]
+
+[fonts]
+jp = "../../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["jp"]

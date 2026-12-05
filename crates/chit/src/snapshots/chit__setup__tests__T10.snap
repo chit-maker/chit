@@ -1,0 +1,35 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T10 Upside-down text{/bold}{/big}
+A chit can turn a block upside down, so it reads the right way up from the other side of the counter. Chit can turn it two ways. It can draw the whole block as a picture, which works on every printer. Or it can ask the printer to turn its own text, which is crisper and quicker, but not every printer can do it. Chit only asks the printer when you say it can.
+
+Below are two blocks with the same lines. Turn the paper round to read them.
+
+{bold}Look for:{/bold} whether Block A reads the same as Block B: the same lines, in the same order, each at the same side of the paper.
+
+{bold}Block A:{/bold} turned by the printer
+{center}{turn 180}
+{big}TABLE 4{/big}
+{left}At the left{/left}
+Centred
+{right}At the right{/right}
+{/turn}{/center}
+
+{bold}Block B:{/bold} drawn by chit
+{center}{turn 180}
+{big}TABLE 4{/big}
+{left}At the left{/left}
+Centred
+{right}At the right{/right}
+{/turn}{/center}
+
+Answer, one of:
+{bold}T10=yes{/bold} · they read the same
+{bold}T10=no{/bold} · Block A is the right way up, garbled, or different
+If you're not sure, answer no: chit keeps drawing turned blocks, which always works.
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T10=_
+{cut}

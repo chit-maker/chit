@@ -1,0 +1,6 @@
+{-- Under `--safe` raw bytes are off: `{raw}` and the built-ins that send it each give an error at the call, with a hint to `--raw`, and send nothing. The text around them prints. --}
+Order 42{beep}
+{raw 1b 42 02 01}
+{drawer}
+{status}
+Thank you

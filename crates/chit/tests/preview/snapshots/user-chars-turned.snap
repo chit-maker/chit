@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/user-chars-turned.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+ESC & 3 126 126 (define characters 126 to 126, 3 bytes tall, digest a4daf4fe)
+ESC % 1 (user characters on)
+"A"
+defined characters 126
+"A "
+ESC V [01] (90° rotation)
+"A"
+defined characters 126
+"A"
+GS ! 0x10 (size 2x1)
+defined characters 126
+GS ! 0x00 (size 1x1)
+ESC V [00] (90° rotation)
+LF

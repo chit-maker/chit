@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/no-icon.chit
+---
+== plan
+raster picture 576x72 dots (box with a layer)
+== problems
+error[C005 unknown-option]: `behind` has no option `icon`
+  --> <chit>:3:9
+  |
+3 | {behind icon=star}{draw rect x=0 y=0 w=100% h=100% fill=grey25}{/behind}
+  |         ^
+  help: `behind` takes no options
+error[C005 unknown-option]: `front` has no option `icon`
+  --> <chit>:4:8
+  |
+4 | {front icon=star}{draw line x1=0 y1=0 x2=100% y2=100%}{/front}
+  |        ^
+  help: `front` takes no options
+== bytes
+GS v 0 raster 576x72 dots, digest ecbed340

@@ -1,0 +1,27 @@
+[package]
+name = "chit-cli"
+description = "Plain text in, beautiful receipts out: the chit command, for ESC/POS thermal receipt printers"
+keywords = ["escpos", "esc-pos", "receipt", "thermal-printer", "pos"]
+categories = ["command-line-utilities", "hardware-support", "rendering"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "chit"
+path = "src/main.rs"
+
+[dependencies]
+chit = { path = "../chit", features = ["send", "serve", "setup", "logos", "docs"] }
+clap = { version = "4", features = ["derive"] }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+base64 = "0.22"
+encoding_rs = "0.8"
+serde_json = "1"
+
+[lints]
+workspace = true

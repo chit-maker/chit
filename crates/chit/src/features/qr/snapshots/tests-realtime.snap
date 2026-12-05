@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/realtime.chit
+---
+== plan
+raster picture 117x117 dots (its length would make a printer command)
+== problems
+error[C057 realtime-in-code]: the QR code's data holds a printer command (DLE DC4 1: opens the cash drawer): it's left out
+  --> <chit>:3:1
+  |
+3 | {qr $kick}
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a QR code's data: take the control characters out
+warning[C057 realtime-in-code]: 1037 bytes of QR data would make its length a printer command (DLE EOT: asks for the printer's status): it's drawn as a picture
+  --> <chit>:4:1
+  |
+4 | {qr $long size=1 level=L}
+  | ^
+  help: a byte more or less of data sends it natively
+== bytes
+GS v 0 raster 120x117 dots, digest 1aca53d4

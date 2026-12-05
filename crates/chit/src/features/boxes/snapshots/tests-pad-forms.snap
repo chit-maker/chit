@@ -1,0 +1,75 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/pad-forms.chit
+---
+== plan
+native ┌──────────────────────┐
+native │                      │
+native │ 1: all sides         │
+native │                      │
+native └──────────────────────┘
+native ┌──────────────────────┐
+native │                      │
+native │   1,3: 1 line, 3ch   │
+native │                      │
+native └──────────────────────┘
+native ┌──────────────────────┐
+native │ 0,1,2: 2 below       │
+native │                      │
+native │                      │
+native └──────────────────────┘
+native ┌──────────────────────┐
+native │                      │
+native │    1,0,0,4: left 4   │
+native └──────────────────────┘
+native ┌─────────────────┐
+native │     fit: left 5 │
+native └─────────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────┐"
+LF
+"│                      │"
+LF
+"│ 1: all sides         │"
+LF
+"│                      │"
+LF
+"└──────────────────────┘"
+LF
+"┌──────────────────────┐"
+LF
+"│                      │"
+LF
+"│   1,3: 1 line, 3ch   │"
+LF
+"│                      │"
+LF
+"└──────────────────────┘"
+LF
+"┌──────────────────────┐"
+LF
+"│ 0,1,2: 2 below       │"
+LF
+"│                      │"
+LF
+"│                      │"
+LF
+"└──────────────────────┘"
+LF
+"┌──────────────────────┐"
+LF
+"│                      │"
+LF
+"│    1,0,0,4: left 4   │"
+LF
+"└──────────────────────┘"
+LF
+"┌─────────────────┐"
+LF
+"│     fit: left 5 │"
+LF
+"└─────────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,10 @@
+{-- A bad mode value on a block's tag is an error at the value, once, and the mode is left out: on a box, a row and a cell; a mode that needs a value says so at the word. --}
+{box align=sideways}
+In a box
+{/box}
+{table}
+{row align=up}{cell}a{/cell}{cell align=down}b{/cell}{/row}
+{/table}
+{box size}
+Plain
+{/box}

@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/auto-words-languages.chit
+---
+== plan
+raster Ham and cheese        ขอบคุณที่ใช้บริการร้าน    12.50 (`ข` isn't in any code page this printer has; grown 1 dot above, to fit its ink)
+raster toastie on sourdough  อาหารของเรา (`อ` isn't in any code page this printer has)
+native with tomato
+raster Ham and cheese        ありがとうございまし  12.50 (`あ` isn't in any code page this printer has)
+raster toastie on sourdough  た。またおまちしてお (`た` isn't in any code page this printer has)
+raster with tomato           ります。 (`り` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 576x61 dots, digest 0f8eeaca
+ESC 3 30 (line spacing)
+"with tomato"
+LF
+GS v 0 raster 576x90 dots, digest f1688b5d
+ESC 2 (default line spacing)

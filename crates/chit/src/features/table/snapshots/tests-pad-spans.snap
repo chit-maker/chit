@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/pad-spans.chit
+---
+== plan
+native ┌─────────────────────────────────────┬────────┐
+native │  Jordan Example ..................  │  2026  │
+native ├──────────────────┬──────────────────┼────────┤
+native │  Diploma ......  │  Class 3B        │  A     │
+native │                  ├──────────────────┼────────┤
+native │                  │  Dean            │  B     │
+native └──────────────────┴──────────────────┴────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌─────────────────────────────────────┬────────┐"
+LF
+"│  Jordan Example ..................  │  2026  │"
+LF
+"├──────────────────┬──────────────────┼────────┤"
+LF
+"│  Diploma ......  │  Class 3B        │  A     │"
+LF
+"│                  ├──────────────────┼────────┤"
+LF
+"│                  │  Dean            │  B     │"
+LF
+"└──────────────────┴──────────────────┴────────┘"
+LF
+ESC 2 (default line spacing)

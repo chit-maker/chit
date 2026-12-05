@@ -1,0 +1,39 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/lines-bad-edges.chit
+---
+== plan
+native ┌─────────────────────────────────────────┐
+native │ Tea                                     │ 4.00
+native └─────────────────────────────────────────┴─────
+native  Cake                                      6.50 (lines 24 dots apart)
+== problems
+error[C004 bad-value]: `all` is every line: it doesn't combine with others
+  --> <chit>:3:20
+  |
+3 |   {row}{cell lines=all+top}Tea{/cell}{cell lines=none+left}4.00{/cell}{/row}
+  |                    ^
+  help: use `all` on its own, or join `top`, `bottom`, `left` and `right` with `+`; it's taken as `all`
+error[C004 bad-value]: `none` is no lines: it doesn't combine with others
+  --> <chit>:3:50
+  |
+3 |   {row}{cell lines=all+top}Tea{/cell}{cell lines=none+left}4.00{/cell}{/row}
+  |                                                  ^
+  help: use `none` on its own, or join `top`, `bottom`, `left` and `right` with `+`; it's left out
+error[C004 bad-value]: `bottm` isn't an edge
+  --> <chit>:4:18
+  |
+4 |   {row lines=top+bottm}{cell}Cake{/cell}{cell}6.50{/cell}{/row}
+  |                  ^
+  help: did you mean `bottom`? It's left out
+== bytes
+ESC 3 24 (line spacing)
+"┌─────────────────────────────────────────┐"
+LF
+"│ Tea                                     │ 4.00"
+LF
+"└─────────────────────────────────────────┴─────"
+LF
+" Cake                                      6.50"
+LF
+ESC 2 (default line spacing)

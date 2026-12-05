@@ -1,0 +1,17 @@
+{-- A table running right to left is mirrored: the first column written prints at the right, with its width and alignment (`align=|left` puts the prices at the left of theirs), a column's leader fills towards the next column, and spans, ruled lines and the border follow their cells. Under `dir=rtl` a table narrower than the paper sits at the right, and its cells run right to left. --}
+{dir=rtl}
+{table 1|auto align=|left border=single lines=cols+header}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+  {row}{cell}Chai latte (oat){/cell}{cell}5.00{/cell}{/row}
+{/table}
+{table 1|auto leader=.|}
+  {row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+  {row}{cell}Chai latte (oat){/cell}{cell}5.00{/cell}{/row}
+{/table}
+{table 8ch|6ch|auto border=single lines=all}
+  {row}{cell span=2}Jordan Example{/cell}{cell}17{/cell}{/row}
+  {row}{cell span=1x2}A{/cell}{cell}B{/cell}{cell}C{/cell}{/row}
+  {row}{cell}D{/cell}{cell}E{/cell}{/row}
+{/table}
+{/dir}

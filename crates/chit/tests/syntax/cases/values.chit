@@ -1,0 +1,11 @@
+{-- Values: assignment form, quoted with escapes, parameters. --}
+{size=2x}big{/size}
+{align=center}
+{box title="She said \"hi\" \\ bye" note="}" x=a=b}x{/box}
+{params who="World" n=3}
+Hello {$who}, { $n } times. {$bad name} stays.
+{icon $kind} {icon $}
+{font="mono small"}
+{table cols="*,8>"}
+{-- Bare values in other scripts, next to spaces and a closing slash. --}
+{draw text text=ปั้น ปี๊บ/}{draw text text=語 😀 /}

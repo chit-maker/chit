@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/barcode-code128-sets.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+GS h 48 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 73 "{BChit-abc" (barcode)
+GS k 73 "{C1234567890" (barcode)
+GS k 73 "{BAB{C12345678{Bcd" (barcode)
+GS k 73 "{AHI	{Bhi" (barcode)
+GS k 73 "{Ba{{b" (barcode)
+GS k 73 "{C{10102" (barcode)

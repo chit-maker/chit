@@ -1,0 +1,5 @@
+{-- `length=40mm` fixes the length, and the text wraps to it; a rule fills the 40 mm. --}
+{turn 90 length=40mm}
+{wrap}A turned block with a fixed length wraps its text to it, as anywhere else.{/wrap}
+{rule}
+{/turn}

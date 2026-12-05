@@ -1,0 +1,8 @@
+{-- Raw bytes in a box of text go out in place, and the box stays native. A beep changes no print settings, so nothing is sent again after it; unknown bytes get a hint, and the settings are sent again. --}
+{box}
+Before the beep
+{beep}
+After the beep
+{raw 1b 21 00}
+After unknown bytes
+{/box}

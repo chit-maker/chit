@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/no-set.chit
+---
+== plan
+raster 牛肉定食 ...................................12.50 (`牛` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 576x30 dots, digest 40dcb3df

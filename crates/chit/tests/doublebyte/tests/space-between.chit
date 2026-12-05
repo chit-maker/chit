@@ -1,0 +1,2 @@
+{-- A space between two runs of Chinese is sent outside double-byte mode (FS . before it, FS & after): in Epson's JIS mode a space inside it prints full-width, twice as wide as measured --}
+牛肉 定食{leader}12.50

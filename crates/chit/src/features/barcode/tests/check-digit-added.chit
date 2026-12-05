@@ -1,0 +1,5 @@
+{-- EAN-13, EAN-8 and UPC-A without their check digit get it added; with the right one they're kept as written. --}
+{barcode 400638133393 type=ean13}
+{barcode 9638507 type=ean8}
+{barcode 03600029145 type=upca}
+{barcode 96385074 type=ean8 text=none}

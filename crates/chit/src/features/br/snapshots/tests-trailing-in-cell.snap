@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/tests/trailing-in-cell.chit
+---
+== plan
+raster SALES COUNTER           │ CLERK (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster                         │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster                         │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster                         │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 376x96 dots, digest 4368634d

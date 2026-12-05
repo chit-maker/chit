@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/gb18030.chit
+---
+== plan
+native 米飯 (the printer's own GBK characters)
+== problems
+warning[C053 setting-renamed]: printer settings: `double_byte = "gb18030"` is read as `"gbk"`: chit sends only GB 18030's two-byte part, which is GBK
+  help: write `double_byte = "gbk"` in the printer settings
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+double-byte "米飯" (C3 D7 EF 88)
+LF
+FS . (kanji mode off)
+ESC 2 (default line spacing)

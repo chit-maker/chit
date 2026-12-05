@@ -1,0 +1,4 @@
+{-- A field inside a macro fills the line the macro's text leaves. --}
+{def ask label}{$label}: {field}{/def}
+{ask label=Name/}
+{ask label=Phone number/}

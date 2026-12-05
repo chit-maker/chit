@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/width-mm-drawn.chit
+---
+== plan
+raster picture 320x72 dots (box `width=40mm` is 320 dots, not whole characters)
+== problems
+== bytes
+GS v 0 raster 320x72 dots, digest 23361336

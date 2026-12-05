@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/fractional-blocks.chit
+---
+== plan
+raster picture 576x75 dots (table with text taller than a line)
+raster picture 336x130 dots (box containing tall text)
+== problems
+== bytes
+GS v 0 raster 576x205 dots, digest 382d8232

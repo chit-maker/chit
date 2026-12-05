@@ -1,0 +1,4 @@
+{-- Smaller text on a line with bigger text sits on the baseline; vpos=middle or top moves it. --}
+{size=3x}TEA{/size} on the baseline
+{size=3x}TEA{/size} {vpos=middle}in the middle{/vpos}
+{size=3x}TEA{/size} {vpos=top}at the top{/vpos}

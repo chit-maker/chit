@@ -1,0 +1,4 @@
+{-- The `{name=value}` form works only for modes: on a block it's an error and the block isn't made. A style macro can't take it either. --}
+{box=double}Text after{/box}
+{center=yes}Left still
+Plain

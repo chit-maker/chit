@@ -1,0 +1,25 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/wrap-big.chit
+---
+== plan
+native Two flat whites and a
+native banana bread
+native (blank line)
+native Two flat whites and a banana bread, please, to
+native take away today.
+== problems
+== bytes
+ESC 3 30 (line spacing)
+GS ! 0x11 (size 2x2)
+"Two flat whites and a"
+LF
+"banana bread"
+LF
+LF
+GS ! 0x00 (size 1x1)
+"Two flat whites and a banana bread, please, to"
+LF
+"take away today."
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,5 @@
+{table 1|auto align=left|right lines=cols}
+  {row}{cell}Flat white{/cell}{cell}10.40{/cell}{/row}
+  {row}{cell}Banana bread{/cell}{cell}6.50{/cell}{/row}
+  {row lines=top}{cell}Total{/cell}{cell}16.90{/cell}{/row}
+{/table}

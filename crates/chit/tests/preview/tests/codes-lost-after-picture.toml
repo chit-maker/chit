@@ -1,0 +1,2 @@
+# A printer that loses its own codes straight after a picture.
+quirks = ["codes_lost_after_picture"]

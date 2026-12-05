@@ -1,0 +1,3 @@
+{-- A rule of `char=` characters has their own weight and look: a `stroke=` or `style=` with it is left out, with a warning. --}
+{rule char=* stroke=4dots}
+{rule char=-= style=dashed}

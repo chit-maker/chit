@@ -1,0 +1,7 @@
+{-- A column's leader fills after left-aligned text only: a right-aligned cell in that column gets none. A cell spanning from that column takes its leader across the span. In a header row the leader is bold like the text. --}
+{table 1|auto leader=-|}
+{row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+{row}{cell}Flat white{/cell}{cell}5.50{/cell}{/row}
+{row}{cell right}Discount{/cell}{cell}-1.00{/cell}{/row}
+{row}{cell span=2}Thank you{/cell}{/row}
+{/table}

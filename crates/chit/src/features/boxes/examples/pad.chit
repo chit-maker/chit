@@ -1,0 +1,7 @@
+{box title="pad=0,1 (default)" width=28}Flat white{/box}
+{box title="pad=0" width=28 pad=0}Flat white{/box}
+{box title="pad=1" width=28 pad=1}Flat white{/box}
+{box title="pad=1,3" width=28 pad=1,3}Flat white{/box}
+{box title="pad=0,1,1" width=28 pad=0,1,1}Flat white{/box}
+{box title="pad=0,1,0,6" width=28 pad=0,1,0,6}Flat white{/box}
+{box title="pad=2mm,1" width=28 pad=2mm,1}Flat white{/box}

@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/macro-missing-body.chit
+---
+== plan
+native [Hello]
+== problems
+error[C006 missing-required]: `note` needs a body: `{note}…{/note}`
+  --> <chit>:3:1
+  |
+3 | {note title=Hello/}
+  | ^
+== bytes
+ESC 3 30 (line spacing)
+"[Hello]"
+LF
+ESC 2 (default line spacing)

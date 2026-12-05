@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/wrap-styled-spaces.chit
+---
+== plan
+raster Note: the rest of this paragraph is plain text, (italic)
+native long enough to wrap onto a second and a third
+native line.
+== problems
+== bytes
+GS v 0 raster 560x30 dots, digest d0da1ad8
+ESC 3 30 (line spacing)
+"long enough to wrap onto a second and a third"
+LF
+"line."
+LF
+ESC 2 (default line spacing)

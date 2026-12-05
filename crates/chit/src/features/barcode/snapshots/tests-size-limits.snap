@@ -1,0 +1,53 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/size-limits.chit
+---
+== plan
+native barcode
+native barcode
+native barcode
+native barcode
+== problems
+warning[C004 bad-value]: `width=1` is out of range: it's taken as 2
+  --> <chit>:2:19
+  |
+2 | {barcode 42 width=1 height=0}
+  |                   ^
+  help: use 2-6
+warning[C004 bad-value]: `height=0` is out of range: it's taken as 1
+  --> <chit>:2:28
+  |
+2 | {barcode 42 width=1 height=0}
+  |                            ^
+  help: use 1-255
+warning[C004 bad-value]: `width=9` is out of range: it's taken as 6
+  --> <chit>:4:19
+  |
+4 | {barcode 42 width=9 height=40}
+  |                   ^
+  help: use 2-6
+warning[C004 bad-value]: `height=300` is out of range: it's taken as 255
+  --> <chit>:5:20
+  |
+5 | {barcode 42 height=300}
+  |                    ^
+  help: use 1-255
+== bytes
+ESC 3 30 (line spacing)
+GS h 1 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 73 "{C42" (barcode)
+LF
+GS h 255 (bar height)
+GS w 6 (bar width)
+GS k 73 "{C42" (barcode)
+LF
+GS h 40 (bar height)
+GS k 73 "{C42" (barcode)
+LF
+GS h 255 (bar height)
+GS w 2 (bar width)
+GS k 73 "{C42" (barcode)
+LF
+ESC 2 (default line spacing)

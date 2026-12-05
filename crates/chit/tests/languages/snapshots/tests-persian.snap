@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/persian.chit
+---
+== plan
+raster یک فنجان قهوه می‌خواهم (`ی` isn't in any code page this printer has)
+raster پیتزا ۲ عدد (`پ` isn't in any code page this printer has)
+== problems
+== bytes
+ESC a 2 (align)
+GS v 0 raster 240x60 dots, digest e3dcf5f6
+ESC a 0 (align)

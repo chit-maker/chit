@@ -1,0 +1,3 @@
+{-- Outside any block, a layer has nothing to draw over. --}
+{front}{draw rect x=0 y=0 w=10 h=5}{/front}
+Text after.

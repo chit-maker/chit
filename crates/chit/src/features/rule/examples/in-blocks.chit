@@ -1,0 +1,8 @@
+{-- A rule fills the box it's in, and a shorter one follows the alignment. --}
+{box width=30 title=Order}
+Flat white x2
+{rule}
+Paid by card
+{/box}
+{center}{rule width=50%}{/center}
+{right}{rule char=- width=12ch}{/right}

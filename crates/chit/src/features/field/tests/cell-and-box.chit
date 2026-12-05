@@ -1,0 +1,17 @@
+{-- In a box or a table cell, a field fills what that gives it. An `auto`
+    column holding only a field is its minimum width, 8 `ch`. A field's
+    cell is taller than a line of text, and the label beside it sits at the
+    top of its cell, unless the table has `valign=bottom`. --}
+{box}
+Signature: {field}
+{/box}
+{table auto|1 border=single}
+{row}{cell}Name{/cell}{cell}{field}{/cell}{/row}
+{row}{cell}Table{/cell}{cell}{field width=4ch}{/cell}{/row}
+{/table}
+{table 1|auto}
+{row}{cell}Guests{/cell}{cell}{field}{/cell}{/row}
+{/table}
+{table auto|1 valign=bottom}
+{row}{cell}Name{/cell}{cell}{field}{/cell}{/row}
+{/table}

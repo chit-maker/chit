@@ -1,0 +1,40 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raw-inside.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Before the beep                              │
+native raw 4 bytes (a command that changes no print settings)
+native │ After the beep                               │
+native raw 3 bytes (not understood by chit)
+native │ After unknown bytes                          │
+native └──────────────────────────────────────────────┘
+== problems
+hint[C023 raw-effects]: chit doesn't track what raw bytes do; settings they change may affect what follows
+  --> <chit>:6:1
+  |
+6 | {raw 1b 21 00}
+  | ^
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ Before the beep                              │"
+LF
+ESC B [03, 02] (buzzer)
+"│ After the beep                               │"
+LF
+ESC ! [00] (print mode)
+ESC 3 24 (line spacing)
+ESC a 0 (align)
+ESC E 0 (bold)
+ESC - 0 (underline)
+GS B 0 (inverse)
+ESC M 0 (font)
+GS ! 0x00 (size 1x1)
+"│ After unknown bytes                          │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

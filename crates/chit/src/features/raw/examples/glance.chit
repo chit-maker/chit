@@ -1,0 +1,9 @@
+{center}{bold}CORNER CAFE{/bold}{/center}
+2 Flat white{leader}9.00
+1 Banana bread{leader}6.50
+{bold}CASH{leader}20.00{/bold}
+CHANGE{leader}4.50
+{-- Open the cash drawer (ESC p), then beep twice (ESC B). --}
+{raw 1b 70 00 19 fa}
+{raw 1b 42 02 01}
+{center}Thank you!{/center}

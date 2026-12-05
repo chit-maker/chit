@@ -1,0 +1,8 @@
+# The repo's Hebrew and Arabic fonts, for right-to-left text (see fonts/README.md).
+name = "rtl"
+native_box_lines = true    # as the folder's printer.toml
+
+[fonts]
+hebrew = "../../../../../../fonts/NotoSansHebrew-Bold-subset.ttf"
+arabic = "../../../../../../fonts/NotoSansArabic-Bold-subset.ttf"
+fallback = ["hebrew", "arabic"]

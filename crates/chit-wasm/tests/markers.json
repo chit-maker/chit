@@ -1,0 +1,26 @@
+[
+  {
+    "label": "markers << >>",
+    "tags": "<< >>",
+    "main": "<<params name=Jo>><<-- a note -->>\n<<center>><<big>><<bold>>Hi <<$name>><</bold>><</big>><</center>>\nTea<<leader>>4.50\n\\<<not a tag>> and {braces} print as typed\n<<include part.chit>>\n<<include plain.chit syntax=default>>\n<<nosuchtag>>\n<<rule>>\n<<cut>>\n",
+    "files": {
+      "part.chit": "<<bold>>Cake<</bold>><<leader>>3.00\n",
+      "plain.chit": "{bold}Scone{/bold}{leader}2.50\n"
+    },
+    "params": {
+      "name": "Sam"
+    }
+  },
+  {
+    "label": "markers << >> with the escape ~",
+    "tags": "<< >>",
+    "escape": "~",
+    "main": "<<center>><<bold>>Hi Jo<</bold>><</center>>\n~<<literal>> and C:\\Users\\<<bold>>still a tag<</bold>>\n<<box>>Coffee<<leader>>3.20\n~<<in a box>><</box>>\n<<qr>>https://example.com/~<<x<</qr>>\n<<bold never closed\n"
+  },
+  {
+    "label": "markers [[ ]] with the escape ^",
+    "tags": "[[ ]]",
+    "escape": "^",
+    "main": "[[center]][[bold]]Total[[/bold]][[/center]]\n^[[not a tag]] {bold} \\[[ also\n[[leader]]9.99\n[[rule]]\n"
+  }
+]

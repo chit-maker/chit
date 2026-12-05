@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/spacing-tight.chit
+---
+== plan
+native Flat white      4.50 (lines 26 dots apart)
+native Banana bread    5.20 (lines 26 dots apart)
+native Long black      4.00 (lines 26 dots apart)
+== problems
+== bytes
+ESC 3 26 (line spacing)
+"Flat white      4.50"
+LF
+"Banana bread    5.20"
+LF
+"Long black      4.00"
+LF
+ESC 2 (default line spacing)

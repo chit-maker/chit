@@ -1,0 +1,12 @@
+{-- A Thai line whose ink fits a line of text can still reach past a row of the box, whose border characters set its lines closer. Each line is measured as the row it prints as, so a box with one that would grow is drawn, its side lines unbroken past the rows it adds: narrow, wrapped, with a double border, and inside another box. --}
+{box width=6}
+ภูมิภาค
+{/box}
+{box width=8 border=double}
+ภูมิภาคนี้สวยงามมาก
+{/box}
+{box width=10}
+{box width=6}
+ภูมิภาค
+{/box}
+{/box}

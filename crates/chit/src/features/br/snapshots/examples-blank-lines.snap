@@ -1,0 +1,26 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/examples/blank-lines.chit
+---
+== plan
+native Order 117
+native (blank line)
+native Table 4
+native (blank line)
+native (blank line)
+native Paid
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Order 117"
+LF
+LF
+GS ! 0x11 (size 2x2)
+"Table 4"
+LF
+LF
+LF
+GS ! 0x00 (size 1x1)
+"Paid"
+LF
+ESC 2 (default line spacing)

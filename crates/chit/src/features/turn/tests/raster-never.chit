@@ -1,0 +1,4 @@
+{-- With raster=never, a turned block is left out, with a `cannot-draw` warning: the lines round it print. --}
+Before
+{raster=never}{turn 90}ADMIT ONE{/turn}{/raster}
+After

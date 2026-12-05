@@ -1,0 +1,3 @@
+{-- Lines may end with LF, CRLF or a lone CR (old Mac files): all three here. --}{center}{bold}Lone CR{/bold}{/center}Tea{leader}4.50
+{-- a commentover two lines --}
+{box title="Boxed" wrap}x{/box}{rule}

@@ -1,0 +1,10 @@
+Flat white{leader}4.50
+{rule}
+{box width=60%}
+Tea{leader}3.00
+{rule dashed}
+Name {field}
+{/box}
+{table 1|1 lines=cols}
+{row}{cell}Scone{leader}4.00{/cell}{cell}Jam{leader}0.50{/cell}{/row}
+{/table}

@@ -1,0 +1,4 @@
+{-- ESC SP adds dots after each character, doubled for double-width text. --}
+@spacing 0
+ spacing 6
+!wide 6

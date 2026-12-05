@@ -1,0 +1,44 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/examples/itinerary.chit
+---
+== plan
+native ▣ 0400 111 222 (icons as defined characters)
+native ▣ DRW ▣ ASP, Fri 28 Nov (icons as defined characters)
+native ▣ Passport  ▣ Visa (icons as defined characters)
+native ▣ Big star (icons as defined characters)
+== problems
+== bytes
+ESC & 3 115 126 (define characters 115 to 126, 3 bytes tall, digest dc9896b2)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 115 116
+ESC % 0 (user characters off)
+" 0400 111 222"
+LF
+ESC % 1 (user characters on)
+defined characters 117 118
+ESC % 0 (user characters off)
+" DRW "
+ESC % 1 (user characters on)
+defined characters 119 120
+ESC % 0 (user characters off)
+" ASP, Fri 28 Nov"
+LF
+ESC % 1 (user characters on)
+defined characters 121 122
+ESC % 0 (user characters off)
+" Passport  "
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" Visa"
+LF
+ESC % 1 (user characters on)
+GS ! 0x11 (size 2x2)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Big star"
+LF
+GS ! 0x00 (size 1x1)
+ESC 2 (default line spacing)

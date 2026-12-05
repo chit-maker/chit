@@ -1,0 +1,17 @@
+{-- Blank spaces at the end of a native line aren't sent: the first table's rows end at "5.50" and "Tea". A centred line is placed by the printer from what is sent, so it loses only as many from the end as it has at the front: the left-aligned centred table keeps its trailing spaces (none in front), and the one with centred and right-aligned cells loses 3 from each end of both rows, so the rows still line up. A row with a right border is untouched. --}
+{table 1|auto}
+{row}{cell}Flat white{/cell}{cell}5.50{/cell}{/row}
+{row}{cell}Tea{/cell}{cell}{/cell}{/row}
+{/table}
+{center}
+{table 10ch|10ch align=left}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{table 10ch|10ch}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{row}{cell right}Coffee{/cell}{cell}5.50{/cell}{/row}
+{/table}
+{/center}
+{table 1|auto border=single}
+{row}{cell}Flat white{/cell}{cell}5.50{/cell}{/row}
+{/table}

@@ -1,0 +1,3 @@
+{-- A key the settings don't list is still asked for, with a warning; drawn, it's a labelled box. --}
+{logo Z9}
+{box}{logo 7}{/box}

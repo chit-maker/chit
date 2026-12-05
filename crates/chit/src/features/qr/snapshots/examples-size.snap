@@ -1,0 +1,35 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/examples/size.chit
+---
+== plan
+native QR code
+native size=2
+native QR code
+native size=4
+native QR code
+native size=6, the default
+== problems
+== bytes
+ESC 3 30 (line spacing)
+GS ( k QR model 2
+GS ( k QR module 2
+GS ( k QR level 49
+GS ( k QR store "https://example.com/order"
+GS ( k QR print
+LF
+"size=2"
+LF
+GS ( k QR module 4
+GS ( k QR store "https://example.com/order"
+GS ( k QR print
+LF
+"size=4"
+LF
+GS ( k QR module 6
+GS ( k QR store "https://example.com/order"
+GS ( k QR print
+LF
+"size=6, the default"
+LF
+ESC 2 (default line spacing)

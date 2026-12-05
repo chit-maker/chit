@@ -1,0 +1,4 @@
+Seat {field width=4ch}  Row {field width=3}
+Initials {field width=25%}
+Room {field width=20mm} Nights {field width=3}
+{wrap}I agree to pay {field width=8ch} for any damage to the room, as set out overleaf.{/wrap}

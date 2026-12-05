@@ -1,0 +1,5 @@
+Here{leader char=" "}{now format="%H:%M %z"}
+Sydney{leader char=" "}{now tz=Australia/Sydney format="%H:%M %Z"}
+Kolkata{leader char=" "}{now tz=Asia/Kolkata format="%H:%M %Z"}
+London{leader char=" "}{now tz=Europe/London format="%H:%M %Z"}
+New York{leader char=" "}{now tz=America/New_York format="%a %H:%M %Z"}

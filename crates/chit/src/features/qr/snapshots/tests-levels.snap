@@ -1,0 +1,31 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/levels.chit
+---
+== plan
+native QR code
+native QR code
+native QR code
+native QR code
+== problems
+== bytes
+ESC 3 30 (line spacing)
+GS ( k QR model 2
+GS ( k QR module 4
+GS ( k QR level 48
+GS ( k QR store "CHIT"
+GS ( k QR print
+LF
+GS ( k QR level 49
+GS ( k QR store "CHIT"
+GS ( k QR print
+LF
+GS ( k QR level 50
+GS ( k QR store "CHIT"
+GS ( k QR print
+LF
+GS ( k QR level 51
+GS ( k QR store "CHIT"
+GS ( k QR print
+LF
+ESC 2 (default line spacing)

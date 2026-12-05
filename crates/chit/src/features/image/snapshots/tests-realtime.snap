@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/realtime.chit
+---
+== plan
+raster picture 40x8 dots (images are always raster)
+== problems
+hint[C056 realtime-in-picture]: this picture's data would hold a printer command (DLE DC4 1: opens the cash drawer): 8 dots cleared to break it
+  --> <chit>:2:1
+  |
+2 | {image drawer-kick.png}
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a picture's data; the preview shows the dots as sent
+== bytes
+GS v 0 raster 40x8 dots, digest 076f7b8c

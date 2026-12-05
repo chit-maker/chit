@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/cut/tests/no-cutter.chit
+---
+== plan
+native First receipt
+native cut
+native Second receipt
+native partial cut
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"First receipt"
+LF
+ESC J 112 (feed dots)
+"Second receipt"
+LF
+ESC J 112 (feed dots)
+ESC 2 (default line spacing)

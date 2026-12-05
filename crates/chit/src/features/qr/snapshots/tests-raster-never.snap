@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/raster-never.chit
+---
+== plan
+native Before
+native After
+== problems
+warning[C076 cannot-draw]: this QR code needs drawing (the settings don't say the printer makes its own QR codes, `native_qr`), and raster=never forbids it: it's left out
+  --> <chit>:4:1
+  |
+4 | {qr CHIT}
+  | ^
+  help: allow drawing here (`raster=auto`), or, if the printer has its own, say so in its settings (`native_qr`)
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+"After"
+LF
+ESC 2 (default line spacing)

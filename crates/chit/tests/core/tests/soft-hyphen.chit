@@ -1,0 +1,8 @@
+{-- Soft hyphens break words even with hyphenate off. --}
+{wrap}
+Ham and cheese toastie with super{-}cali{-}fragil{-}istic{-}expi{-}ali{-}docious.
+
+Without soft hyphens: a toastie with supercalifragilisticexpialidocious.
+{/wrap}
+{-- Not wrapping: soft hyphens print nothing. --}
+Unwrapped: super{-}cali{-}fragilistic.

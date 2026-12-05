@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/tests/bad-option.chit
+---
+== plan
+native a
+native b
+native c
+== problems
+error[C005 unknown-option]: `x` means nothing to `br`
+  --> <chit>:2:6
+  |
+2 | a{br x}b{br icon=clock}c
+  |      ^
+  help: `br` takes nothing: write `{br}`
+error[C005 unknown-option]: `br` has no option `icon`
+  --> <chit>:2:13
+  |
+2 | a{br x}b{br icon=clock}c
+  |             ^
+  help: `br` takes no options
+== bytes
+ESC 3 30 (line spacing)
+"a"
+LF
+"b"
+LF
+"c"
+LF
+ESC 2 (default line spacing)

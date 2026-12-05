@@ -1,0 +1,19 @@
+{-- The alignment outside a turn places it across the paper, as it places a picture: none (the start, the left), `{left}`, `{center}`, `{right}`; for turned barcodes and turned text, at 90, 180 and 270. --}
+{turn 90}{barcode T090 width=3 height=60}{/turn}
+{left}{turn 90}{barcode T090-L width=3 height=60}{/turn}{/left}
+{center}{turn 90}{barcode T090-C width=3 height=60}{/turn}{/center}
+{right}{turn 90}{barcode T090-R width=3 height=60}{/turn}{/right}
+{rule}
+{turn 270}{barcode T270 width=3 height=60}{/turn}
+{center}{turn 270}{barcode T270-C width=3 height=60}{/turn}{/center}
+{right}{turn 270}{barcode T270-R width=3 height=60}{/turn}{/right}
+{rule}
+{turn 180}{barcode T180 width=2 height=40}{/turn}
+{center}{turn 180}{barcode T180-C width=2 height=40}{/turn}{/center}
+{right}{turn 180}{barcode T180-R width=2 height=40}{/turn}{/right}
+{rule}
+{turn 90}{big}Start{/big}{/turn}
+{center}{turn 90}{big}Centre{/big}{/turn}{/center}
+{right}{turn 270}{big}Right{/big}{/turn}{/right}
+{center}{turn 180}{big}Upside down{/big}{/turn}{/center}
+{right}{turn 180}{big}Right{/big}{/turn}{/right}

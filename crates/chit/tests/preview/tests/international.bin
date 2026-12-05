@@ -1,0 +1,21 @@
+{-- ESC R swaps twelve ASCII characters for national ones, in each of sets 0-17; an unknown set is noted and shown as USA. --}
+@USA        #$@[\]^`{|}~
+RFrance     #$@[\]^`{|}~
+RGermany    #$@[\]^`{|}~
+RUK         #$@[\]^`{|}~
+RDenmark I  #$@[\]^`{|}~
+RSweden     #$@[\]^`{|}~
+RItaly      #$@[\]^`{|}~
+RSpain I    #$@[\]^`{|}~
+RJapan      #$@[\]^`{|}~
+R	Norway     #$@[\]^`{|}~
+R
+Denmark II #$@[\]^`{|}~
+RSpain II   #$@[\]^`{|}~
+RLatin Am.  #$@[\]^`{|}~
+RKorea      #$@[\]^`{|}~
+RSlovenia   #$@[\]^`{|}~
+RChina      #$@[\]^`{|}~
+RVietnam    #$@[\]^`{|}~
+RArabia     #$@[\]^`{|}~
+RcSet 99     #$@[\]^`{|}~

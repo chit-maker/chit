@@ -1,0 +1,87 @@
+# A generic 80 mm printer: 576 dots across, 203 dpi.
+#
+# An example to copy and edit: Epson's documented behaviour (a TM-T88 and
+# printers like it), every setting written out so you can see and change
+# each one. A setting left out of a file takes chit's default, which is the
+# same but for three it keeps safe until the printer is checked: QR codes,
+# barcodes and box lines (`native_qr`, `native_barcode`, `native_box_lines`),
+# which chit draws unless the settings say the printer's own work.
+# `chit printer new` writes a settings file of your own instead, and
+# `chit printer check` prints the tests that set those three. Every
+# setting: docs/printers/settings.md.
+#
+# Font paths are relative to this file: copy the file elsewhere and change
+# them, or copy the fonts with it.
+
+name = "generic-80mm"
+
+# The paper.
+width_dots = 576            # printable width: 72 mm at 8 dots per mm, 48 characters of `mono`
+left_offset_dots = 0        # dots from the left of the print area where chit starts
+dots_per_mm = 8.0           # 203 dpi: what `mm` means in a chit
+
+# Text.
+line_pitch_dots = 30        # one `line` (`{feed 2line}`), sent as `ESC 3 30`
+min_line_dots = 24          # the least a line steps, whatever chit asks; above 24,
+                            # box-drawing lines wouldn't join, so chit draws them
+native_box_lines = true     # the printer's box-drawing lines join; false: chit draws them
+raster_font = "printer-a"   # what `mono` is drawn in when its line is a picture:
+                            # `printer-a` (like the printer's Font A) or `spleen`
+raster_baseline_offset = 0  # rows to move drawn text down, to line it up with the printer's own
+merge_raster = true         # join drawn lines into one picture
+smallest_text_mm = 2.1      # how small `overflow=fit` may shrink text
+native_upside_down = false  # true: the printer turns its own text upside down (`ESC {`),
+                            # so `{turn 180}` is sent as text; false: chit draws it
+
+# Codes.
+native_qr = true            # the printer draws QR codes itself (`GS ( k`); false: chit draws them
+native_barcode = true       # the printer draws barcodes itself (`GS k`); false: chit draws them
+bar_shave_dots = 1          # dots taken off each bar of a barcode turned on its side, where
+                            # heat along the feed makes bars print thicker
+
+# Cutting.
+has_cutter = true           # false: `{cut}` feeds the paper to the tear bar instead
+feed_before_cut_mm = 3.0    # blank paper below the last line at a cut
+blade_gap_mm = 14.0         # from the print head to the blade: the blank at the top of each piece
+
+# What the printer gets wrong, and commands it doesn't have: none, on an
+# Epson. docs/reference/printers-that-get-things-wrong.md lists the quirks.
+quirks = []
+lacks = []                  # e.g. ["GS ( L", "page mode"]
+# logo_max_bytes = 6800     # the most logo data the printer stores at once, if
+                            # it stores less than Epson's maximum
+
+# The code pages the printer has, and the `ESC t` number that selects each.
+# Chit uses the first page here that has a character. These numbers are
+# Epson's, and most printers share them. The Windows pages (cp1250, cp1251,
+# cp1253 …) are numbered differently by different makers (Epson 45 to 51,
+# many others 71 to 73 and 90), so find them on your printer's self-test
+# before adding them. Without `[codepages]`, chit uses CP437 alone, as page 0.
+[codepages]
+cp437  = 0
+cp1252 = 16
+cp850  = 2
+cp858  = 19
+cp860  = 3
+cp863  = 4
+cp865  = 5
+cp852  = 18
+cp866  = 17
+
+# Outline fonts, for `{font=display}` and for scripts the printer can't
+# print itself, which chit draws. `fallback` is the order chit looks in for a
+# character the current font lacks. The repo's fonts are cut down to what
+# the docs use (fonts/README.md); use the full fonts for real text.
+[fonts]
+display = { regular = "../fonts/ChitDisplay-Regular.ttf", bold = "../fonts/ChitDisplay-Bold.ttf" }
+hebrew = "../fonts/NotoSansHebrew-Bold-subset.ttf"
+arabic = "../fonts/NotoSansArabic-Bold-subset.ttf"
+thai = "../fonts/NotoSansThai-Bold-subset.ttf"
+devanagari = "../fonts/NotoSansDevanagari-Bold-subset.ttf"
+fallback = ["hebrew", "arabic", "thai", "devanagari"]
+
+# Logos stored in the printer's flash with `chit logo upload`, by key, and
+# the picture each came from (for the preview). None here: storing one
+# writes the printer's flash, so it's done once, when setting a printer up.
+# [logos]
+# 1 = "logo.png"

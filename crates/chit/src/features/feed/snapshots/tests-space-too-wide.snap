@@ -1,0 +1,42 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/tests/space-too-wide.chit
+---
+== plan
+native Left
+native Right
+native A
+native B
+native (blank line)
+native C
+native D
+== problems
+warning[C008 does-not-fit]: `{space 45}` is wider than what's left of the line: it's shortened to the end of the line
+  --> <chit>:2:12
+  |
+2 | Left{space 45}Right
+  |            ^
+  help: make it smaller, or use `{leader char=" "}` to push what follows to the right edge
+warning[C008 does-not-fit]: `{space 100%}` is wider than what's left of the line: it's shortened to the end of the line
+  --> <chit>:3:9
+  |
+3 | A{space 100%}B
+  |         ^
+  help: make it smaller, or use `{leader char=" "}` to push what follows to the right edge
+== bytes
+ESC 3 30 (line spacing)
+"Left"
+LF
+"Right"
+LF
+"A"
+LF
+"B"
+LF
+"                                                "
+LF
+"C"
+LF
+"D"
+LF
+ESC 2 (default line spacing)

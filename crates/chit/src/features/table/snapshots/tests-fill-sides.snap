@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/fill-sides.chit
+---
+== plan
+raster picture 120x76 dots (table with a filled cell)
+raster picture 576x30 dots (table with a filled cell)
+raster picture 156x30 dots (table with a filled cell)
+raster picture 576x60 dots (table with a filled cell)
+== problems
+== bytes
+GS v 0 raster 576x196 dots, digest 5a24f5a1

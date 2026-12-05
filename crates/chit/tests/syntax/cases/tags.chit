@@ -1,0 +1,10 @@
+{-- Tags: opening, closing, self-closing, with every kind of argument. --}
+{center}{big}{bold}Hello{/bold}{/big}{/center}
+{box border=double title="Table 4" pad=1,2 wrap}inside{/box}
+{rule/} {rule dashed /} {feed 2/}
+{ bold }spaced{ / bold }
+{draw text x=50% y=10% w=a/b text=$who/}
+{qr https://example.com/a/b/}
+{image "pictures/a b.png" width=100%}
+{=nameless}
+{}

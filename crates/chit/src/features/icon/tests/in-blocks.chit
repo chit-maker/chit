@@ -1,0 +1,8 @@
+{-- Icons in a table cell (as `{icon}` and as `icon=`), and wrapping like words in a narrow box. --}
+{table 6ch|1 border=single lines=cols}
+{row}{cell}{icon phone}{/cell}{cell}0400 111 222{/cell}{/row}
+{row}{cell icon=mail}x{/cell}{cell}{icon pin}{icon pin}{icon pin}{/cell}{/row}
+{/table}
+{box width=8ch}
+{icon star}{icon star}{icon star}{icon star}{icon star}
+{/box}

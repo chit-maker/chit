@@ -1,0 +1,7 @@
+{-- An option cut doesn't have is an error; `partial=no` is a full cut and `partial=yes` a partial one. --}
+One
+{cut half}
+Two
+{cut partial=no}
+Three
+{cut partial=yes}

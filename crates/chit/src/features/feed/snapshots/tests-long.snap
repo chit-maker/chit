@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/tests/long.chit
+---
+== plan
+native Top
+native feed 400 dots
+native Bottom
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Top"
+LF
+ESC J 255 (feed dots)
+ESC J 145 (feed dots)
+"Bottom"
+LF
+ESC 2 (default line spacing)

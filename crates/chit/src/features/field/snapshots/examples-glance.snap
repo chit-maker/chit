@@ -1,0 +1,48 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/examples/glance.chit
+---
+== plan
+native CORNER CAFE
+native Tell us how we did
+native (blank line)
+raster Name: [________________________________________] (a field is a drawn box)
+raster Table number: [__]  Date: [____________________] (a field is a drawn box)
+native (blank line)
+native How was your meal?
+native ▣ Great  ▣ Good  ▣ Could be better (icons as defined characters)
+native (blank line)
+raster Signature: [___________________________________] (a field is a drawn box)
+== problems
+== bytes
+ESC & 3 125 126 (define characters 125 to 126, 3 bytes tall, digest 1bf31719)
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"CORNER CAFE"
+LF
+ESC E 0 (bold)
+"Tell us how we did"
+LF
+ESC a 0 (align)
+LF
+GS v 0 raster 576x102 dots, digest 6c136c18
+LF
+"How was your meal?"
+LF
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Great  "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Good  "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Could be better"
+LF
+LF
+GS v 0 raster 576x105 dots, digest c68808a5
+ESC 2 (default line spacing)

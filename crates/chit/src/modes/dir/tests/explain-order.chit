@@ -1,0 +1,6 @@
+{-- `chit explain` lists right-to-left lines as written, though they print reordered: a full stop after an LTR run in an RTL paragraph, with and without an LRM after it. --}
+{dir=rtl}
+Total 12.50.
+Total 12.50.‎
+(12) שלום [א]
+{/dir}

@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/missing-param.chit
+---
+== plan
+native Hello  and
+== problems
+error[C006 missing-required]: parameter `name` has no default and wasn't supplied
+  --> <chit>:1:1
+  |
+1 | {params name}
+  | ^
+  help: supply it, e.g. `chit compile --param name=…`, or give it a default: `name=…`
+error[C017 unknown-parameter]: unknown parameter `$nobody`
+  --> <chit>:2:19
+  |
+2 | Hello {$name} and {$nobody}
+  |                   ^
+  help: declare it with `{params …}` or as a macro parameter, or supply it with `--param`
+== bytes
+ESC 3 30 (line spacing)
+"Hello  and"
+LF
+ESC 2 (default line spacing)

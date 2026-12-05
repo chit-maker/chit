@@ -1,0 +1,6 @@
+{-- A leader lines up after decomposed accents and emoji sequences, which count as their letter or one emoji. --}
+Café{leader}1
+Café{leader}1
+q̈x{leader}1
+🇯🇵{leader}1
+😀{leader}1

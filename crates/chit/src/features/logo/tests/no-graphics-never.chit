@@ -1,0 +1,3 @@
+{-- Under raster=never, a two-character logo on a printer that lacks GS ( L can be neither sent nor drawn: it is left out, with one warning. --}
+{raster=never}
+{logo B2}

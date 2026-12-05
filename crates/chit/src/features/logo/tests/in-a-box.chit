@@ -1,0 +1,7 @@
+{-- Inside a box or a table a stored logo is drawn from its file, with no warning. --}
+{box title=Shop}
+{center}{logo B2}{/center}
+{/box}
+{table widths=auto|1 border=single}
+{row}{cell}{logo 1}{/cell}{cell}Corner Cafe{/cell}{/row}
+{/table}

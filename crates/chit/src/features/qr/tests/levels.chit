@@ -1,0 +1,5 @@
+{-- The four error-correction levels: the same data needs more modules as the level rises. --}
+{qr CHIT level=L size=4}
+{qr CHIT level=M size=4}
+{qr CHIT level=Q size=4}
+{qr CHIT level=H size=4}

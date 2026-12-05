@@ -1,0 +1,7 @@
+{-- `2.4x` and `1x` on one line share a baseline, and the line is 2.4 lines tall; `vpos=middle` and `vpos=top` place the small text against the fractional heading's letters. --}
+{font=display}
+{size=2.4x}TEA{/size} on the baseline
+{size=2.4x}TEA{/size} {vpos=middle}in the middle{/vpos}
+{size=2.4x}TEA{/size} {vpos=top}at the top{/vpos}
+{size=1.5x}Mid{/size} {size=2.4x}TEA{/size} {size=1.2x vpos=middle}&{/size} {size=2.4x}CAKE{/size}
+next line

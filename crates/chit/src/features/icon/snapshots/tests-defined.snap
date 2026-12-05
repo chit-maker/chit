@@ -1,0 +1,57 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/defined.chit
+---
+== plan
+native ▣ Star ▣ again ▣ bar (icons as defined characters)
+native ▣ Bold ▣ Underlined (icons as defined characters)
+native ▣ Inverse (icons as defined characters)
+native ▣ Big (icons as defined characters)
+raster ▣ Wide (icon at 2x1: not its 1x drawing doubled)
+== problems
+== bytes
+ESC & 3 120 126 (define characters 120 to 126, 3 bytes tall, digest ce2c577d)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 120 121
+ESC % 0 (user characters off)
+" Star "
+ESC % 1 (user characters on)
+defined characters 120 121
+ESC % 0 (user characters off)
+" again "
+ESC % 1 (user characters on)
+defined characters 122
+ESC % 0 (user characters off)
+"  bar"
+LF
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" "
+ESC E 1 (bold)
+"Bold "
+ESC % 1 (user characters on)
+ESC E 0 (bold)
+defined characters 125 126
+ESC % 0 (user characters off)
+ESC - 1 (underline)
+" Underlined"
+LF
+ESC % 1 (user characters on)
+ESC - 0 (underline)
+defined characters 120 121
+ESC % 0 (user characters off)
+GS B 1 (inverse)
+" Inverse"
+LF
+ESC % 1 (user characters on)
+GS B 0 (inverse)
+GS ! 0x11 (size 2x2)
+defined characters 120 121
+ESC % 0 (user characters off)
+" Big"
+LF
+GS v 0 raster 144x30 dots, digest e640b32b
+GS ! 0x00 (size 1x1)
+ESC 2 (default line spacing)

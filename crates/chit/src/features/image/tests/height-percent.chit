@@ -1,0 +1,2 @@
+{-- A picture's height can't be a percentage: an error at the value, and the height follows the width (10ch). --}
+{image width=10ch height=50% data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}

@@ -1,0 +1,8 @@
+# A page of the printer's own, starting from CP437.
+[codepages]
+cp437 = 0
+
+[codepages.katakana]
+page = 1
+base = "cp437"
+chars = { 0xB1 = "ｱ", 0xB2 = "ｲ" }

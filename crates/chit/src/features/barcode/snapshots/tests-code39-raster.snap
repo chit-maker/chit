@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/code39-raster.chit
+---
+== plan
+native barcode
+raster picture 576x88 dots (box with a layer)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+GS h 60 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 69 "CHIT-42" (barcode)
+LF
+GS v 0 raster 576x88 dots, digest a68c4bbc
+ESC 2 (default line spacing)

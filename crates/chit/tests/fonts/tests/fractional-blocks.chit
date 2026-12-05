@@ -1,0 +1,10 @@
+{-- A `1.5x` price in a table `auto` column makes the column as wide as the text and the row 1.5 lines tall, and a `width=fit` box fits a `2.4x` heading without clipping it. --}
+{font=display}
+{table 1|auto align=left|right}
+{row}{cell}Flat white{/cell}{cell}{size=1.5x}4.50{/size}{/cell}{/row}
+{row}{cell}Banana bread{/cell}{cell}16.50{/cell}{/row}
+{/table}
+{box width=fit}
+{size=2.4x}Corner Cafe{/size}
+open daily
+{/box}

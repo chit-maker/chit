@@ -1,0 +1,7 @@
+name = "moves"
+double_byte = "gbk"
+double_byte_size = "16x16"
+
+[fonts]
+jp = "../../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["jp"]

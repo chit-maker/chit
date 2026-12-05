@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/examples/placed.chit
+---
+== plan
+raster picture 108x363 dots (a turned block is drawn)
+raster picture 60x72 dots (a turned block is drawn)
+== problems
+== bytes
+ESC a 2 (align)
+GS v 0 raster 344x435 dots, digest 75b353bd
+ESC a 0 (align)

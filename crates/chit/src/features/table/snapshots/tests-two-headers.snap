@@ -1,0 +1,38 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/two-headers.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ Corner Cafe                                  │
+native │ Item                                   Price │
+native ├──────────────────────────────────────────────┤
+native │ Tea                                    4.00  │
+native │ Coffee                                 5.50  │
+native └──────────────────────────────────────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ "
+ESC E 1 (bold)
+"Corner Cafe                                  "
+ESC E 0 (bold)
+"│"
+LF
+"│ "
+ESC E 1 (bold)
+"Item                                   Price "
+ESC E 0 (bold)
+"│"
+LF
+"├──────────────────────────────────────────────┤"
+LF
+"│ Tea                                    4.00  │"
+LF
+"│ Coffee                                 5.50  │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

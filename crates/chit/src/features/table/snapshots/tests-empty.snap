@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/empty.chit
+---
+== plan
+native Before
+native After
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+"After"
+LF
+ESC 2 (default line spacing)

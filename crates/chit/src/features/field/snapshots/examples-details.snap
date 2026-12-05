@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/examples/details.chit
+---
+== plan
+native NEW MEMBER
+native Bayside Bowls Club
+native ────────────────────────────────────────────────
+raster Name: [________________________________________] (a field is a drawn box)
+raster Phone: [_______________________________________] (a field is a drawn box)
+raster Email: [_______________________________________] (a field is a drawn box)
+raster Address: [_____________________________________] (a field is a drawn box)
+raster [______________________________________________] (a field is a drawn box)
+raster Date of birth: [__________] (a field is a drawn box)
+native (blank line)
+raster Signature: [___________________________________] (a field is a drawn box)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"NEW MEMBER"
+LF
+ESC E 0 (bold)
+"Bayside Bowls Club"
+LF
+"────────────────────────────────────────────────"
+LF
+ESC a 0 (align)
+GS v 0 raster 576x306 dots, digest 1845c470
+LF
+GS v 0 raster 576x105 dots, digest c68808a5
+ESC 2 (default line spacing)

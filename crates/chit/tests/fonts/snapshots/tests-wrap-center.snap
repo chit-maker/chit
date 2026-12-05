@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/wrap-center.chit
+---
+== plan
+raster Thank you for dining with us tonight. We hope to see you (font display is an outline font)
+raster again soon, and remember to ask about our winter menu. (font display is an outline font)
+== problems
+== bytes
+GS v 0 raster 568x60 dots, digest 80e042ad

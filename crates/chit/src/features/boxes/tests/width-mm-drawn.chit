@@ -1,0 +1,2 @@
+{-- `width=40mm` is 320 dots, not whole characters (26ch is 312), so the box is drawn that wide rather than narrowed. --}
+{box width=40mm}Flat white{/box}

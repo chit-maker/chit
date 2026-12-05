@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/stored-logos.bin
+---
+== notes
+warning[C044 preview-not-drawn]: logo Z9 isn't in the printer settings' [logos]: drawn as a box
+  --> byte 42
+  help: list it under [logos] with the file it came from
+warning[C044 preview-not-drawn]: logo 9 isn't in the printer settings' [logos]: drawn as a box
+  --> byte 53
+  help: list it under [logos] with the file it came from
+== bytes
+"FS p:"
+LF
+FS p 1 0 (print NV image 1)
+FS p 1 49 (print NV image 1)
+ESC a 1 (align)
+"GS ( L fn 69:"
+LF
+GS ( L print NV graphics "A1" 2x2
+GS ( L print NV graphics "Z9" 1x1
+FS p 9 0 (print NV image 9)
+ESC a 0 (align)
+GS ( [4C, 0C, 00, 30, 43, 30, 41, 31, 01, 08, 00, 01, 00, 31, FF] (graphics)
+GS ( [4C, 04, 00, 30, 40, 4B, 43] (graphics)
+GS ( [4C, 04, 00, 30, 42, 41, 31] (graphics)
+GS ( [4C, 02, 00, 30, 33] (graphics)
+FS q [01, 01, 00, 01, 00, FF, FF, FF, FF, FF, FF, FF, FF] (define NV images)
+"end"
+LF

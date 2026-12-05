@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/height-in-blocks.chit
+---
+== plan
+raster picture 360x102 dots (box containing a picture)
+raster picture 576x120 dots (table with a picture or rotated cell)
+== problems
+== bytes
+GS v 0 raster 576x222 dots, digest b07515da

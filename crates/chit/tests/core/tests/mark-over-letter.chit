@@ -1,0 +1,4 @@
+{-- A mark with no precomposed form (`q` + U+0308) takes no room and is drawn over its letter; the line goes raster, and the column after it still lines up. --}
+q̈xyz|
+qxyz|
+Ax̆x|

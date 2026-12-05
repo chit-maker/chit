@@ -1,0 +1,5 @@
+{-- With raster=never an icon prints as a stand-in square, `■`, in the room the icon took, with the warning. --}
+{raster=never}
+Done {icon tick}
+To do {icon checkbox}
+{/raster}

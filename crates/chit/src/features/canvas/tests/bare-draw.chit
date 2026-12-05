@@ -1,0 +1,7 @@
+{-- A `{draw}` outside a canvas makes its own: full width, as tall as the shape reaches (room for a stroke and arrowheads), at least a line. --}
+{draw line x1=0 y1=2 x2=100% y2=2 style=wavy}
+{draw circle x=50% y=6 r=5 fill=grey50}
+{draw text x=50% y=4 align=center text=Hello/}
+{draw line x1=5% y1=3 x2=95% y2=3 arrow=both}
+{draw rect x=10% y=1 w=30% h=4}
+{draw polygon points="0,0 10,8 20,0"}

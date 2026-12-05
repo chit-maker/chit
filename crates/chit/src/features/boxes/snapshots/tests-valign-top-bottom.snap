@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/valign-top-bottom.chit
+---
+== plan
+raster picture 144x76 dots (box containing tall text)
+raster picture 144x76 dots (box containing tall text)
+raster picture 240x120 dots (box with a fill)
+== problems
+== bytes
+GS v 0 raster 360x272 dots, digest 3f737897

@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/table-layer.chit
+---
+== plan
+raster picture 576x96 dots (table with a layer)
+== problems
+== bytes
+GS v 0 raster 576x96 dots, digest 2f4233d4

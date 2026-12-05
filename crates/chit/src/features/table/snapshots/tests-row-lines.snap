@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/row-lines.chit
+---
+== plan
+native Tea                                      │ 4.00
+native Cake                                     │ 6.50
+native ─────────────────────────────────────────┼──────
+native Total                                    │ 10.50
+native ┌──────────────────────────────────────┬───────┐
+native │ Tea                                  │ 4.00  │
+native  Cake                                   6.50 (lines 24 dots apart)
+native │ Total                                │ 10.50 │
+native └──────────────────────────────────────┴───────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"Tea                                      │ 4.00"
+LF
+"Cake                                     │ 6.50"
+LF
+"─────────────────────────────────────────┼──────"
+LF
+"Total                                    │ 10.50"
+LF
+"┌──────────────────────────────────────┬───────┐"
+LF
+"│ Tea                                  │ 4.00  │"
+LF
+" Cake                                   6.50"
+LF
+"│ Total                                │ 10.50 │"
+LF
+"└──────────────────────────────────────┴───────┘"
+LF
+ESC 2 (default line spacing)

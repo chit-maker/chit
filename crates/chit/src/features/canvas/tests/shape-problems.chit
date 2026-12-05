@@ -1,0 +1,8 @@
+{-- An unknown shape, a draw with no shape, a circle with no `r` and an ellipse with no `w`/`h` are errors, and nothing is drawn for them: the canvas holds only the rect. --}
+{canvas height=10mm}
+{draw hexagon x=5 y=5}
+{draw}
+{draw circle x=5 y=5}
+{draw ellipse x=20 y=5}
+{draw rect x=30 y=2 w=10 h=6}
+{/canvas}

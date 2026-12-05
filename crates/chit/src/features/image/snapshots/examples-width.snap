@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/examples/width.chit
+---
+== plan
+raster picture 80x67 dots (images are always raster)
+raster picture 144x120 dots (images are always raster)
+raster picture 288x240 dots (images are always raster)
+== problems
+hint[C056 realtime-in-picture]: this picture's data would hold a printer command (DLE EOT 8: asks for the printer's status): 1 dot cleared to break it
+  --> <chit>:1:1
+  |
+1 | {image cup.png width=10mm}
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a picture's data; the preview shows the dots as sent
+hint[C056 realtime-in-picture]: this picture's data would hold a printer command (DLE EOT 2: asks for the printer's status): 1 dot cleared to break it
+  --> <chit>:2:1
+  |
+2 | {image cup.png width=12ch}
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a picture's data; the preview shows the dots as sent
+hint[C056 realtime-in-picture]: this picture's data would hold a printer command (DLE ENQ 5: a real-time request to the printer): 6 dots cleared to break it
+  --> <chit>:3:1
+  |
+3 | {image cup.png width=50%}
+  | ^
+  help: a printer acts on these bytes wherever they come, even inside a picture's data; the preview shows the dots as sent
+== bytes
+GS v 0 raster 272x427 dots, digest 08e90e69

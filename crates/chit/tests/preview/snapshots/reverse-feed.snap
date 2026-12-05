@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/reverse-feed.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+"Line one"
+LF
+"Line two"
+LF
+ESC e [02] (reverse feed lines)
+"////////  printed over line one"
+LF

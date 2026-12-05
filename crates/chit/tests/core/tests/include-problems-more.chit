@@ -1,0 +1,4 @@
+{-- More include problems: an include with no file is an error; the same file included twice is a warning, and it prints both times. --}
+{include}
+{include parts/line.chit}
+{include parts/line.chit}

@@ -1,0 +1,114 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/pad-bad.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ old                                          │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ five                                         │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ negative                                     │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ percent                                      │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ ch down                                      │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ line across                                  │
+native └──────────────────────────────────────────────┘
+native ┌──────────────────────────────────────────────┐
+native │ empty                                        │
+native └──────────────────────────────────────────────┘
+== problems
+error[C004 bad-value]: `1|0` is the old across|down form: `pad=` is in CSS order now
+  --> <chit>:2:10
+  |
+2 | {box pad=1|0}old{/box}
+  |          ^
+  help: write `0,1` (top and bottom first, then left and right); it's taken as `0,1`
+error[C004 bad-value]: `pad` takes at most 4 values, not 5
+  --> <chit>:3:10
+  |
+3 | {box pad=1,2,3,4,5}five{/box}
+  |          ^
+  help: use 1 to 4 values in CSS order: `1` (all sides), `0,1` (top and bottom, then left and right), `0,1,2` (top, left and right, bottom) or `0,1,2,1` (top, right, bottom, left); it's taken as `0,1`
+error[C004 bad-value]: padding can't be negative: `-1`
+  --> <chit>:4:10
+  |
+4 | {box pad=-1}negative{/box}
+  |          ^
+  help: use `0` for none; it's taken as `0,1`
+error[C004 bad-value]: `10%` isn't a padding: `%` isn't allowed
+  --> <chit>:5:10
+  |
+5 | {box pad=10%}percent{/box}
+  |          ^
+  help: use lines (a bare number) down and `ch` across, or `mm` or `dots`; it's taken as `0,1`
+error[C004 bad-value]: `2ch` can't pad the top or bottom: `ch` is across
+  --> <chit>:6:10
+  |
+6 | {box pad=2ch}ch down{/box}
+  |          ^
+  help: one value pads all four sides: for the sides only, write `0,2ch`; it's taken as `0,1`
+error[C004 bad-value]: `1line` can't pad the left or right: a line is down
+  --> <chit>:7:10
+  |
+7 | {box pad=0,1line}line across{/box}
+  |          ^
+  help: use `ch` (a bare number), `mm` or `dots` for the left and right; it's taken as `0,1`
+error[C004 bad-value]: `pad` has an empty value
+  --> <chit>:8:10
+  |
+8 | {box pad=1,,2}empty{/box}
+  |          ^
+  help: use 1 to 4 values in CSS order: `1` (all sides), `0,1` (top and bottom, then left and right), `0,1,2` (top, left and right, bottom) or `0,1,2,1` (top, right, bottom, left); it's taken as `0,1`
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ old                                          │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ five                                         │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ negative                                     │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ percent                                      │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ ch down                                      │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ line across                                  │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+"┌──────────────────────────────────────────────┐"
+LF
+"│ empty                                        │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 2 (default line spacing)

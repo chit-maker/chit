@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/lines-disagree.chit
+---
+== plan
+native Tea                                        4.00
+native ────────────────────────────────────────────────
+native Cake                                       6.50
+native Scone                                      3.00
+native                                            ─────
+native Total                                      13.50
+== problems
+warning[C049 lines-disagree]: this row leaves out its top line, but the row on line 3 draws it: it's drawn
+  --> <chit>:4:14
+  |
+4 |   {row lines=none}{cell}Cake{/cell}{cell}6.50{/cell}{/row}
+  |              ^
+  help: make them agree: leave the line out of both, or draw it on both
+== bytes
+ESC 3 30 (line spacing)
+"Tea                                        4.00"
+LF
+"────────────────────────────────────────────────"
+LF
+"Cake                                       6.50"
+LF
+"Scone                                      3.00"
+LF
+"                                           ─────"
+LF
+"Total                                      13.50"
+LF
+ESC 2 (default line spacing)

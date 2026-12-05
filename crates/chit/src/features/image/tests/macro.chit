@@ -1,0 +1,6 @@
+{-- An embedded picture reused through a macro defined at the end, like a footnote, in a table cell and centred. --}
+{table auto|1}
+  {row}{cell}{logo}{/cell}{cell}Corner Cafe{/cell}{/row}
+{/table}
+{center}{logo}{/center}
+{def logo}{image width=6ch data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}{/def}

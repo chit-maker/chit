@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/space-between-items.chit
+---
+== plan
+native ▣ ▣ (icons as defined characters)
+raster [__] [__] (a field is a drawn box)
+native 19 05
+native a b
+== problems
+== bytes
+ESC & 3 125 126 (define characters 125 to 126, 3 bytes tall, digest 195c6bb7)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+LF
+GS v 0 raster 112x51 dots, digest cf83a007
+"19 05"
+LF
+ESC E 1 (bold)
+"a b"
+LF
+ESC E 0 (bold)
+ESC 2 (default line spacing)

@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/examples/stroke.chit
+---
+== plan
+raster Thin: [________________________________________] (a field is a drawn box)
+raster Usual: [_______________________________________] (a field is a drawn box)
+raster Heavy: [_______________________________________] (a field is a drawn box)
+== problems
+== bytes
+GS v 0 raster 576x153 dots, digest ea8e037b

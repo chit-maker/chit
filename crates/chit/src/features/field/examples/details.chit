@@ -1,0 +1,11 @@
+{center}{bold}NEW MEMBER{/bold}{/center}
+{center}Bayside Bowls Club{/center}
+{rule}
+Name: {field}
+Phone: {field}
+Email: {field}
+Address: {field}
+{field}
+Date of birth: {field width=12ch}
+
+Signature: {field height=12mm}

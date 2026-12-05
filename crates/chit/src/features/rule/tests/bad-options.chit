@@ -1,0 +1,4 @@
+{-- An unknown icon, a stroke that isn't a length and an unknown `align=` are errors; each rule still prints, without the bad option. --}
+{rule icon=nope}
+{rule stroke=abc}
+{rule align=middle}

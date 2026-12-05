@@ -1,0 +1,8 @@
+name = "moves-lacked"
+double_byte = "gbk"
+double_byte_size = "16x16"
+lacks = ["ESC $"]
+
+[fonts]
+jp = "../../../../../fonts/NotoSansJP-Bold-subset.ttf"
+fallback = ["jp"]

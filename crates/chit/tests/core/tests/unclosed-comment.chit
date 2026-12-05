@@ -1,0 +1,4 @@
+{-- A comment that's never closed is an error, and it runs to the end of the chit, so nothing after it prints. --}
+Before
+{-- this comment has no end
+After

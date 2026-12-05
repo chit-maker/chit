@@ -1,0 +1,4 @@
+{-- Code 128 sends set C digits a pair to a byte, so 16 then 04, 05 or 20 would send a real-time command: the set C run stops after the 16 and the next digit goes in set B, which scans the same. Control characters that make one (in set A) are an error, and the barcode is left out. --}
+{params kick}
+{barcode 12161604201605 text=none}
+{barcode $kick text=none}

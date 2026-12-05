@@ -1,0 +1,5 @@
+{-- Bar width is held to 2-6 dots and height to 1-255, with a warning: 1 and 9 wide come out 2 and 6, 0 high comes out 1, 300 high comes out 255. --}
+{barcode 42 width=1 height=0}
+{barcode 42 width=6 height=255}
+{barcode 42 width=9 height=40}
+{barcode 42 height=300}

@@ -1,0 +1,11 @@
+{-- Japanese in the printer's own Shift-JIS characters, wrapped in a narrow box: the same text as the drawn `japanese-wrap` in the languages tests, so the two can be compared. No spaces, so a line may break between most characters, but 。、」）？ and small kana and ー belong to what comes before, and 「（ to what comes after. --}
+{box width=20}
+{wrap}
+ありがとうございました。またのごらいてんを、おまちしております。「りょうしゅうしょ」は、こちらです（ぜいこみ）。ポイントカードはおもちですか？コーヒー、ショートケーキ…
+
+東京駅前店　合計　1,200円（税込）　注文番号 1234
+{/wrap}
+{/box}
+{box width=20}
+ありがとうございました。またのごらいてんを、おまちしております。
+{/box}

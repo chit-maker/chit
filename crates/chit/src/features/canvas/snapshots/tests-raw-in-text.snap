@@ -1,0 +1,28 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/raw-in-text.chit
+---
+== plan
+raster picture 576x80 dots (canvas)
+raster picture 576x72 dots (box with a layer)
+== problems
+error[C009 raw-in-canvas]: `{raw}` can't go inside a canvas
+  --> <chit>:3:24
+  |
+3 | {draw text x=5% y=50%}A{raw 1b 21 08}B{/draw}
+  |                        ^
+  help: a canvas is drawn as an image; put the raw bytes before or after it
+error[C009 raw-in-canvas]: `{raw}` can't go inside a canvas
+  --> <chit>:4:31
+  |
+4 | {draw text x=40% y=50% w=50%}C{raw 07}D{/draw}
+  |                               ^
+  help: a canvas is drawn as an image; put the raw bytes before or after it
+error[C009 raw-in-canvas]: `{raw}` can't go inside a canvas
+  --> <chit>:7:32
+  |
+7 | {front}{draw text x=50% y=50%}E{raw 07}F{/draw}{/front}
+  |                                ^
+  help: a canvas is drawn as an image; put the raw bytes before or after it
+== bytes
+GS v 0 raster 576x152 dots, digest 3ea9280b

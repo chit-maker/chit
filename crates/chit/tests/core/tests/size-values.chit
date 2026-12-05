@@ -1,0 +1,4 @@
+{-- Sizes: every whole size from 1x to 8x, width×height, and sizes out of range (`9x`, `0x`, `2x9`), which are errors and leave the size as it was. --}
+{size=8x}8{/size}{size=7x}7{/size}{size=6x}6{/size}{size=5x}5{/size}{size=4x}4{/size}
+{size=3x1}3x1{/size} {size=1x3}1x3{/size}
+{size=9x}nine{/size} {size=0x}zero{/size} {size=2x9}two{/size}

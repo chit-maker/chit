@@ -1,0 +1,63 @@
+{-- The prelude: built-in macros, written in chit and read by the same
+    reader as any chit. A chit's own definitions win over these.
+
+    Each definition has a comment just above it, which the reference
+    (`chit docs`) turns into a table: what it does, then a line
+    starting `Example:` with a one-line example. --}
+
+{-- Left-align lines (`align=left`).
+    Example: {left}Thanks for coming{/left} --}
+{def left align=left/}
+
+{-- Centre lines (`align=center`).
+    Example: {center}CORNER CAFE{/center} --}
+{def center align=center/}
+
+{-- Right-align lines (`align=right`).
+    Example: {right}Total $12.50{/right} --}
+{def right align=right/}
+
+{-- Justify wrapped lines to both edges (`align=justify`).
+    Example: {justify wrap}A long paragraph…{/justify} --}
+{def justify align=justify/}
+
+{-- Double width and height (`size=2x`): ESC/POS "double size".
+    Example: {big}TOTAL $12.50{/big} --}
+{def big size=2x/}
+
+{-- Triple width and height (`size=3x`).
+    Example: {huge}42{/huge} --}
+{def huge size=3x/}
+
+{-- Double width, normal height (`size=2x1`).
+    Example: {wide}TABLE 4{/wide} --}
+{def wide size=2x1/}
+
+{-- Normal width, double height (`size=1x2`).
+    Example: {tall}Order 117{/tall} --}
+{def tall size=1x2/}
+
+{-- The printer's small font (`font=mono-small`).
+    Example: {small}Prices include GST{/small} --}
+{def small font=mono-small/}
+
+{-- A literal opening brace, for when a backslash is awkward to type.
+    Example: Type {lb}name} to see your name --}
+{def lb}\{{/def}
+
+{-- A soft hyphen: a place a word may break, shown as `-` only if it
+    does. The body is U+00AD.
+    Example: Kanga{-}roo Island --}
+{def -}­{/def}
+
+{-- Beep the buzzer (`ESC B`), on printers that have one.
+    Example: Order ready{beep} --}
+{def beep}{raw 1b 42 03 02}{/def}
+
+{-- Open the cash drawer (`ESC p`).
+    Example: {drawer} --}
+{def drawer}{raw 1b 70 00 19 fa}{/def}
+
+{-- Ask the printer for its status (`DLE EOT 1`).
+    Example: {status} --}
+{def status}{raw 10 04 01}{/def}

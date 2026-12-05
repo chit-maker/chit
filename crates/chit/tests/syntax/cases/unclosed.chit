@@ -1,0 +1,5 @@
+{-- An unclosed tag: the `{` is text when another `{` comes first. A quote never closed ends at the first `}`. --}
+a {b {bold}c{/bold}
+price {5 {$total}
+{box title="x} a quote never closed: the tag ends at the first brace {/box}
+then a tag never closed {bold and more text

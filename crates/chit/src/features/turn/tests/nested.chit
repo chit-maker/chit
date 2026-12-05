@@ -1,0 +1,10 @@
+{-- Nested turns add up: a 90 inside a 90 reads upside down; a 270 inside a 90 adds up to 360, prints upright, and warns. --}
+{turn 90}
+Outer one
+{turn 90}Inner{/turn}
+{/turn}
+Between
+{turn 90}
+Outer two
+{turn 270}Upright{/turn}
+{/turn}

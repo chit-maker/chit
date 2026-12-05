@@ -1,0 +1,36 @@
+{
+  "name": "chit",
+  "displayName": "chit",
+  "description": "Highlighting for chit, a small language for thermal receipt printers",
+  "version": "0.5.0",
+  "publisher": "chit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chit-maker/chit"
+  },
+  "homepage": "https://chit-maker.github.io/chit/",
+  "private": true,
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "chit",
+        "aliases": ["chit"],
+        "extensions": [".chit"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "chit",
+        "scopeName": "source.chit",
+        "path": "./syntaxes/chit.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --skip-license"
+  }
+}

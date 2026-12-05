@@ -1,0 +1,6 @@
+{-- The built-in drawn icons sit in a line of text: the box is as tall as
+    a capital, on the baseline, with a little room either side. --}
+{icon checked} News headlines
+{icon checkbox} Weather
+Tick one: {icon checkbox} yes {icon checkbox} no {icon checked} maybe
+{center}{icon checked} Centred{/center}

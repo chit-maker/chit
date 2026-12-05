@@ -1,0 +1,85 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/long-word-position.chit
+---
+== plan
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Words like       │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ supercalifragili │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ stic and more    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ antidisestablish │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ment, all one    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ paragraph.       │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native Room                     Some
+native                          Accommodationarrangemen
+native                          ts
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ a {b}            │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Pneumonoultramic │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ roscopic         │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌─ Course ─────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ A                │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Theologicallyspe │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ akingonly and    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Floccinaucinihil │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ipilification    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Included:        │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Hippopotomonstro │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ sesquippedalioph │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ obia             │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+hint[C008 does-not-fit]: `Hippopotomonstrosesquippedaliophobia` doesn't fit the line, so it's broken between letters
+  --> parts/long-word.chit:1:25
+  help: widen the line, use a smaller font, or turn on `hyphenate`
+hint[C008 does-not-fit]: `supercalifragilistic` doesn't fit the line, so it's broken between letters
+  --> <chit>:3:32
+  |
+3 | {box width=20}Words like {bold}supercalifragilistic{/bold} and
+  |                                ^
+  help: widen the line, use a smaller font, or turn on `hyphenate`
+hint[C008 does-not-fit]: `antidisestablishment,` doesn't fit the line, so it's broken between letters
+  --> <chit>:4:6
+  |
+4 | more antidisestablishment, all one paragraph.{/box}
+  |      ^
+  help: widen the line, use a smaller font, or turn on `hyphenate`
+hint[C008 does-not-fit]: `Accommodationarrangements` doesn't fit the line, so it's broken between letters
+  --> <chit>:6:36
+  |
+6 |   {row}{cell}Room{/cell}{cell}Some Accommodationarrangements{/cell}{/row}
+  |                                    ^
+  help: widen the line, use a smaller font, or turn on `hyphenate`
+hint[C008 does-not-fit]: `Pneumonoultramicroscopic` doesn't fit the line, so it's broken between letters
+  --> <chit>:8:22
+  |
+8 | {box width=20}a \{b} Pneumonoultramicroscopic{/box}
+  |                      ^
+  help: widen the line, use a smaller font, or turn on `hyphenate`
+hint[C008 does-not-fit]: `Floccinaucinihilipilification` doesn't fit the line, so it's broken between letters
+  --> <chit>:10:42
+   |
+10 |   {box title=$title width=20}{$body} and Floccinaucinihilipilification{/box}
+   |                                          ^
+  help: widen the line, use a smaller font, or turn on `hyphenate`
+hint[C008 does-not-fit]: `Theologicallyspeakingonly` doesn't fit the line, so it's broken between letters
+  --> <chit>:12:22
+   |
+12 | {card title=Course}A Theologicallyspeakingonly{/card}
+   |                      ^
+  help: widen the line, use a smaller font, or turn on `hyphenate`
+== bytes
+GS v 0 raster 240x192 dots, digest 5c67960c
+ESC 3 30 (line spacing)
+"Room                     Some"
+LF
+"                         Accommodationarrangemen"
+LF
+"                         ts"
+LF
+GS v 0 raster 240x432 dots, digest 401eb139
+ESC 2 (default line spacing)

@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/fractional-mixed.chit
+---
+== plan
+raster TEA on the baseline (font display is an outline font)
+raster TEA in the middle (font display is an outline font)
+raster TEA at the top (font display is an outline font)
+raster Mid TEA & CAKE (font display is an outline font)
+raster next line (font display is an outline font)
+== problems
+== bytes
+GS v 0 raster 336x318 dots, digest f4d5d310

@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/examples/underline.chit
+---
+== plan
+native CARD DETAILS
+native (blank line)
+native Card number
+native Name on card
+native Expiry
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+"CARD DETAILS"
+LF
+LF
+ESC E 0 (bold)
+ESC - 1 (underline)
+"Card number                                     "
+LF
+"Name on card                                    "
+LF
+"Expiry                                          "
+LF
+ESC - 0 (underline)
+ESC 2 (default line spacing)

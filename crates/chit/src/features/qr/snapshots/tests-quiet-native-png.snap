@@ -1,0 +1,6 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/quiet-native.chit
+extension: png
+snapshot_kind: binary
+---

@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/assign-extra-modes.chit
+---
+== plan
+raster TEA in the middle (text raised off the baseline (vpos))
+native Two lines (lines 60 dots apart)
+native spaced apart (lines 60 dots apart)
+== problems
+== bytes
+GS v 0 raster 280x90 dots, digest 86cfba16
+ESC 3 60 (line spacing)
+GS ! 0x11 (size 2x2)
+"Two lines"
+LF
+"spaced apart"
+LF
+GS ! 0x00 (size 1x1)
+ESC 2 (default line spacing)

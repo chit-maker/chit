@@ -1,0 +1,16 @@
+{-- With wrap off, each source line too long for its box breaks on its own: the same English lines as `wrap-english` (URLs, slashes, numbers, prices, dashes, quotes, brackets) in a box 20 characters wide. --}
+{box width=20}
+See https://example.com/menu/today?table=12&seat=3 for details.
+Pickup/delivery: either/or, and/or 1/2 kg, 3/4 cup.
+N/A, A/C, km/h, see www.example.com/menu/today/specials.
+Total 1,234,567.89 then 12.50 then $1,250.00 and 99.95% off.
+Prices: $12.50, €9.90, 12.50€, ¥1,200, £3.20 each.
+Ask for e.g. oat milk, i.e. no dairy, etc. at no cost.
+Open 9am–5pm—every day—except 25–26 Dec, 2026-12-24.
+She said "it's lovely" and 'quite nice' (really) [sic] ok.
+It’s “curly” ‘quoted’ «French» text, and a ref [12] (see p. 4).
+Words like supercalifragilistic and antidisestablishment.
+Call 0412-345-678 or +61 8 8123 4567, ref A-1234-B, well-known.
+Hello, world! Really? Yes: fine; done... OK. Wait…what?
+Order #12345 x2 @ 3.50 = 7.00 & tip 10% (GST incl.)
+{/box}

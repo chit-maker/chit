@@ -1,0 +1,9 @@
+{-- An Arabic paragraph with its own comma and question mark, numbers and brackets wraps between words, then each line is put right to left; justified, and with wrap off in a narrow box. --}
+{wrap}
+شكرا لزيارتكم! المجموع: 125.50 ريال (شامل الضريبة)، هل تريد الفاتورة؟ نتمنى لكم يوما سعيدا.
+
+{justify}شكرا لزيارتكم! المجموع: 125.50 ريال (شامل الضريبة)، هل تريد الفاتورة؟ نتمنى لكم يوما سعيدا.{/justify}
+{/wrap}
+{box width=20}
+المجموع: 125.50 ريال (شامل الضريبة)، شكرا.
+{/box}

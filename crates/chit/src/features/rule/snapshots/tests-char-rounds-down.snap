@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/char-rounds-down.chit
+---
+== plan
+native **************************************
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 2 (align)
+"**************************************"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

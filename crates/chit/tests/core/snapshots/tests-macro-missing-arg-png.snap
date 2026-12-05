@@ -1,0 +1,6 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/macro-missing-arg.chit
+extension: png
+snapshot_kind: binary
+---

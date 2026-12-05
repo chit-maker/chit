@@ -1,0 +1,9 @@
+Plain {bold}bold{/bold} {underline}underline{/underline} {inverse} inverse {/inverse}
+{italic}italic{/italic} and {strike}strike{/strike} are raster
+{center}Centred{/center}
+{right}Right{/right}
+{big}Big{/big} {wide}Wide{/wide} {tall}Tall{/tall} {huge}Huge{/huge}
+{small}Small font: the printer's Font B{/small}
+{font=spleen}Spleen raster font{font=default}
+{align=center}Centre by assignment
+{align=default}Back to the start value

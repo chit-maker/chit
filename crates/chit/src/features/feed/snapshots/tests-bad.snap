@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/tests/bad.chit
+---
+== plan
+native A B
+native feed 30 dots
+native C
+== problems
+error[C004 bad-value]: `wide` is not a length for `n`: use a number with `ch`, `line`, `mm`, `dots` or `%`
+  --> <chit>:2:9
+  |
+2 | A{space wide}B
+  |         ^
+error[C004 bad-value]: `far` is not a length for `n`: use a number with `ch`, `line`, `mm`, `dots` or `%`
+  --> <chit>:3:7
+  |
+3 | {feed far}
+  |       ^
+== bytes
+ESC 3 30 (line spacing)
+"A B"
+LF
+ESC J 30 (feed dots)
+"C"
+LF
+ESC 2 (default line spacing)

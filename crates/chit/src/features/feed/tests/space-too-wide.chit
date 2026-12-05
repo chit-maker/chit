@@ -1,0 +1,5 @@
+{-- A space wider than what's left of the line stops at its end, with a warning, and the next word starts the next line whole; a `100%` space at a line's start fills that line, with no blank line added. --}
+Left{space 45}Right
+A{space 100%}B
+{space 100%}C
+D

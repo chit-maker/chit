@@ -1,0 +1,5 @@
+{-- A box inside a box: the inner one fills the outer's inside, and both stay native. --}
+{box title=Outer width=40}
+{box border=double title=Inner}nested{/box}
+{center}{box width=fit}fit{/box}{/center}
+{/box}

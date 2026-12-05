@@ -1,0 +1,4 @@
+{-- A parameter's value in Hindi is shaped like any text. --}
+{params name}
+{bold}{$name}{/bold}
+नमस्ते {$name}!

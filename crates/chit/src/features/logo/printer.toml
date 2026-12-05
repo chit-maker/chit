@@ -1,0 +1,10 @@
+# The logo tests' printer: what it holds, and one it doesn't.
+name = "logos"
+
+[logos]
+A1 = "logos/shop.png"
+B2 = { file = "logos/stamp.png", dither = "floyd", width = "20mm" }
+C3 = "logos/broken.png"
+W1 = { file = "logos/shop.png", width = "80mm" }
+1  = "logos/shop.png"
+2  = { file = "logos/stamp.png", stored = false }

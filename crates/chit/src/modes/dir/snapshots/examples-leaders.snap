@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/examples/leaders.chit
+---
+== plan
+raster קפה .......................................12.50 (`ק` isn't in any code page this printer has)
+native Total......................................32.50
+raster קפה .......................................12.50 (`ק` isn't in any code page this printer has)
+native Flat white..................................4.50
+== problems
+== bytes
+GS v 0 raster 576x30 dots, digest e35e08eb
+ESC 3 30 (line spacing)
+"32.50......................................Total"
+LF
+GS v 0 raster 576x30 dots, digest 2d8ff0fa
+"Flat white..................................4.50"
+LF
+ESC 2 (default line spacing)

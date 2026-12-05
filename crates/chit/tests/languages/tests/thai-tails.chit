@@ -1,0 +1,4 @@
+{-- On a printer whose lines are 24 dots apart, a letter's deep tail (ฎุ, ฤ) and Devanagari's ु and ृ reach below the line, so it grows below to fit them. A line without them keeps its 24 dots. --}
+ฤดูฝน ฎุ ญ
+गुरु कृपा
+ข้าวผัด

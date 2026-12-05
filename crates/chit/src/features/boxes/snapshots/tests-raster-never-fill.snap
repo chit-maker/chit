@@ -1,0 +1,40 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raster-never-fill.chit
+---
+== plan
+native ┌──────────────────────────────────────────────┐
+native │ filled                                       │
+native └──────────────────────────────────────────────┘
+native   black, rounded
+== problems
+warning[C076 cannot-draw]: this box needs drawing (`fill=grey25`), and raster=never forbids it: it has no fill
+  --> <chit>:3:11
+  |
+3 | {box fill=grey25}filled{/box}
+  |           ^
+  help: allow drawing here (`raster=auto`), or leave out `fill`
+warning[C076 cannot-draw]: this box needs drawing (`fill=black`), and raster=never forbids it: it has no fill
+  --> <chit>:4:23
+  |
+4 | {box border=none fill=black corners=rounded pad=0,2}black, rounded{/box}
+  |                       ^
+  help: allow drawing here (`raster=auto`), or leave out `fill`
+warning[C076 cannot-draw]: this box needs drawing (`corners=rounded`), and raster=never forbids it: its corners are square
+  --> <chit>:4:37
+  |
+4 | {box border=none fill=black corners=rounded pad=0,2}black, rounded{/box}
+  |                                     ^
+  help: allow drawing here (`raster=auto`), or leave out `corners`
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────────────────────────────────┐"
+LF
+"│ filled                                       │"
+LF
+"└──────────────────────────────────────────────┘"
+LF
+ESC 3 30 (line spacing)
+"  black, rounded"
+LF
+ESC 2 (default line spacing)

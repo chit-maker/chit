@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/code128-sets.chit
+---
+== plan
+native barcode
+native barcode
+native barcode
+native barcode
+native barcode
+native barcode
+native barcode
+native barcode
+== problems
+== bytes
+ESC 3 30 (line spacing)
+GS h 60 (bar height)
+GS w 2 (bar width)
+GS H 0 (bar text)
+GS k 73 "{C123456" (barcode)
+LF
+GS k 73 "{C1234{BAB" (barcode)
+LF
+GS k 73 "{BAB{C1234" (barcode)
+LF
+GS k 73 "{BAB{C123456{BCD" (barcode)
+LF
+GS k 73 "{BAB1234CD" (barcode)
+LF
+GS k 73 "{B1{C2345{BAB" (barcode)
+LF
+GS k 73 "{BAB1{C234567" (barcode)
+LF
+GS k 73 "{ATAB	{Bx" (barcode)
+LF
+ESC 2 (default line spacing)

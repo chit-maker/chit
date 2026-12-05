@@ -1,0 +1,7 @@
+{-- Both 30 x 15 mm, boxed to show the space each fills. --}
+{table 1|1 align=center}
+{row}
+  {cell}{box width=fit pad=0}{image cup.png width=30mm height=15mm}{/box}fit=contain{/cell}
+  {cell}{box width=fit pad=0}{image cup.png width=30mm height=15mm fit=cover}{/box}fit=cover{/cell}
+{/row}
+{/table}

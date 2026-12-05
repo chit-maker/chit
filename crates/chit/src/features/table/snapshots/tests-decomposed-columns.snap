@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/decomposed-columns.chit
+---
+== plan
+native ┌────────┐
+native │ Café 1 │
+native │ Café 2 │
+raster │ q̈x   3 │ (a mark (U+0308) drawn over its letter)
+raster │ ▣▣ 4 │ (emoji `👨‍👩‍👧` is always drawn)
+native └────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌────────┐"
+LF
+"│ Café 1 │"
+LF
+"│ Café 2 │"
+LF
+GS v 0 raster 120x48 dots, digest c110f24d
+"└────────┘"
+LF
+ESC 2 (default line spacing)

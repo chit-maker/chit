@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/in-a-turn.chit
+---
+== plan
+raster picture 51x168 dots (a turned block is drawn)
+raster picture 51x132 dots (a turned block is drawn)
+== problems
+== bytes
+GS v 0 raster 56x300 dots, digest fc7f69b9

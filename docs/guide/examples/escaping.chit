@@ -1,0 +1,8 @@
+{-- Corner Cafe: the daily specials board --}
+{--
+  A comment can run over several lines.
+  A line holding only a comment prints nothing.
+--}
+Soup of the day{-- changes daily --}{leader}9.50
+Type \{name} or {lb}name} to print a brace.
+A } on its own prints as typed, as does C:\Menu.

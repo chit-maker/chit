@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/raw/tests/mid-line.chit
+---
+== plan
+native Before
+native raw 1 bytes (a command that changes no print settings)
+native after
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+07 (unknown)
+"after"
+LF
+ESC 2 (default line spacing)

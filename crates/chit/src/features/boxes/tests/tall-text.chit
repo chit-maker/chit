@@ -1,0 +1,10 @@
+{-- Text taller than a line can't sit between single-height border characters, so the box is drawn. --}
+{center}
+{box width=fit title="THE TOTAL SPENT WAS:"}
+{huge}£5.14{/huge}
+{/box}
+{/center}
+{box width=30}
+{big}Table 4{/big}
+Two flat whites
+{/box}

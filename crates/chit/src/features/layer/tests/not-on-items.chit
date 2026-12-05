@@ -1,0 +1,5 @@
+{-- `behind=` is for blocks; on an item it's an unknown option. --}
+{rule behind=frame}
+{box behnd=frame}
+A typo in a provided option.
+{/box}

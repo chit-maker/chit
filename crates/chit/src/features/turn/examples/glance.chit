@@ -1,0 +1,14 @@
+{turn 90}
+{table 1|auto border=double lines=cols pad=1,2}
+{row}{cell}
+{huge}{bold}TRIVIA NIGHT{/bold}{/huge}
+{big}Corner Cafe{/big}
+Friday 28 November, doors 6:30
+Team{leader}The Quizzly Bears
+Players{leader}6
+Entry{leader}$30.00 paid
+{/cell}{cell center}{big}TABLE{/big}
+{size=6x}{bold}4{/bold}{/size}
+{/cell}{/row}
+{/table}
+{/turn}

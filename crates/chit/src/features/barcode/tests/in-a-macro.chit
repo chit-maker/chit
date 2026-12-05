@@ -1,0 +1,6 @@
+{-- A barcode inside a macro, its data passed in. --}
+{def ticket n}
+Ticket {$n}
+{barcode $n type=code39 height=40}
+{/def}
+{ticket n=A-17}

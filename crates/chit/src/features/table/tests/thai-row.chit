@@ -1,0 +1,9 @@
+{-- A row with a tone mark stacked over a vowel (น้ำ, ที่) grows to fit it. Without lines down the table, the row's line grows in text; with them, the table is drawn, the row is that much taller, and the lines run past it unbroken. --}
+{table auto|1|auto align=left|left|right}
+  {row}{cell}น้ำ{/cell}{cell}Water{/cell}{cell}฿20{/cell}{/row}
+  {row}{cell}ข้าว{/cell}{cell}Rice{/cell}{cell}฿30{/cell}{/row}
+{/table}
+{table auto|1|auto align=left|left|right border=single lines=cols}
+  {row}{cell}น้ำ{/cell}{cell}Water{/cell}{cell}฿20{/cell}{/row}
+  {row}{cell}ข้าว{/cell}{cell}Rice{/cell}{cell}฿30{/cell}{/row}
+{/table}

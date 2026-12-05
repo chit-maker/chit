@@ -1,0 +1,7 @@
+{-- A `1|1` table in a turn without a length: measured, it is as wide as its share columns need, in their proportions, for each to fit its longest line (17ch each), not the unlimited room; nothing breaks. --}
+{turn 90}
+{table 1|1 border=single lines=cols}
+{row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+{row}{cell}Long black coffee{/cell}{cell}5.00{/cell}{/row}
+{/table}
+{/turn}

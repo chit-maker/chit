@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/double-strike.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+"plain "
+ESC G [01] (double-strike)
+"double-strike"
+ESC G [00] (double-strike)
+" plain "
+ESC E 1 (bold)
+"bold"
+LF

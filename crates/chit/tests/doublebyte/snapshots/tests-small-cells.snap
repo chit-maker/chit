@@ -1,0 +1,41 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/small-cells.chit
+---
+== plan
+native 牛肉定食 .....................................12.50 (the printer's own GB2312 characters)
+native Tea 茶 ......................................3.00 (the printer's own GB2312 characters)
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 欢迎光临！本店营业时间： │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 上午九点至晚上十点。   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native 大米 (the printer's own GB2312 characters)
+raster 牛肉 Beef (raster=always)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+double-byte "牛肉定食" (C5 A3 C8 E2 B6 A8 CA B3)
+FS . (kanji mode off)
+ESC $ [48, 00] (absolute position)
+".....................................12.50"
+LF
+"Tea "
+FS & (kanji mode on)
+double-byte "茶" (B2 E8)
+FS . (kanji mode off)
+ESC $ [48, 00] (absolute position)
+"......................................3.00"
+LF
+GS v 0 raster 240x96 dots, digest 0fe28efc
+FS & (kanji mode on)
+FS ! 0x0c (kanji size 2x2)
+GS ! 0x11 (size 2x2)
+double-byte "大米" (B4 F3 C3 D7)
+LF
+GS v 0 raster 96x30 dots, digest 58bf35f5
+FS . (kanji mode off)
+FS ! 0x00 (kanji size 1x1)
+GS ! 0x00 (size 1x1)
+ESC 2 (default line spacing)

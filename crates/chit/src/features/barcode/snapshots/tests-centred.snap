@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/centred.chit
+---
+== plan
+native barcode
+native barcode
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+GS h 60 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 73 "{BCHIT-42" (barcode)
+LF
+ESC a 2 (align)
+GS k 73 "{BCHIT-42" (barcode)
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

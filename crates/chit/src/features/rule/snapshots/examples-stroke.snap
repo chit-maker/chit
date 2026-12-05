@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/examples/stroke.chit
+---
+== plan
+raster picture 576x30 dots (solid rule is drawn)
+raster picture 576x30 dots (solid rule is drawn)
+raster picture 576x30 dots (solid rule is drawn)
+raster picture 576x30 dots (dashed rule is drawn)
+== problems
+== bytes
+GS v 0 raster 576x120 dots, digest 377b6da0

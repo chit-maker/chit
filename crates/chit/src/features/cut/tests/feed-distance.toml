@@ -1,0 +1,4 @@
+# Feeds 10 mm before cutting, with the blade 20 mm from the head.
+name = "long-feed"
+feed_before_cut_mm = 10.0
+blade_gap_mm = 20.0

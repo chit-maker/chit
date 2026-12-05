@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/not-on-containers.chit
+---
+== plan
+native A
+== problems
+error[C005 unknown-option]: `table` has no option `icon`
+  --> <chit>:2:8
+  |
+2 | {table icon=tick}
+  |        ^
+  help: options: widths, align, leader, border, lines, pad
+== bytes
+ESC 3 30 (line spacing)
+"A"
+LF
+ESC 2 (default line spacing)

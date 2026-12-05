@@ -1,0 +1,16 @@
+{-- The same English paragraphs as `wrap-english`, justified: both edges line up, except on each paragraph's last line. --}
+{box width=20}
+{wrap justify}
+See https://example.com/menu/today?table=12&seat=3 for details.
+
+Pickup/delivery: either/or, and/or 1/2 kg, 3/4 cup.
+
+Total 1,234,567.89 then 12.50 then $1,250.00 and 99.95% off.
+
+Open 9am–5pm—every day—except 25–26 Dec, 2026-12-24.
+
+She said "it's lovely" and 'quite nice' (really) [sic] ok.
+
+Call 0412-345-678 or +61 8 8123 4567, ref A-1234-B, well-known.
+{/wrap}
+{/box}

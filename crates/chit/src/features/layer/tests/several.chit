@@ -1,0 +1,8 @@
+{-- `behind=` takes a `|` list, drawn in order, and a block can have `front=` as well; the front is drawn over the text. --}
+{def frame}{draw rect x=0 y=0 w=100% h=100% corner=2}{/def}
+{def dots}{draw rect x=0 y=0 w=100% h=100% fill=dots stroke=1dots}{/def}
+{def cross}{draw line x1=0 y1=0 x2=100% y2=100%}{/def}
+{box border=none behind="dots|frame" front=cross}
+Two layers behind
+and one in front
+{/box}

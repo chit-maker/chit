@@ -1,0 +1,25 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/examples/tables.chit
+---
+== plan
+raster ┌──────────────────────────────────────┬───────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ מנה                                 │ מחיר  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ├──────────────────────────────────────┼───────┤ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Espresso                             │ 9.00  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ פלאפל                               │ 25.00 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────┴───────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+native Flat white ................................ 4.50
+native Muffin ...................................  5.00
+raster קפה הפוך .................................  14.00 (`ק` isn't in any code page this printer has)
+raster  .................................. שוקו חם 12.00 (`ש` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 576x144 dots, digest c7dab71e
+ESC 3 30 (line spacing)
+"4.50 ................................ Flat white"
+LF
+"Muffin ...................................  5.00"
+LF
+GS v 0 raster 576x60 dots, digest 0c99bd88
+ESC 2 (default line spacing)

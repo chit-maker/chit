@@ -1,0 +1,32 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/blank-middle.chit
+---
+== plan
+native ┌───────────────┬───────────────┬──────────────┐
+native │ A             │ B             │ C            │
+native │               ├───────────────┤              │
+native │ D             │               │ F            │
+native │               ├───────────────┤              │
+native │ G             │ H             │ I            │
+native └───────────────┴───────────────┴──────────────┘
+raster picture 576x168 dots (table with a filled cell)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────┬───────────────┬──────────────┐"
+LF
+"│ A             │ B             │ C            │"
+LF
+"│               ├───────────────┤              │"
+LF
+"│ D             │               │ F            │"
+LF
+"│               ├───────────────┤              │"
+LF
+"│ G             │ H             │ I            │"
+LF
+"└───────────────┴───────────────┴──────────────┘"
+LF
+GS v 0 raster 576x168 dots, digest c6eb411d
+ESC 2 (default line spacing)

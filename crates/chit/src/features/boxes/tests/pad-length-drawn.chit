@@ -1,0 +1,6 @@
+{-- A drawn box keeps a top or bottom `pad` given as a length, to the dot, with no warning. The order number: 8 dots above and below a 60-dot line, 76 dots tall. A fill and a title: 8 dots between the title's line and the text, 1mm (8 dots) below. Inside a drawn box, which keeps its own 8 dots; in a table cell; and turned, where the 8 dots run across. The sides stay in whole `ch`. --}
+{center}{box border=none fill=black width=fit pad=8dots,2}{size=2x}686{/size}{/box}{/center}
+{box fill=grey25 title=Order width=20 pad=8dots,1,1mm}Flat white{/box}
+{box width=30 pad=8dots,2}{box border=none fill=black width=fit pad=8dots,2}{size=2x}686{/size}{/box}{/box}
+{table auto|1}{row}{cell}{box border=none fill=black width=fit pad=8dots,1}in a cell{/box}{/cell}{cell}beside it{/cell}{/row}{/table}
+{turn 90}{box border=none fill=black width=fit pad=8dots,1}686{/box}{/turn}

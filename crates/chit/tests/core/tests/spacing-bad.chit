@@ -1,0 +1,4 @@
+{-- A spacing that isn't a length or a multiple is an error, and the spacing stays as it was. --}
+{spacing=wide}
+Natural spacing
+Still natural

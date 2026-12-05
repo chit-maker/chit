@@ -1,0 +1,48 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/title-too-long.chit
+---
+== plan
+native ┌─ A title mu ─┐
+native │ x            │
+native └──────────────┘
+native ┌─[ Also too ]─┐
+native │ x            │
+native └──────────────┘
+native ┌─ Just fits ──┐
+native │ x            │
+native └──────────────┘
+== problems
+warning[C008 does-not-fit]: the title is cut to `A title mu`: the box has room for 10 characters
+  --> <chit>:2:21
+  |
+2 | {box width=16 title="A title much too long for this"}x{/box}
+  |                     ^
+  help: shorten the title, or widen the box (`width=fit` makes room for it)
+warning[C008 does-not-fit]: the title is cut to `Also too`: the box has room for 8 characters
+  --> <chit>:3:21
+  |
+3 | {box width=16 title="Also too long here" title-ends=bracket}x{/box}
+  |                     ^
+  help: shorten the title, or widen the box (`width=fit` makes room for it)
+== bytes
+ESC 3 24 (line spacing)
+"┌─ A title mu ─┐"
+LF
+"│ x            │"
+LF
+"└──────────────┘"
+LF
+"┌─[ Also too ]─┐"
+LF
+"│ x            │"
+LF
+"└──────────────┘"
+LF
+"┌─ Just fits ──┐"
+LF
+"│ x            │"
+LF
+"└──────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,4 @@
+{-- A banner 400 mm long, big text in a border: 3200 rows go out as four images (1024, 1024, 1024, 128 rows), and the preview shows no seam between them. --}
+{turn 90 length=400mm}
+{box thick}{center}{size=8x}{bold}GRAND OPENING{/bold}{/size}{/center}{/box}
+{/turn}

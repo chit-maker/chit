@@ -1,0 +1,5 @@
+{-- Thai and Hindi in table cells: each cell is shaped and sized around its text. --}
+{table auto|1|auto align=left|left|right border=single lines=cols}
+  {row}{cell}ข้าวผัด{/cell}{cell}Fried rice{/cell}{cell}฿60{/cell}{/row}
+  {row}{cell}पनीर टिक्का{/cell}{cell}Paneer tikka{/cell}{cell}₹ 180{/cell}{/row}
+{/table}

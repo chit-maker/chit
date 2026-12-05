@@ -1,0 +1,6 @@
+{-- An icon at the start of the rule: full width, narrower, and in a box. --}
+{rule icon=scissors}
+{rule dashed width=60% icon=star}
+{box width=30}
+{rule dotted icon=pin}
+{/box}

@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/codepages/tests/mid-line.chit
+---
+== plan
+raster Grüße ║ €5 Борщ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 184x24 dots, digest 984a325d

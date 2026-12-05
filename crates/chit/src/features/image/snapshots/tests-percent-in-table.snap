@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/percent-in-table.chit
+---
+== plan
+raster picture 576x24 dots (table with a picture or rotated cell)
+== problems
+== bytes
+GS v 0 raster 440x24 dots, digest 277448d9

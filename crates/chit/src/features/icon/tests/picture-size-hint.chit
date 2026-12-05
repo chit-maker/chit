@@ -1,0 +1,5 @@
+{-- A picture icon not a multiple of 24 dots high gets a hint, at each use; a 48-dot one scales down to the text with no hint. --}
+{def icon.odd}{image data=iVBORw0KGgoAAAANSUhEUgAAABQAAAAUAQAAAACl8iCgAAAAPklEQVR4nA3MsRVAMAAFwL+BkYxihJQKj4xkBCMYwQgpFR5xxbWXZMjYWyYKMwsrG7VycNG4eXj56IWdM64feUEpazFQe0AAAAAASUVORK5CYII=}{/def}
+{def icon.crisp}{image data=iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQAAAAB/ecQqAAAAZElEQVR4nC3QsRECIRRFUTqzFEswNHBcOpNOpAPJlhmRjzseb3Kil7yUdFpHkc644Iob7tiQMwoqGjoGJgIro6CioWNgInAMfxRUNHQMTARWRkFFQ8fARGBteOCJF3a88fn/+AVX7PZGrcuhxgAAAABJRU5ErkJggg==}{/def}
+{icon odd} 20 dots, {icon crisp} 48 dots
+{big}{icon odd} and {icon crisp}{/big}

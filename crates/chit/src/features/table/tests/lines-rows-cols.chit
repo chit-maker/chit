@@ -1,0 +1,10 @@
+{-- `lines=rows` puts a line between rows only, and `lines=cols` between columns only; with no border, neither reaches past the table's edge. --}
+{table 1|auto|auto lines=rows}
+{row}{cell}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+{row}{cell}Coffee{/cell}{cell}1{/cell}{cell}5.50{/cell}{/row}
+{row}{cell}Cake{/cell}{cell}3{/cell}{cell}18.00{/cell}{/row}
+{/table}
+{table 1|auto|auto lines=cols}
+{row}{cell}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+{row}{cell}Coffee{/cell}{cell}1{/cell}{cell}5.50{/cell}{/row}
+{/table}

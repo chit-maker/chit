@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/in-a-macro.chit
+---
+== plan
+native ▣ star (icons as defined characters)
+native ▣ clock (icons as defined characters)
+== problems
+== bytes
+ESC & 3 123 126 (define characters 123 to 126, 3 bytes tall, digest 818655eb)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" star"
+LF
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" clock"
+LF
+ESC 2 (default line spacing)

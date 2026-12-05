@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/moves.chit
+---
+== plan
+native 牛肉定食 .....................................12.50 (the printer's own GBK characters)
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │                                          大米 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 茶 ......................................3.00 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+double-byte "牛肉定食" (C5 A3 C8 E2 B6 A8 CA B3)
+FS . (kanji mode off)
+ESC $ [48, 00] (absolute position)
+".....................................12.50"
+LF
+GS v 0 raster 576x96 dots, digest 4b579e1a
+ESC 2 (default line spacing)

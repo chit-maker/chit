@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/extra-cells.chit
+---
+== plan
+native Tea                 4.00
+native Coffee              5.50               large oat
+== problems
+warning[C083 too-many-cells]: this row has more cells than the table's 2 columns
+  --> <chit>:4:42
+  |
+4 | {row}{cell}Coffee{/cell}{cell}5.50{/cell}{cell}large{/cell}{cell}oat{/cell}{/row…
+  |                                          ^
+  help: each extra cell gets an `auto` column: add a width for it to `1|1`
+== bytes
+ESC 3 30 (line spacing)
+"Tea                 4.00"
+LF
+"Coffee              5.50               large oat"
+LF
+ESC 2 (default line spacing)

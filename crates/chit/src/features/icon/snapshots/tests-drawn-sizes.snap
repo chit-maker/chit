@@ -1,0 +1,25 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/drawn-sizes.chit
+---
+== plan
+native ▣ Hxg ▣ 1x (icons as defined characters)
+raster ▣ Hxg ▣ 2x (icon at 2x2: not its 1x drawing doubled)
+raster ▣ Hxg ▣ 1x (icon)
+raster ▣ Hxg ▣ 2x (icon)
+raster ▣ Hxg ▣ 2.4x (icon)
+== problems
+== bytes
+ESC & 3 123 126 (define characters 123 to 126, 3 bytes tall, digest 358970ed)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" Hxg "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" 1x"
+LF
+GS v 0 raster 352x222 dots, digest 14ed4b09
+ESC 2 (default line spacing)

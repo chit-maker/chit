@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/text-options.chit
+---
+== plan
+raster picture 576x320 dots (canvas)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 528x320 dots, digest 70217284
+ESC a 0 (align)

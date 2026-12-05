@@ -1,0 +1,9 @@
+{-- A drawn box is as tall as a native one: inside a border its lines are 24 dots apart, as native box lines are so their borders join. The native box is four lines of 24 dots, 96; the drawn one (its width isn't whole characters) a picture 96 dots tall. --}
+{box}
+One
+Two
+{/box}
+{box width=60%}
+One
+Two
+{/box}

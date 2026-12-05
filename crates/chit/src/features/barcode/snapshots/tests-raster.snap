@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/raster.chit
+---
+== plan
+raster barcode (the settings don't say the printer makes its own barcodes (`native_barcode`))
+raster barcode (the settings don't say the printer makes its own barcodes (`native_barcode`))
+raster barcode (the settings don't say the printer makes its own barcodes (`native_barcode`))
+raster barcode (the settings don't say the printer makes its own barcodes (`native_barcode`))
+raster barcode (the settings don't say the printer makes its own barcodes (`native_barcode`))
+raster barcode (the settings don't say the printer makes its own barcodes (`native_barcode`))
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 288x470 dots, digest 9b91f2c8
+ESC a 0 (align)

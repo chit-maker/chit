@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/raw/tests/param-refused.chit
+---
+== plan
+native raw 4 bytes (a command that changes no print settings)
+== problems
+error[C062 param-refused]: a parameter's value can't give the raw bytes: the caller doesn't let values decide which file, URL or raw bytes chit uses
+  --> <chit>:3:6
+  |
+3 | {raw $kick}
+  |      ^
+  help: write it in the chit, or allow it with `--param-sources` (`param_sources=True` in Python); a value printed as text is always fine
+error[C062 param-refused]: a parameter's value can't give the raw bytes: the caller doesn't let values decide which file, URL or raw bytes chit uses
+  --> <chit>:4:21
+  |
+4 | {def send what}{raw $what}{/def}
+  |                     ^
+  help: write it in the chit, or allow it with `--param-sources` (`param_sources=True` in Python); a value printed as text is always fine
+== bytes
+ESC B [02, 01] (buzzer)

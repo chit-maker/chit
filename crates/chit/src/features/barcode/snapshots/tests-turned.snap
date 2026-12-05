@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/turned.chit
+---
+== plan
+raster picture 40x154 dots (a turned block is drawn)
+raster picture 40x231 dots (a turned block is drawn)
+raster picture 154x40 dots (the printer settings don't give upside-down mode (`native_upside_down`))
+== problems
+hint[C052 turned-barcode]: a turned barcode's bars lie across the paper, where heat thickens them: with the thinnest bars, scanners may not read it
+  --> <chit>:2:10
+  |
+2 | {turn 90}{barcode AB width=2 text=none height=40}{/turn}
+  |          ^
+  help: use `width=3` for a barcode on its side
+== bytes
+GS v 0 raster 136x425 dots, digest ea297240

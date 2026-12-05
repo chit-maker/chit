@@ -1,0 +1,7 @@
+{center}{bold}مقهى{/bold}{/center}
+{table 1|auto leader=.|}
+{row}{cell}قهوة عربية{/cell}{cell}4.00{/cell}{/row}
+{row}{cell}شاي بالنعناع{/cell}{cell}3.50{/cell}{/row}
+{/table}
+{rule}
+{dir=rtl}{bold}Total{leader}7.50{/bold}{/dir}

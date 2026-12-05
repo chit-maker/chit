@@ -1,0 +1,3 @@
+{-- Underline one line, 1 dot thick (`underline` bare, or `single`) or 2 (`double`), with `ESC -` 1 and 2; `off` ends it. Inverse and underline together. --}
+{underline}single{/underline} {underline=double}double{/underline} plain
+{inverse}{underline}both{/underline}{/inverse}

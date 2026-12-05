@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/examples/leader.chit
+---
+== plan
+native Flat white ................................ 4.50
+native Chai latte (oat, soy +0.50) ............... 5.00
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Flat white ................................ 4.50"
+LF
+"Chai latte (oat, soy +0.50) ............... 5.00"
+LF
+ESC 2 (default line spacing)

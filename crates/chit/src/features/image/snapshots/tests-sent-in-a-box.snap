@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/sent-in-a-box.chit
+---
+== plan
+raster picture 144x60 dots (box containing a picture)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 144x60 dots, digest c9650ff4
+ESC a 0 (align)

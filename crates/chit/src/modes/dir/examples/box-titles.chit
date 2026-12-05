@@ -1,0 +1,3 @@
+{box title=הזמנה width=24}שולחן 4{/box}
+{dir=rtl}{box title=Order width=24}Table 4{/box}{/dir}
+{box title=הזמנה title-align=center width=24}שולחן 4{/box}

@@ -1,0 +1,6 @@
+{box border=rounded fill=grey25 pad=1}
+{center}{bold}PAID{/bold}{/center}
+{/box}
+{box border=none fill=black corners=rounded}
+{center}White on black{/center}
+{/box}

@@ -1,0 +1,25 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/safe.chit
+---
+== plan
+== problems
+error[C028 files-disabled]: reading files is turned off by the caller
+  --> <chit>:3:1
+  |
+3 | {image drawer-kick.png}
+  | ^
+  help: allow a folder with `--files DIR` (`files=["DIR"]` in Python)
+error[C032 urls-disabled]: fetching URLs is turned off by the caller
+  --> <chit>:4:1
+  |
+4 | {image https://example.com/logo.png}
+  | ^
+  help: download the picture and use the file, or embed it with `data=`; or allow URLs with `--urls` (`urls=True` in Python)
+error[C062 param-refused]: a parameter's value can't choose the picture's file or URL: the caller doesn't let values decide which file, URL or raw bytes chit uses
+  --> <chit>:5:8
+  |
+5 | {image $pic}
+  |        ^
+  help: write it in the chit, or allow it with `--param-sources` (`param_sources=True` in Python); a value printed as text is always fine
+== bytes

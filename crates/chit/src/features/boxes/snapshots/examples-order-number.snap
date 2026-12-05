@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/examples/order-number.chit
+---
+== plan
+raster picture 120x76 dots (box containing tall text)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 128x76 dots, digest 804a05c2
+ESC a 0 (align)

@@ -1,0 +1,2 @@
+{-- `width=50%` of 576 dots is 288, exactly 24ch, so the box stays native. --}
+{box width=50%}Flat white{/box}

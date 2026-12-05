@@ -1,0 +1,10 @@
+{center}{bold}CORNER CAFE{/bold}{/center}
+{center}Tell us how we did{/center}
+
+Name: {field}
+Table number: {field width=4ch}  Date: {field}
+
+How was your meal?
+{icon checkbox} Great  {icon checkbox} Good  {icon checkbox} Could be better
+
+Signature: {field height=12mm}

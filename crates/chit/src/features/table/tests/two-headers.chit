@@ -1,0 +1,7 @@
+{-- `lines=header` draws one line under the last of several header rows, not between them. --}
+{table 1|auto border=single lines=header}
+{row header}{cell span=2}Corner Cafe{/cell}{/row}
+{row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{row}{cell}Coffee{/cell}{cell}5.50{/cell}{/row}
+{/table}

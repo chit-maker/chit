@@ -1,0 +1,7 @@
+{-- Widths that can't be used as given: each warns, and a too-wide rule fits the space. --}
+{rule width=0}
+{rule width=200%}
+{box width=20}
+{rule width=30ch}
+{/box}
+{rule char=}

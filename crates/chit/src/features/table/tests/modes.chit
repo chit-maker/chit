@@ -1,0 +1,11 @@
+{-- Modes on a table apply to every cell, and on a row to that row's cells: the first table bold, the second spaced 1.5 (so drawn, its border joining), the row small but for the cell that says otherwise. --}
+{table 1|auto bold}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto border=single spacing=1.5}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{row}{cell}Coffee{/cell}{cell}5.50{/cell}{/row}
+{/table}
+{table 1|auto}
+{row small}{cell}Tea{/cell}{cell font=mono}4.00{/cell}{/row}
+{/table}

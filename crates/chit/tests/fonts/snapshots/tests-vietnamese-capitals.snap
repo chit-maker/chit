@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/vietnamese-capitals.chit
+---
+== plan
+raster ẨM THỰC VIỆT (font display is an outline font; grown 4 dots above, to fit its ink)
+raster PHỞ BÒ, CHẢ GIÒ (font display is an outline font; grown 3 dots above, to fit its ink)
+raster ĐỒ UỐNG (font display is an outline font; grown 7 dots above, to fit its ink)
+raster Cà phê sữa đá (font display is an outline font)
+== problems
+== bytes
+GS v 0 raster 224x164 dots, digest 456c2dbf

@@ -1,0 +1,11 @@
+123456789012345678901234567890123456789012345678
+{space 8}Indented 8 ch{leader}48 ch
+{rule width=24ch}
+{box width=50%}Half the paper{/box}
+{rule width=30mm style=dashed}
+{feed 4mm}
+{canvas height=12mm}
+{draw rect x=0 y=0 w=30 h=12}
+{draw circle x=50% y=6 r=5}
+{draw line x1=70% y1=6 x2=100% y2=6 stroke=4dots}
+{/canvas}

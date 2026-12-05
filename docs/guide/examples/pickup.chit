@@ -1,0 +1,9 @@
+{params name order where=Takeaway}
+{center}
+{huge}{bold}{$order}{/bold}{/huge}
+{big}{$name}{/big}
+{$where} · {now format="%H:%M"}
+{/center}
+{rule}
+{wrap}We'll call your number when it's ready. Thanks for waiting!{/wrap}
+{cut}

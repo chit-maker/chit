@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/thai.chit
+---
+== plan
+raster ร้านป่าไผ่ (`ร` isn't in any code page this printer has)
+raster ข้าวผัดกุ้ง .....................................฿60 (`ข` isn't in any code page this printer has)
+raster ต้มยำน้ำใส ....................................฿120 (`ต` isn't in any code page this printer has; grown 1 dot above, to fit its ink)
+raster ชาเย็นฝ้าย ๒ แก้ว ...............................฿90 (`ช` isn't in any code page this printer has)
+raster ขอบคุณที่ใช้บริการ (`ข` isn't in any code page this printer has; grown 3 dots above, to fit its ink)
+== problems
+== bytes
+GS v 0 raster 576x154 dots, digest ba675612

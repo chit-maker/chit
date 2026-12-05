@@ -1,0 +1,45 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/examples/glance.chit
+---
+== plan
+native Corner Cafe
+native Table 4 · Friday 7:05pm
+raster picture 576x30 dots (dashed rule is drawn)
+native How was your coffee?
+native QR code
+native Scan to rate your visit
+native and take 10% off the next one
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"Corner Cafe"
+LF
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+"Table 4 · Friday 7:05pm"
+LF
+ESC a 0 (align)
+GS v 0 raster 568x30 dots, digest 2ebc671b
+ESC a 1 (align)
+"How was your coffee?"
+LF
+GS ( k QR model 2
+GS ( k QR module 5
+GS ( k QR level 49
+GS ( k QR store "https://example.com/rate/0417"
+GS ( k QR print
+LF
+ESC E 1 (bold)
+"Scan to rate your visit"
+LF
+ESC E 0 (bold)
+ESC M 1 (font)
+"and take 10% off the next one"
+LF
+ESC a 0 (align)
+ESC M 0 (font)
+ESC 2 (default line spacing)

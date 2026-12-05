@@ -1,0 +1,5 @@
+{-- A blank cell has no lines: `lines=` on one is an error and left out, and a row's `lines=` passes it by; the line beside it comes from the cell next to it. --}
+{table 1|auto border=single}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row lines=top}{cell blank lines=top/}{cell lines=left}6.50{/cell}{/row}
+{/table}

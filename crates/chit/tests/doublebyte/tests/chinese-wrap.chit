@@ -1,0 +1,9 @@
+{-- Chinese in the printer's own GB 2312 characters, wrapped and unwrapped in a narrow box: no spaces, so a line may break between characters, but ，。：！）” belong to what comes before, and （“ to what comes after. --}
+{box width=20}
+{wrap}
+欢迎光临！本店营业时间：上午九点至晚上十点。“会员”享受九折优惠，请出示会员卡。合计：一百二十元（含税）。
+{/wrap}
+{/box}
+{box width=20}
+谢谢惠顾，欢迎下次光临！合计：120元（含税）。
+{/box}

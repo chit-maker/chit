@@ -1,0 +1,12 @@
+{center}{big}{bold}בית קפה{/bold}{/big}{/center}
+{box title="שולחן 4"}
+{table 1|auto|auto lines=header}
+{row header}{cell}מנה{/cell}{cell}כמות{/cell}{cell}מחיר{/cell}{/row}
+{row}{cell}קפה הפוך{/cell}{cell}2{/cell}{cell}28.00{/cell}{/row}
+{row}{cell}Espresso{/cell}{cell}1{/cell}{cell}9.00{/cell}{/row}
+{/table}
+{/box}
+{dir=rtl}
+{bold}Total{leader}37.00{/bold}
+{qr https://example.com/r/117 size=4}
+{/dir}

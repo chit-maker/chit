@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/titles-and-canvas.chit
+---
+== plan
+raster picture 346x72 dots (box with a title in an outline font)
+raster picture 576x80 dots (canvas)
+== problems
+== bytes
+GS v 0 raster 576x152 dots, digest 3b94dc88

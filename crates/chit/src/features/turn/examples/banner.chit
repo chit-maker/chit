@@ -1,0 +1,4 @@
+{-- A banner: big text in a border, running along the paper. The turn is as long as the text needs. --}
+{turn 270}
+{box thick}{size=6x}{bold}SALE 50% OFF{/bold}{/size}{/box}
+{/turn}

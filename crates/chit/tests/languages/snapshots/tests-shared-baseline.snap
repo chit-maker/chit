@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/shared-baseline.chit
+---
+== plan
+raster Hxg תודה רבה Hxg (`ת` isn't in any code page this printer has)
+raster Hxg شكرا Hxg (`ش` isn't in any code page this printer has)
+raster Hxg ขอบคุณ Hxg (`ข` isn't in any code page this printer has)
+raster Hxg धन्यवाद Hxg (`ध` isn't in any code page this printer has)
+raster Hxg ありがとう Hxg (`あ` isn't in any code page this printer has)
+raster Hxg תודה רבה ขอบคุณ ありがとう Hxg (`ת` isn't in any code page this printer has)
+raster Hxg תודה ขอบคุณ Hxg (`ת` isn't in any code page this printer has)
+raster Hxg ありがとう (`あ` isn't in any code page this printer has)
+raster Hxg תודה ขอบคุณ ありがとう Hxg (`ת` isn't in any code page this printer has)
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Thank you תודה רבה                           │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ Total รวม 120                                │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster תודה רבה ขอบคุณ ありがとう (`ת` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 576x456 dots, digest 653e7291

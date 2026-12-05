@@ -1,0 +1,13 @@
+{-- Each angle, placed at the start (the left) with no alignment: 90 turns the block's top to its right, 270 to its left, and 180 turns it upside down. --}
+{turn 90}
+TOP {bold}line{/bold}
+bottom line
+{/turn}
+{turn 180}
+TOP {bold}line{/bold}
+bottom line
+{/turn}
+{turn 270}
+TOP {bold}line{/bold}
+bottom line
+{/turn}

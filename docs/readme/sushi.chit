@@ -1,0 +1,13 @@
+{center}{size=4x}寿司{/size}
+{font=display}{big}{bold}SUSHI KAZU{/bold}{/big}
+Table 7 · Friday 7:05pm{/font}{/center}
+{rule thick}
+サーモン Salmon nigiri ×2{leader}9.00
+まぐろ Tuna maki{leader}7.50
+味噌汁 Miso soup{leader}4.00
+{rule dashed}
+{big}{bold}TOTAL{leader}20.50{/bold}{/big}
+
+{center}{qr https://example.com/kazu}
+ありがとうございました{/center}
+{cut}

@@ -1,0 +1,4 @@
+{-- Someone else's ESC/POS: the preview reads bytes in the page ESC t selects (here CP866, "Привет"), and the block puts the page back --}
+{raw 1b 74 11 8f e0 a8 a2 a5 e2 0a}
+{raw 1b 74 05 9c 0a}
+after

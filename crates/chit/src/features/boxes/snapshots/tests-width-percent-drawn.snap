@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/width-percent-drawn.chit
+---
+== plan
+raster picture 190x72 dots (box `width=33%` is 190 dots, not whole characters)
+== problems
+== bytes
+GS v 0 raster 192x72 dots, digest 00b7c56f

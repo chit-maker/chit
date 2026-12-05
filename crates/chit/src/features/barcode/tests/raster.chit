@@ -1,0 +1,9 @@
+{-- On a printer without native barcodes every symbology is drawn, at the asked width and height, centred like native ones. --}
+{center}
+{barcode CHIT-0042}
+{barcode 400638133393 type=ean13}
+{barcode 9638507 type=ean8 width=3}
+{barcode 03600029145 type=upca height=30}
+{barcode 0360002914 type=itf text=none}
+{barcode CHIT-42 type=code39}
+{/center}

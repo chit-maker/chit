@@ -1,0 +1,6 @@
+{-- Fields on one line share what's left equally; the last one takes what
+    rounding leaves, so the line ends at the right edge. A leader shares
+    the same way. --}
+Name {field} Table {field}
+Day {field} Month {field} Year {field}
+Tip{leader}${field}

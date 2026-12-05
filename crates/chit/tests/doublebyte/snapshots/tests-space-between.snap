@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/space-between.chit
+---
+== plan
+native 牛肉 定食..................................12.50 (the printer's own GB2312 characters)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+double-byte "牛肉" (C5 A3 C8 E2)
+FS . (kanji mode off)
+" "
+FS & (kanji mode on)
+double-byte "定食" (B6 A8 CA B3)
+FS . (kanji mode off)
+"..................................12.50"
+LF
+ESC 2 (default line spacing)

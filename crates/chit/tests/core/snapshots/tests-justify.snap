@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/justify.chit
+---
+== plan
+native Justified  text spreads the spaces so both edges
+native line   up,  except  on  the  last  line  of  the
+native paragraph.
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Justified  text spreads the spaces so both edges"
+LF
+"line   up,  except  on  the  last  line  of  the"
+LF
+"paragraph."
+LF
+ESC 2 (default line spacing)

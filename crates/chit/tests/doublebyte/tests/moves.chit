@@ -1,0 +1,6 @@
+{-- A printer whose double-byte font is 16x16: a gap whole spaces can't make beside its narrower characters is a move to the dot (`ESC $`), so each line stays native and reaches the right edge. --}
+牛肉定食{leader}12.50
+{box}
+{right}大米{/right}
+茶{leader}3.00
+{/box}

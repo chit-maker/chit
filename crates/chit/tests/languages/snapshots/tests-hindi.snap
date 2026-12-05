@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/hindi.chit
+---
+== plan
+raster नमस्ते दुनिया (`न` isn't in any code page this printer has)
+raster कक्षा ज्ञान श्रीमान (`क` isn't in any code page this printer has)
+raster किताब हिंदी मिठाई (`क` isn't in any code page this printer has)
+raster धर्म कर्म पूर्ण (`ध` isn't in any code page this printer has)
+raster चाँद संस्कृत (`च` isn't in any code page this printer has)
+== problems
+== bytes
+GS v 0 raster 160x150 dots, digest 85e67b62

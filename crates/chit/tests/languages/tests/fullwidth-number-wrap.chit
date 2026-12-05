@@ -1,0 +1,6 @@
+{-- A number in fullwidth digits stays whole with its multiplier and currency sign: in a narrow box `１２万円` goes to the next line whole, where UAX #14 alone would break between `１` and `２`. --}
+{box width=14}
+{wrap}
+お会計は約１２万円です。
+{/wrap}
+{/box}

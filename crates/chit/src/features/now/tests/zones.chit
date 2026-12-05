@@ -1,0 +1,6 @@
+{-- The same moment in other zones, with their offsets: UTC, a half-hour zone, a zone in daylight saving, and one west of UTC. --}
+Here: {now format="%H:%M %z"}
+{now tz=UTC format="%H:%M %z"}
+{now tz=Asia/Kolkata format="%H:%M %z"}
+{now tz=Australia/Sydney format="%a %H:%M %z"}
+{now tz=America/New_York format="%a %H:%M %z"}

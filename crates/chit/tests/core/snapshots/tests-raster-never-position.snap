@@ -1,0 +1,39 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/raster-never-position.chit
+---
+== plan
+native Text first
+native Done ▣ (degraded: icon: the printer lacks ESC &)
+native ▣ Done (degraded: icon: the printer lacks ESC &)
+native [________________________________________] after (degraded: a field is a drawn box)
+== problems
+warning[C076 cannot-draw]: line "Done ▣" needs drawing (icon: the printer lacks ESC &), and raster=never forbids it: printed as near as native allows
+  --> <chit>:4:1
+  |
+4 | Done {icon tick}
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+warning[C076 cannot-draw]: line "▣ Done" needs drawing (icon: the printer lacks ESC &), and raster=never forbids it: printed as near as native allows
+  --> <chit>:5:1
+  |
+5 | {icon tick} Done
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+warning[C076 cannot-draw]: line "[________________________________________] after" needs drawing (a field is a drawn box), and raster=never forbids it: printed as near as native allows
+  --> <chit>:6:1
+  |
+6 | {field} after
+  | ^
+  help: allow drawing here (`raster=auto`), or write it with what the printer has
+== bytes
+ESC 3 30 (line spacing)
+"Text first"
+LF
+"Done ■"
+LF
+"■  Done"
+LF
+"__________________________________________ after"
+LF
+ESC 2 (default line spacing)

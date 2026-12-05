@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/thai-marks.chit
+---
+== plan
+raster picture 576x76 dots (box containing text that reaches past its line)
+raster picture 576x75 dots (box with a title in an outline font)
+== problems
+== bytes
+GS v 0 raster 576x151 dots, digest 1a6a2508

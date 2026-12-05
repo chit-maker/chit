@@ -1,0 +1,10 @@
+{-- A middle cell that can't be centred in whole lines (one line beside two) would print a line off-centre as text, so the table is drawn. One line beside three centres exactly, so that table stays text. --}
+{table auto|1 lines=cols}
+{row}{cell valign=middle}Mid{/cell}{cell}One
+Two{/cell}{/row}
+{/table}
+{table auto|1 lines=cols}
+{row}{cell valign=middle}Mid{/cell}{cell}One
+Two
+Three{/cell}{/row}
+{/table}

@@ -1,0 +1,5 @@
+{-- The time is text: it takes bold and size, and sits in a table cell. --}
+{bold}{big}{now format="%H:%M"}{/big}{/bold}
+{table 1|auto}
+  {row}{cell}Printed{/cell}{cell}{now format="%-d %b %Y"}{/cell}{/row}
+{/table}

@@ -1,0 +1,31 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/shape-problems.chit
+---
+== plan
+raster picture 576x80 dots (canvas)
+== problems
+error[C004 bad-value]: `hexagon` is not a value for `shape` (allowed: line, path, rect, circle, ellipse, polygon, arc, brace, text, image)
+  --> <chit>:3:7
+  |
+3 | {draw hexagon x=5 y=5}
+  |       ^
+error[C006 missing-required]: `draw` needs a shape: `{draw circle x=50% y=50% r=5}`
+  --> <chit>:4:1
+  |
+4 | {draw}
+  | ^
+error[C006 missing-required]: `draw circle` needs `r=`, its radius: nothing is drawn
+  --> <chit>:5:1
+  |
+5 | {draw circle x=5 y=5}
+  | ^
+error[C006 missing-required]: `draw ellipse` needs `w=` and `h=`: nothing is drawn
+  --> <chit>:6:1
+  |
+6 | {draw ellipse x=20 y=5}
+  | ^
+== bytes
+ESC a 1 (align)
+GS v 0 raster 96x80 dots, digest d67900e4
+ESC a 0 (align)

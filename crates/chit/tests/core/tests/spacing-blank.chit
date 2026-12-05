@@ -1,0 +1,7 @@
+{-- Blank lines are one line at the current spacing (here 40 dots, sent with the text's `ESC 3`). `{feed}` is unchanged: a line of the printer's pitch. --}
+{spacing=40dots}
+Top
+
+Middle
+{feed}
+Bottom

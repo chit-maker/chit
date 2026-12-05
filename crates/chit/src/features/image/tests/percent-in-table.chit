@@ -1,0 +1,4 @@
+{-- A `%` width in an `auto` column counts at the picture's own size (64 dots, so 6ch), then fills its column: 72 dots across. --}
+{table auto|1 lines=cols}
+{row}{cell}{image width=100% data=iVBORw0KGgoAAAANSUhEUgAAAEAAAAAICAAAAABsCaYDAAAAFklEQVR42mNkYKEMMDFQCEYNGAwGAADxuwEMj6P2sAAAAABJRU5ErkJggg==/}{/cell}{cell}The picture's column is 6ch.{/cell}{/row}
+{/table}

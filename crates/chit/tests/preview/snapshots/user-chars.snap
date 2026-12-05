@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/user-chars.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+ESC & 3 65 65 (define characters 65 to 65, 3 bytes tall, digest d45cf1ce)
+"A off: A"
+LF
+ESC % 1 (user characters on)
+defined characters 65
+" on: "
+defined characters 65
+GS ! 0x11 (size 2x2)
+defined characters 65
+GS ! 0x00 (size 1x1)
+LF
+ESC ? 65 (forget defined character)
+"cancelled: A"
+LF

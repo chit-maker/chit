@@ -1,0 +1,8 @@
+{-- The same paragraph wrapped in the printer's font and drawn in a proportional outline font: each breaks where its own widths run out, at the same kinds of places (spaces, a URL's slashes, dashes). --}
+{box width=24}
+{wrap}
+See https://example.com/menu/today for details. Open 9am–5pm—every day—except 25–26 Dec; pickup/delivery $1,250.00 (GST incl.)
+
+{font=display}See https://example.com/menu/today for details. Open 9am–5pm—every day—except 25–26 Dec; pickup/delivery $1,250.00 (GST incl.){/font}
+{/wrap}
+{/box}

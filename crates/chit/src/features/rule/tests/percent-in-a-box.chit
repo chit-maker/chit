@@ -1,0 +1,5 @@
+{-- `width=` in `%` is of the box the rule is in, not the paper. --}
+{box width=30}
+{rule width=50%}
+{rule dashed width=50% align=center}
+{/box}

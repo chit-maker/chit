@@ -1,0 +1,6 @@
+{-- raster=never written on a row, on a cell, or on a row on its own reaches a turned cell in it as it does round the table: the cell's content prints upright, with a `cannot-draw` warning at its `rotate=`. --}
+{table auto|1 border=single lines=all}
+{row raster=never}{cell rotate=90}Row{/cell}{cell}never on the row{/cell}{/row}
+{row}{cell rotate=270 raster=never}Cell{/cell}{cell}never on the cell{/cell}{/row}
+{/table}
+{row auto|1 raster=never}{cell rotate=90}Alone{/cell}{cell}a row on its own{/cell}{/row}

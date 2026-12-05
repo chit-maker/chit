@@ -1,0 +1,6 @@
+{-- With raster=never a picture is left out, with a warning; the text around it prints. --}
+{raster=never}
+Before
+{image data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}
+After
+{/raster}

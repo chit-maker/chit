@@ -1,0 +1,35 @@
+{table 1|1}
+{row}{cell}lines=header
+{table 1|auto align=left|right border=single lines=header}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Cake{/cell}{cell}5.50{/cell}{/row}
+{/table}{/cell}{cell}lines=rows
+{table 1|auto align=left|right border=single lines=rows}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Cake{/cell}{cell}5.50{/cell}{/row}
+{/table}{/cell}{/row}
+{row}{cell}lines=cols
+{table 1|auto align=left|right border=single lines=cols}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Cake{/cell}{cell}5.50{/cell}{/row}
+{/table}{/cell}{cell}lines=all
+{table 1|auto align=left|right border=single lines=all}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Cake{/cell}{cell}5.50{/cell}{/row}
+{/table}{/cell}{/row}
+{row}{cell}lines=cols+header
+{table 1|auto align=left|right border=single lines=cols+header}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Cake{/cell}{cell}5.50{/cell}{/row}
+{/table}{/cell}{cell}lines=none
+{table 1|auto align=left|right border=single lines=none}
+  {row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Cake{/cell}{cell}5.50{/cell}{/row}
+{/table}{/cell}{/row}
+{/table}

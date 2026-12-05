@@ -1,0 +1,4 @@
+{bold}Bold{/bold}, {underline}underlined{/underline}, {inverse} inverse {/inverse}
+{italic}Italic{/italic} and {strike}struck through{/strike}: drawn
+{big}Big{/big} {huge}Huge{/huge} {wide}Wide{/wide} {tall}Tall{/tall}
+{small}The printer's small font fits 64 characters on a line.{/small}

@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/raster-never.chit
+---
+== plan
+native Before
+native After
+== problems
+warning[C076 cannot-draw]: this canvas needs drawing (shapes are always drawn), and raster=never forbids it: it's left out
+  --> <chit>:4:1
+  |
+4 | {canvas height=5mm}{draw rect x=1 y=1 w=10 h=3}{/canvas}
+  | ^
+  help: allow drawing here (`raster=auto`)
+warning[C076 cannot-draw]: this shape needs drawing (shapes are always drawn), and raster=never forbids it: it's left out
+  --> <chit>:5:1
+  |
+5 | {draw line x1=0 y1=1 x2=20 y2=1}
+  | ^
+  help: allow drawing here (`raster=auto`)
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+"After"
+LF
+ESC 2 (default line spacing)

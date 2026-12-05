@@ -1,0 +1,44 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/cut/examples/copies.chit
+---
+== plan
+native CORNER CAFE
+native Customer copy · Table 4
+native 2 Flat white................................9.00
+native 1 Banana bread..............................6.50
+native TOTAL......................................15.50
+native partial cut
+native KITCHEN · Table 4
+native 2 Flat white
+native 1 Banana bread, warmed
+native cut
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"CORNER CAFE"
+LF
+ESC E 0 (bold)
+"Customer copy · Table 4"
+LF
+"2 Flat white................................9.00"
+LF
+"1 Banana bread..............................6.50"
+LF
+ESC E 1 (bold)
+"TOTAL......................................15.50"
+LF
+GS V 66 24 (cut)
+"KITCHEN "
+ESC E 0 (bold)
+"· Table 4"
+LF
+ESC a 0 (align)
+"2 Flat white"
+LF
+"1 Banana bread, warmed"
+LF
+GS V 65 24 (cut)
+ESC 2 (default line spacing)

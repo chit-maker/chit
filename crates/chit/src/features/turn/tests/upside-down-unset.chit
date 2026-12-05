@@ -1,0 +1,5 @@
+{-- On a printer whose settings don't say `native_upside_down = true` (here, none), a turn of 180 is drawn, and `chit explain` says why. --}
+{turn 180}
+TOP line
+bottom line
+{/turn}

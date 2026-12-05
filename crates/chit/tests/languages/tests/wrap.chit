@@ -1,0 +1,6 @@
+{-- A long Arabic paragraph wraps between words, in the order written, and each line is then put right to left; justified, its last line sits at the right. --}
+{wrap}
+هذا سطر طويل جدا باللغة العربية يجب أن يلتف على عدة أسطر في الإيصال دون أن تنكسر الكلمات.
+
+{justify}هذا سطر طويل جدا باللغة العربية يجب أن يلتف على عدة أسطر في الإيصال دون أن تنكسر الكلمات.{/justify}
+{/wrap}

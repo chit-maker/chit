@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/in-a-cell.chit
+---
+== plan
+raster picture 576x116 dots (table with a picture or rotated cell)
+== problems
+== bytes
+GS v 0 raster 576x116 dots, digest 39fb8f1a

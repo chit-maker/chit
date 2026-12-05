@@ -1,0 +1,14 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/min-line-27.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+ESC 3 24 (line spacing)
+"┌──┐"
+LF
+"│ok│"
+LF
+"└──┘"
+LF

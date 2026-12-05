@@ -1,0 +1,30 @@
+{-- Your own drawn icon, defined like a canvas, in `%` of its square. An
+    explicit `stroke=` is kept as written (here 1 dot, even at 2x), and a
+    bare number is mm, as in a canvas, so it doesn't scale. --}
+{def icon.dot}{draw circle x=50% y=55% r=25% fill=black}{/def}
+{def icon.ring}
+  {draw circle x=50% y=55% r=35%}
+  {draw circle x=50% y=55% r=15% stroke=1dots}
+{/def}
+{def icon.flag}
+  {draw line x1=25% y1=10% x2=25% y2=80%}
+  {draw polygon points="25%,10% 80%,25% 25%,45%" fill=black}
+{/def}
+{def icon.mm}{draw rect x=1 y=0.5 w=1 h=2}{/def}
+{icon dot} Special {icon ring} Ring {icon flag} Flag {icon mm} mm
+{big}{icon dot}{icon ring}{icon flag}{icon mm} at 2x{/big}
+
+{-- A picture with drawings over it, in `%` of the picture. --}
+{def icon.circled-tick}
+{image}
+  iVBORw0KGgoAAAANSUhEUgAAABgAAAAYAQAAAADIDABVAAAASklEQVR42l3MMQ5AQBRAwbePQmdv
+  wFHcxUkljqFQqmQlCoX4aoppJwXIxynsgsIqzES0Etnt6V3ugamE3QFlDK4qrGu0wZRJv+8FCSIV
+  FjK9gHIAAAAASUVORK5CYII=
+{/image}
+{draw circle x=50% y=50% r=50% stroke=1dots}
+{/def}
+{icon circled-tick} Picture and drawing {big}{icon circled-tick}{/big}
+
+{-- A definition with neither is an error. --}
+{def icon.empty}nothing here{/def}
+{icon empty} Empty

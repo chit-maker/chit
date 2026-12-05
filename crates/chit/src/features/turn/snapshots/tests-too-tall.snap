@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/too-tall.chit
+---
+== plan
+raster picture 576x96 dots (a turned block is drawn)
+== problems
+warning[C008 does-not-fit]: the content is 720 dots high, but the turn has room for 576: the bottom 144 dots (18.0 mm) are cut off
+  --> <chit>:2:1
+  |
+2 | {turn 90}
+  | ^
+  help: make the content shorter or smaller, or split it into two turns
+== bytes
+GS v 0 raster 576x96 dots, digest ac18e928

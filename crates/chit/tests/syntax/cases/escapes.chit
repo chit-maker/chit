@@ -1,0 +1,4 @@
+A literal \{brace} and a path C:\temp\x.
+A backslash then a tag: \\{bold}b{/bold}
+Three: \\\{bold}b{/bold}
+Lone backslash at the end \

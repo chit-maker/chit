@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/too-narrow.chit
+---
+== plan
+== problems
+error[C008 does-not-fit]: the box is too narrow for any content
+  --> <chit>:2:12
+  |
+2 | {box width=2}x{/box}
+  |            ^
+  help: make it at least `width=5ch`, or use less `pad`
+error[C008 does-not-fit]: the box is too narrow for any content
+  --> <chit>:3:12
+  |
+3 | {box width=4ch pad=0,2}x{/box}
+  |            ^
+  help: make it at least `width=7ch`, or use less `pad`
+== bytes

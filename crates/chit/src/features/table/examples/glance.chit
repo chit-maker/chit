@@ -1,0 +1,7 @@
+{table auto|1|auto|auto align=left|left|right|right border=rounded lines=cols+header}
+  {row header}{cell span=1x4 rotate=270 fill=black}{bold}TABLE 4{/bold}{/cell}{cell}Item{/cell}{cell}Qty{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}Flat white{/cell}{cell}2{/cell}{cell}9.00{/cell}{/row}
+  {row}{cell}Banana bread{/cell}{cell}1{/cell}{cell}6.50{/cell}{/row}
+  {row}{cell}Chai latte, oat{/cell}{cell}1{/cell}{cell}5.50{/cell}{/row}
+  {row lines=top}{cell blank/}{cell blank/}{cell}Total{/cell}{cell}{bold}21.00{/bold}{/cell}{/row}
+{/table}

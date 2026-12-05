@@ -1,0 +1,7 @@
+{-- Things in the wrong place: a cell outside any row is an error; text directly in a table or a row is ignored with a warning; another block directly in a table or a row is an error. The cells that are in place still print. --}
+{cell}Lost{/cell}
+{table 1|auto}
+Stray words
+{rule}
+{row}Loose text{cell}Tea{/cell}{feed}{cell}4.00{/cell}{/row}
+{/table}

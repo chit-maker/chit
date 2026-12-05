@@ -1,0 +1,7 @@
+# Halfwidth katakana on a page of the printer's own, as Epson's Katakana page has them.
+[codepages]
+cp437 = 0
+
+[codepages.katakana]
+page = 1
+chars = { 0xCA = "ﾊ", 0xDE = "ﾞ", 0xDF = "ﾟ" }

@@ -1,0 +1,7 @@
+{-- `pad=` per column with `|`, like `align=`: column 1 gets `1`, column 2 `0,3`, column 3 `0` (packed against its lines). An empty entry is the default. --}
+{table auto|1|auto border=single lines=cols pad=1|0,3|0}
+{row}{cell}one{/cell}{cell}two{/cell}{cell}three{/cell}{/row}
+{/table}
+{table auto|1|auto border=single lines=cols pad=|0|0,2}
+{row}{cell}one{/cell}{cell}two{/cell}{cell}three{/cell}{/row}
+{/table}

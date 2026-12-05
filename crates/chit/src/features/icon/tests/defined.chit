@@ -1,0 +1,12 @@
+{-- In a line that's otherwise native, an icon is sent as user-defined
+    characters (`ESC &`): two 12x24 cells at 1x, each icon defined once for
+    the block. In bold, underlined or inverse text it's sent without them, as
+    a raster line draws it. A picture icon at 2x is its 1x cells doubled by
+    the size command; a cell with no ink is a space. At 2x1 an icon stays
+    square, which doubling can't make, so that line is raster. --}
+{def icon.bar}{draw rect x=15% y=20% w=25% h=60% fill=black}{/def}
+{icon star} Star {icon star} again {icon bar} bar
+{bold}{icon tick} Bold{/bold} {underline}{icon cross} Underlined{/underline}
+{inverse} {icon star} Inverse {/inverse}
+{big}{icon star} Big{/big}
+{wide}{icon star} Wide{/wide}

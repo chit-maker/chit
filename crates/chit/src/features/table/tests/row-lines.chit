@@ -1,0 +1,11 @@
+{-- A row's `lines=`: `top` is a line above the row in a table with only column lines, joining them with `┼`; `none` takes every line off a row of a table with all of them, so the column line stops at its edges. --}
+{table 1|auto lines=cols}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Cake{/cell}{cell}6.50{/cell}{/row}
+  {row lines=top}{cell}Total{/cell}{cell}10.50{/cell}{/row}
+{/table}
+{table 1|auto border=single lines=all}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row lines=none}{cell}Cake{/cell}{cell}6.50{/cell}{/row}
+  {row}{cell}Total{/cell}{cell}10.50{/cell}{/row}
+{/table}

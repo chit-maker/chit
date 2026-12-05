@@ -1,0 +1,10 @@
+{wrap}
+Wrapping joins source lines and word-wraps them to the width
+of the paper, like a paragraph.
+
+A blank line starts a new paragraph.
+{/wrap}
+{overflow=ellipsis}Ham & cheese toastie with a very long description indeed
+{overflow=clip}Ham & cheese toastie with a very long description indeed
+{overflow=fit}Ham & cheese toastie with a description of 59 chars
+{overflow=break}Ham & cheese toastie with a very long description indeed

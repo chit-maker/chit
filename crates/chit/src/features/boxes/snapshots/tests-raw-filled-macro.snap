@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raw-filled-macro.chit
+---
+== plan
+raster picture 576x72 dots (box with a fill)
+== problems
+warning[C079 misplaced]: raw bytes inside a filled box are ignored
+  --> <chit>:4:1
+  |
+4 | {beep}
+  | ^
+  help: put them after the box
+== bytes
+GS v 0 raster 576x72 dots, digest 6c56e1ae

@@ -1,0 +1,4 @@
+{-- `char=` fills with any character: one the printer has stays native, one it hasn't (`→`) makes the line raster. --}
+A{leader char=-}1
+B{leader char=_}2
+C{leader char=→}3

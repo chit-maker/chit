@@ -1,0 +1,11 @@
+{-- A blank cell in the middle is a hole: the paper shows, and the border runs round it, joining the column lines with `├` and `┤`. Natively, and drawn (the second has filled cells): a fill stops at the hole's border. --}
+{table 1|1|1 border=single lines=cols}
+  {row}{cell}A{/cell}{cell}B{/cell}{cell}C{/cell}{/row}
+  {row}{cell}D{/cell}{cell blank/}{cell}F{/cell}{/row}
+  {row}{cell}G{/cell}{cell}H{/cell}{cell}I{/cell}{/row}
+{/table}
+{table 1|1|1 border=single lines=cols}
+  {row}{cell}A{/cell}{cell fill=dots}B{/cell}{cell}C{/cell}{/row}
+  {row}{cell fill=dots}D{/cell}{cell blank/}{cell}F{/cell}{/row}
+  {row}{cell}G{/cell}{cell}H{/cell}{cell}I{/cell}{/row}
+{/table}

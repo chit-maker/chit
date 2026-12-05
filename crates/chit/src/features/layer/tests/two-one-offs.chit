@@ -1,0 +1,6 @@
+{-- Two `{behind}` in one block: both are drawn, sized to the block. --}
+{box border=none width=20ch}
+{behind}{draw line x1=0 y1=0 x2=100% y2=100%}{/behind}
+{behind}{draw line x1=0 y1=100% x2=100% y2=0}{/behind}
+Two behinds
+{/box}

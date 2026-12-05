@@ -1,0 +1,9 @@
+{-- Leaders other than `.`, on drawn (Hebrew) and native lines: `leader=-` in a table, and `char=". "` on plain lines. Each character goes in a whole cell of the printer's 12-dot grid, so the dashes are in the same columns from row to row, as on native lines. The pattern is counted from where its line starts: the left on the English lines, so their dots line up, and the right on the Hebrew one, so its first dot is beside the Hebrew. --}
+{table auto|1 leader=|-}
+{row}{cell}1{/cell}{cell}Flat white{/cell}{/row}
+{row}{cell}2{/cell}{cell}קפה הפוך{/cell}{/row}
+{row}{cell}3{/cell}{cell}Espresso{/cell}{/row}
+{/table}
+Flat white{leader char=". "}4.50
+קפה הפוך{leader char=". "}14.00
+Long black{leader char=". "}4.00

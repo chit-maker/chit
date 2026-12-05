@@ -1,0 +1,7 @@
+{-- A shared house style: definitions only, imported by other chits. --}
+{def heading center big bold/}
+{def card title &body}
+{box border=rounded title=$title wrap}
+{$body}
+{/box}
+{/def}

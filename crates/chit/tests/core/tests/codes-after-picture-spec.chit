@@ -1,0 +1,7 @@
+{-- Without the quirk codes_lost_after_picture, a native barcode or QR code straight after a picture follows it with nothing between, as Epson documents. --}
+{rule dotted}
+{barcode CHIT-A}
+{rule dotted}
+{qr CHIT B}
+Text between
+{barcode CHIT-C}

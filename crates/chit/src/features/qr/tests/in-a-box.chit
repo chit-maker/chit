@@ -1,0 +1,4 @@
+{-- A QR code in a box is drawn as part of the box's picture, quiet margin and all. --}
+{box title=Menu}
+{center}{qr https://example.com/menu size=3}{/center}
+{/box}

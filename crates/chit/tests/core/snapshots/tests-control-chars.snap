@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/control-chars.chit
+---
+== plan
+native Tab here
+native Bellhere
+== problems
+warning[C012 control-character]: control character U+0007 dropped
+  --> <chit>:3:5
+  |
+3 | Bell\x07here
+  |     ^
+== bytes
+ESC 3 30 (line spacing)
+"Tab here"
+LF
+"Bellhere"
+LF
+ESC 2 (default line spacing)

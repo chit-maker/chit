@@ -1,0 +1,7 @@
+{center}{font=display}{size=2x}Corner Cafe{/size}{/font}{/center}
+{icon phone} 8981 0000
+Flat white{leader}4.50
+{italic}Banana bread{/italic}{leader}6.50
+{rule dashed}
+{big}{bold}TOTAL{leader}11.00{/bold}{/big}
+{center}{qr https://example.com/cafe size=4}{/center}

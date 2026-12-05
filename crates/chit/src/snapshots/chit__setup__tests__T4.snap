@@ -1,0 +1,21 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T4 Cutter{/bold}{/big}
+Most receipt printers have a blade that cuts the paper after each receipt; some have only a toothed edge to tear it against. Chit needs to know which: without a cutter, a cut instead feeds the paper up so you can tear it off below the last line.
+
+The printer has been asked to cut the paper just below the ▲ line at the end of this test. The cut may go right through, or leave a strip holding the paper together.
+
+{bold}Look for:{/bold} a cut across the paper below the ▲ line.
+
+Answer, one of:
+{bold}T4=yes{/bold} · the paper was cut, through or nearly
+{bold}T4=no{/bold} · no cut: the paper runs on whole
+If you're not sure, answer no: a cut then feeds the paper up to tear off, which works on every printer.
+▲ the cut comes below this line
+{cut partial}
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T4=_
+{cut}

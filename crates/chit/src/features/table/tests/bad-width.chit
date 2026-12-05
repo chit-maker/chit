@@ -1,0 +1,7 @@
+{-- A width entry that isn't a width is an error at that entry, and is taken as `auto`. A near miss of `auto` gets a did-you-mean. --}
+{table 1|auot}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|foo|auto}
+{row}{cell}Coffee{/cell}{cell}large{/cell}{cell}5.50{/cell}{/row}
+{/table}

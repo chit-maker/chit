@@ -1,0 +1,33 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T7 Drawn text height{/bold}{/big}
+Chit prints most lines in the printer's own font, but draws some as pictures (outline fonts, emoji, some languages). A drawn line's words must sit where the printer would put its own words in that line. If they sit too high, the gap above the drawn line looks smaller than the gap below it; too low, and it's the other way round. Printers place their letters slightly differently, so chit can move its drawn words down a dot or two to match.
+
+Below are three blocks. Each has three lines: printed, drawn, printed. In each block the drawn words are moved down by a different amount.
+
+{bold}Look for:{/bold} the block where the gap above the drawn line matches the gap below it.
+
+{bold}Block A:{/bold} drawn words not moved
+Printed Hxg Hxg Hxg
+{raster=always}Drawn Hxg Hxg Hxg{/raster}
+Printed Hxg Hxg Hxg
+
+{bold}Block B:{/bold} drawn words 2 dots lower
+Printed Hxg Hxg Hxg
+{raster=always}Drawn Hxg Hxg Hxg{/raster}
+Printed Hxg Hxg Hxg
+
+{bold}Block C:{/bold} drawn words 4 dots lower
+Printed Hxg Hxg Hxg
+{raster=always}Drawn Hxg Hxg Hxg{/raster}
+Printed Hxg Hxg Hxg
+
+Answer, one of:
+{bold}T7=A{/bold} · {bold}T7=B{/bold} · {bold}T7=C{/bold}
+If more than one looks even, answer the first of them: the drawn words are moved no more than they need. If none does, answer the nearest.
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T7=_
+{cut}

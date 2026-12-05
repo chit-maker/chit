@@ -1,0 +1,9 @@
+{center}{bold}KITCHEN · TABLE 4{/bold}
+{big}{bold}{now format="%H:%M"}{/bold}{/big}
+{now format="%A %-d %B"}{/center}
+{rule}
+{big}2 Fish & chips
+1 Caesar salad{/big}
+- no anchovies
+{rule}
+Sent {now format="%H:%M:%S"} by Sam

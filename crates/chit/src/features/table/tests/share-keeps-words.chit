@@ -1,0 +1,9 @@
+{-- Share columns keep their longest word when an auto column wants nearly all the width: the auto column is narrowed instead (its text breaks at spaces), and "Diploma" and "Class" stay whole. In a narrow box nothing fits, so the widest columns narrow first and the shares aren't crushed to 1ch. --}
+{table 1|1|auto}
+{row}{cell}Diploma{/cell}{cell}Class 3B{/cell}{cell}Ending Thursday 4 December, after the last exam{/cell}{/row}
+{/table}
+{box width=22}
+{table 1|1|auto}
+{row}{cell}Diploma{/cell}{cell}Class 3B{/cell}{cell}2026-0417{/cell}{/row}
+{/table}
+{/box}

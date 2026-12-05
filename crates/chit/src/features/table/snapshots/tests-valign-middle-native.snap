@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/valign-middle-native.chit
+---
+== plan
+native ┌─────┬───┐
+native │     │   │
+native │     │ 1 │
+native │     │ 2 │
+native │ Mid │ 3 │
+native │     │ 4 │
+native │     │ 5 │
+native └─────┴───┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌─────┬───┐"
+LF
+"│     │   │"
+LF
+"│     │ 1 │"
+LF
+"│     │ 2 │"
+LF
+"│ Mid │ 3 │"
+LF
+"│     │ 4 │"
+LF
+"│     │ 5 │"
+LF
+"└─────┴───┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,45 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/tests/user-drawn.chit
+---
+== plan
+native ▣ Special ▣ Ring ▣ Flag ▣ mm (icons as defined characters)
+raster ▣▣▣▣ at 2x (icon at 2x2: not its 1x drawing doubled)
+native (blank line)
+raster ▣ Picture and drawing ▣ (icon at 2x2: not its 1x drawing doubled)
+native (blank line)
+native Empty
+== problems
+error[C029 bad-image]: this icon's definition has no `{image}` or `{draw …}` in it
+  --> <chit>:30:1
+   |
+30 | {icon empty} Empty
+   | ^
+  help: draw it with `{draw …}` items, as in a canvas, or give it an `{image}`
+== bytes
+ESC & 3 119 126 (define characters 119 to 126, 3 bytes tall, digest 33abd875)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 119 120
+ESC % 0 (user characters off)
+" Special "
+ESC % 1 (user characters on)
+defined characters 121 122
+ESC % 0 (user characters off)
+" Ring "
+ESC % 1 (user characters on)
+defined characters 123 124
+ESC % 0 (user characters off)
+" Flag "
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" mm"
+LF
+GS v 0 raster 336x60 dots, digest 6ed7c0d8
+LF
+GS v 0 raster 328x60 dots, digest 575a8124
+LF
+"Empty"
+LF
+ESC 2 (default line spacing)

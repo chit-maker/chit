@@ -1,0 +1,4 @@
+{-- Every built-in picture icon, side by side. These are 24x24 images and
+    must not change. --}
+{icon tick}{icon cross}{icon star}{icon arrow-left}{icon arrow-right}{icon arrow-up}{icon arrow-down}{icon phone}{icon home}
+{icon plane}{icon bus}{icon train}{icon car}{icon clock}{icon pin}{icon mail}{icon warning}{icon scissors}

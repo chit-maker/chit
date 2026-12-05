@@ -1,0 +1,3 @@
+{-- With no fonts configured, characters no font has print as boxes, with a warning naming each one and its code, once per character. --}
+{huge}寿司{/huge}
+Again: 寿

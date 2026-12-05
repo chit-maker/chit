@@ -1,0 +1,8 @@
+{box border=double title="Loyalty card" pad=1}
+{table auto|1}
+{row}{cell}{logo B2}{/cell}{cell}
+{bold}Coffee 7 of 9{/bold}
+Two more and the next is on us.
+{/cell}{/row}
+{/table}
+{/box}

@@ -1,0 +1,8 @@
+{params town=Darwin}
+{import parts/house-style.chit}
+{import parts/house-style.chit as=hs}
+{include parts/header.chit}
+{include parts/missing.chit missing=ignore}
+{include parts/missing.chit|parts/footer.chit context=none}
+{heading}Hello{/heading}
+{hs.card title="Imported with as=hs"}The card macro, used as hs.card.{/hs.card}

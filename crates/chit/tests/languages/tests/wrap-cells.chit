@@ -1,0 +1,10 @@
+{-- Thai, Japanese, Hindi and English wrapping in narrow table cells and a box, wrap on and off: the text in a cell breaks within the cell's width, as it would on a line that wide. --}
+{table 1|1 border=single lines=cols}
+{row}{cell}ขอบคุณที่ใช้บริการร้านอาหารของเรา{/cell}{cell}ありがとうございました。またおまちしております。{/cell}{/row}
+{row}{cell}कृपया यह रसीद संभाल कर रखें।{/cell}{cell}Ham & cheese toastie on sourdough, well-toasted{/cell}{/row}
+{/table}
+{box width=16}
+{wrap}
+กรุณาเก็บใบเสร็จนี้ไว้เป็นหลักฐาน ขอบคุณ
+{/wrap}
+{/box}

@@ -1,0 +1,60 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/lines-bad.chit
+---
+== plan
+native Item                                     │ Price
+native ─────────────────────────────────────────┼──────
+native Tea                                      │ 4.00
+native Tea                                       │ 4.00
+native Item                                     │ Price
+native ─────────────────────────────────────────┼──────
+native Tea                                      │ 4.00
+== problems
+error[C004 bad-value]: `all` is every line: it doesn't combine with others
+  --> <chit>:2:21
+  |
+2 | {table 1|auto lines=all+header}
+  |                     ^
+  help: use `all` on its own, or join `header`, `rows` and `cols` with `+`; it's taken as `all`
+error[C004 bad-value]: `none` is no lines: it doesn't combine with others
+  --> <chit>:6:21
+  |
+6 | {table 1|auto lines=none+cols}
+  |                     ^
+  help: use `none` on its own, or join `header`, `rows` and `cols` with `+`; it's left out
+error[C004 bad-value]: `rws` isn't a kind of line
+  --> <chit>:9:33
+  |
+9 | {table 1|auto lines=cols+header+rws}
+  |                                 ^
+  help: did you mean `rows`? It's left out
+== bytes
+ESC 3 24 (line spacing)
+ESC E 1 (bold)
+"Item                                     "
+ESC E 0 (bold)
+"│ "
+ESC E 1 (bold)
+"Price"
+LF
+ESC E 0 (bold)
+"─────────────────────────────────────────┼──────"
+LF
+"Tea                                      │ 4.00"
+LF
+"Tea                                       │ 4.00"
+LF
+ESC E 1 (bold)
+"Item                                     "
+ESC E 0 (bold)
+"│ "
+ESC E 1 (bold)
+"Price"
+LF
+ESC E 0 (bold)
+"─────────────────────────────────────────┼──────"
+LF
+"Tea                                      │ 4.00"
+LF
+ESC 2 (default line spacing)

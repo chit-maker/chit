@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/missing-file.chit
+---
+== plan
+native Corner Cafe
+== problems
+error[C039 bad-font]: font `display` didn't load: its text prints in `mono`
+  --> <chit>:2:1
+  |
+2 | {font=display}Corner Cafe{/font}
+  | ^
+  help: see the warning about it from the printer settings
+warning[C039 bad-font]: font `display`: can't read `../../../../fonts/NoSuchFont.ttf`: there's no such file
+  help: paths in `[fonts]` are relative to the printer settings file
+warning[C039 bad-font]: `fallback` names `jpn`, which isn't in `[fonts]`
+== bytes
+ESC 3 30 (line spacing)
+"Corner Cafe"
+LF
+ESC 2 (default line spacing)

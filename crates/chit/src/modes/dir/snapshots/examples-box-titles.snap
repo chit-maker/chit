@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/examples/box-titles.chit
+---
+== plan
+raster picture 288x73 dots (box with a title in an outline font)
+raster ┌────────────── Order ─┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │              Table 4 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster picture 288x73 dots (box with a title in an outline font)
+== problems
+== bytes
+GS v 0 raster 576x218 dots, digest fc04aada

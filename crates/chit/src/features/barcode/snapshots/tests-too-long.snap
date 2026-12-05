@@ -1,0 +1,43 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/too-long.chit
+---
+== plan
+native barcode
+raster picture 2904x10 dots (Code 128 data with `{`, which printers misread in their own barcodes)
+== problems
+warning[C008 does-not-fit]: the barcode is 5636 dots wide, but there's room for 576: the printer may cut it off or skip it
+  --> <chit>:2:1
+  |
+2 | {barcode text=none height=10}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…
+  | ^
+  help: use less data
+error[C042 barcode-too-long]: too much data for a barcode
+  --> <chit>:3:1
+  |
+3 | {barcode text=none height=10}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…
+  | ^
+  help: it's 256 bytes as sent to the printer, and the most is 255: use less data
+warning[C008 does-not-fit]: the barcode is 2864 dots wide, but there's room for 576: the printer may cut it off or skip it
+  --> <chit>:4:1
+  |
+4 | {barcode text=none height=10}\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\…
+  | ^
+  help: use less data
+error[C042 barcode-too-long]: too much data for a barcode
+  --> <chit>:5:1
+  |
+5 | {barcode text=none height=10}\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\{\…
+  | ^
+  help: it's 256 bytes as sent to the printer, and the most is 255: use less data
+== bytes
+ESC 3 30 (line spacing)
+GS h 10 (bar height)
+GS w 2 (bar width)
+GS H 0 (bar text)
+GS k 73 "{Bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" (barcode)
+LF
+ESC a 2 (align)
+GS v 0 raster 560x10 dots, digest 944137aa
+ESC a 0 (align)
+ESC 2 (default line spacing)

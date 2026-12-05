@@ -1,0 +1,65 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/examples/modes.chit
+---
+== plan
+native Plain bold underline  inverse
+raster italic and strike are raster (italic)
+native Centred
+native Right
+native Big Wide Tall Huge
+native Small font: the printer's Font B
+raster Spleen raster font (font spleen is raster)
+native Centre by assignment
+native Back to the start value
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Plain "
+ESC E 1 (bold)
+"bold "
+ESC E 0 (bold)
+ESC - 1 (underline)
+"underline"
+ESC - 0 (underline)
+" "
+GS B 1 (inverse)
+" inverse"
+LF
+GS v 0 raster 336x30 dots, digest c5220263
+ESC a 1 (align)
+GS B 0 (inverse)
+"Centred"
+LF
+ESC a 2 (align)
+"Right"
+LF
+ESC a 0 (align)
+GS ! 0x11 (size 2x2)
+"Big"
+GS ! 0x00 (size 1x1)
+" "
+GS ! 0x10 (size 2x1)
+"Wide"
+GS ! 0x00 (size 1x1)
+" "
+GS ! 0x01 (size 1x2)
+"Tall"
+GS ! 0x00 (size 1x1)
+" "
+GS ! 0x22 (size 3x3)
+"Huge"
+LF
+ESC M 1 (font)
+GS ! 0x00 (size 1x1)
+"Small font: the printer's Font B"
+LF
+GS v 0 raster 216x30 dots, digest 4e49d060
+ESC a 1 (align)
+ESC M 0 (font)
+"Centre by assignment"
+LF
+ESC a 0 (align)
+"Back to the start value"
+LF
+ESC 2 (default line spacing)

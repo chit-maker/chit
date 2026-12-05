@@ -1,0 +1,5 @@
+# A printer with only code pages, none of them Hebrew, and a Hebrew font
+# for what they lack.
+[fonts]
+hebrew = "../../../../../fonts/NotoSansHebrew-Bold-subset.ttf"
+fallback = ["hebrew"]

@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/examples/char.chit
+---
+== plan
+native Flat white..................................4.50
+native Long black----------------------------------4.00
+native Chai latte__________________________________5.00
+native Banana bread. . . . . . . . . . . . . . . . 5.20
+native Toastie=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=9.50
+native Opening hours                           7 till 3
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Flat white..................................4.50"
+LF
+"Long black----------------------------------4.00"
+LF
+"Chai latte__________________________________5.00"
+LF
+"Banana bread. . . . . . . . . . . . . . . . 5.20"
+LF
+"Toastie=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=9.50"
+LF
+"Opening hours                           7 till 3"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/drawn-rtl.chit
+---
+== plan
+native Total......................................32.50
+raster קפה הפוך ...................................14.00 (`ק` isn't in any code page this printer has)
+native Espresso....................................3.00
+raster עוגת גבינה ..................................18.50 (`ע` isn't in any code page this printer has)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"32.50......................................Total"
+LF
+GS v 0 raster 576x30 dots, digest 80754a63
+"3.00....................................Espresso"
+LF
+GS v 0 raster 576x30 dots, digest 5fa1de58
+ESC 2 (default line spacing)

@@ -1,0 +1,99 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/examples/pad.chit
+---
+== plan
+native ┌─ pad=0,1 (default) ──────┐
+native │ Flat white               │
+native └──────────────────────────┘
+native ┌─ pad=0 ──────────────────┐
+native │Flat white                │
+native └──────────────────────────┘
+native ┌─ pad=1 ──────────────────┐
+native │                          │
+native │ Flat white               │
+native │                          │
+native └──────────────────────────┘
+native ┌─ pad=1,3 ────────────────┐
+native │                          │
+native │   Flat white             │
+native │                          │
+native └──────────────────────────┘
+native ┌─ pad=0,1,1 ──────────────┐
+native │ Flat white               │
+native │                          │
+native └──────────────────────────┘
+native ┌─ pad=0,1,0,6 ────────────┐
+native │      Flat white          │
+native └──────────────────────────┘
+native ┌─ pad=2mm,1 ──────────────┐
+native │                          │
+native │ Flat white               │
+native │                          │
+native └──────────────────────────┘
+== problems
+warning[C082 inexact]: `2mm` is rounded to 1 line: padding at the top and bottom is whole lines
+  --> <chit>:7:37
+  |
+7 | {box title="pad=2mm,1" width=28 pad=2mm,1}Flat white{/box}
+  |                                     ^
+  help: write `1` to say so
+== bytes
+ESC 3 24 (line spacing)
+"┌─ pad=0,1 (default) ──────┐"
+LF
+"│ Flat white               │"
+LF
+"└──────────────────────────┘"
+LF
+"┌─ pad=0 ──────────────────┐"
+LF
+"│Flat white                │"
+LF
+"└──────────────────────────┘"
+LF
+"┌─ pad=1 ──────────────────┐"
+LF
+"│                          │"
+LF
+"│ Flat white               │"
+LF
+"│                          │"
+LF
+"└──────────────────────────┘"
+LF
+"┌─ pad=1,3 ────────────────┐"
+LF
+"│                          │"
+LF
+"│   Flat white             │"
+LF
+"│                          │"
+LF
+"└──────────────────────────┘"
+LF
+"┌─ pad=0,1,1 ──────────────┐"
+LF
+"│ Flat white               │"
+LF
+"│                          │"
+LF
+"└──────────────────────────┘"
+LF
+"┌─ pad=0,1,0,6 ────────────┐"
+LF
+"│      Flat white          │"
+LF
+"└──────────────────────────┘"
+LF
+"┌─ pad=2mm,1 ──────────────┐"
+LF
+"│                          │"
+LF
+"│ Flat white               │"
+LF
+"│                          │"
+LF
+"└──────────────────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,5 @@
+{-- One-line canvas text follows the same rules: the number leads to the left of the Hebrew. --}
+{canvas height=10mm}
+  {draw line x1=0 y1=50% x2=100% y2=50%}
+  {draw text x=50% y=50% align=center bg=paper}שולחן 12{/draw}
+{/canvas}

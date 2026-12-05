@@ -1,0 +1,4 @@
+{-- A `50%` column is 288 dots, exactly 24ch, so the table stays native. --}
+{table 50%|1 border=single lines=cols}
+{row}{cell}Flat white{/cell}{cell}4.50{/cell}{/row}
+{/table}

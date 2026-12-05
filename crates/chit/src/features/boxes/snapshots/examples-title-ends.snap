@@ -1,0 +1,81 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/examples/title-ends.chit
+---
+== plan
+native ┌─ none ───────────────┐
+native │ Table 4              │
+native └──────────────────────┘
+native ┌─┤ bar ├──────────────┐
+native │ Table 4              │
+native └──────────────────────┘
+native ╔═╡ bar ╞══════════════╗
+native ║ Table 4              ║
+native ╚══════════════════════╝
+native ┌─/ slash /────────────┐
+native │ Table 4              │
+native └──────────────────────┘
+native ┌─[ bracket ]──────────┐
+native │ Table 4              │
+native └──────────────────────┘
+native ┌─< angle >────────────┐
+native │ Table 4              │
+native └──────────────────────┘
+native ┌─( pair )─────────────┐
+native │ Table 4              │
+native └──────────────────────┘
+native ┌───────* pair *───────┐
+native │ Table 4              │
+native └──────────────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌─ none ───────────────┐"
+LF
+"│ Table 4              │"
+LF
+"└──────────────────────┘"
+LF
+"┌─┤ bar ├──────────────┐"
+LF
+"│ Table 4              │"
+LF
+"└──────────────────────┘"
+LF
+"╔═╡ bar ╞══════════════╗"
+LF
+"║ Table 4              ║"
+LF
+"╚══════════════════════╝"
+LF
+"┌─/ slash /────────────┐"
+LF
+"│ Table 4              │"
+LF
+"└──────────────────────┘"
+LF
+"┌─[ bracket ]──────────┐"
+LF
+"│ Table 4              │"
+LF
+"└──────────────────────┘"
+LF
+"┌─< angle >────────────┐"
+LF
+"│ Table 4              │"
+LF
+"└──────────────────────┘"
+LF
+"┌─( pair )─────────────┐"
+LF
+"│ Table 4              │"
+LF
+"└──────────────────────┘"
+LF
+"┌───────* pair *───────┐"
+LF
+"│ Table 4              │"
+LF
+"└──────────────────────┘"
+LF
+ESC 2 (default line spacing)

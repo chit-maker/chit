@@ -1,0 +1,31 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/symbols-2d.bin
+---
+== notes
+warning[C044 preview-not-drawn]: Aztec code drawn as a placeholder, its size estimated: the preview has no Aztec code encoder
+  --> byte 117
+  help: the paper won't match this picture here
+warning[C044 preview-not-drawn]: MaxiCode drawn as a placeholder: the preview has no MaxiCode encoder
+  --> byte 142
+  help: the paper won't match this picture here
+warning[C044 preview-not-drawn]: GS ( k (GS1 DataBar): GS1 DataBar and composite symbols aren't previewed
+  --> byte 151
+  help: the paper won't match this picture here
+== bytes
+ESC @ (reset)
+ESC a 1 (align)
+GS ( k fn 80 (PDF417)
+GS ( k fn 81 (PDF417)
+LF
+GS ( k fn 67 (DataMatrix)
+GS ( k fn 80 (DataMatrix)
+GS ( k fn 81 (DataMatrix)
+LF
+GS ( k fn 80 (Aztec code)
+GS ( k fn 81 (Aztec code)
+LF
+GS ( k fn 80 (MaxiCode)
+GS ( k fn 81 (MaxiCode)
+LF
+GS ( k fn 81 (GS1 DataBar)

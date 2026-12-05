@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/front-paper.chit
+---
+== plan
+raster picture 576x120 dots (box with a layer)
+raster picture 576x96 dots (box with a layer)
+== problems
+== bytes
+GS v 0 raster 576x216 dots, digest be5588ee

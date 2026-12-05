@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/cell-lines.chit
+---
+== plan
+native                 ──────────────── (lines 24 dots apart)
+native a               top              c (lines 24 dots apart)
+native a               bottom           c (lines 24 dots apart)
+native                ┌────────────────
+native a              │ left            c
+native a               right           │ c
+native a              │ both           │ c
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"                ────────────────"
+LF
+"a               top              c"
+LF
+"a               bottom           c"
+LF
+"               ┌────────────────"
+LF
+"a              │ left            c"
+LF
+"a               right           │ c"
+LF
+"a              │ both           │ c"
+LF
+ESC 2 (default line spacing)

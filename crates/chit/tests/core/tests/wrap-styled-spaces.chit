@@ -1,0 +1,4 @@
+{-- A space keeps the look it was written in. Only the italic line should be raster. --}
+{wrap}
+{italic}Note:{/italic} the rest of this paragraph is plain text, long enough to wrap onto a second and a third line.
+{/wrap}

@@ -1,0 +1,33 @@
+# A generic 58 mm printer: 384 dots across, 203 dpi.
+#
+# An example to copy and edit. Everything not here is chit's default, which
+# follows Epson's documented behaviour, but draws QR codes, barcodes and box
+# lines until the settings say the printer's own work: generic-80mm.toml has
+# every setting, with what it means, and docs/printers/settings.md too.
+# `chit printer check` prints the tests that find what your printer does.
+#
+# Font paths are relative to this file: copy the file elsewhere and change
+# them, or copy the fonts with it.
+
+name = "generic-58mm"
+
+width_dots = 384            # printable width: 48 mm at 8 dots per mm, 32 characters of `mono`
+blade_gap_mm = 14.0         # from the print head to the blade; measure yours
+has_cutter = true           # many 58 mm printers have none: then false, and `{cut}`
+                            # feeds the paper to the tear bar
+
+# Epson's numbers; check your printer's self-test, as generic-80mm.toml says.
+[codepages]
+cp437  = 0
+cp1252 = 16
+cp850  = 2
+cp858  = 19
+cp852  = 18
+cp866  = 17
+
+[fonts]
+display = { regular = "../fonts/ChitDisplay-Regular.ttf", bold = "../fonts/ChitDisplay-Bold.ttf" }
+hebrew = "../fonts/NotoSansHebrew-Bold-subset.ttf"
+arabic = "../fonts/NotoSansArabic-Bold-subset.ttf"
+thai = "../fonts/NotoSansThai-Bold-subset.ttf"
+fallback = ["hebrew", "arabic", "thai"]

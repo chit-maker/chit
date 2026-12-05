@@ -1,0 +1,12 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/thick-drawn.chit
+---
+== plan
+raster ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ (`┏` isn't in any code page this printer has)
+raster ┃ Plain                                        ┃ (`┃` isn't in any code page this printer has)
+raster ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ (`┗` isn't in any code page this printer has)
+raster picture 576x96 dots (box containing tall text)
+== problems
+== bytes
+GS v 0 raster 576x168 dots, digest fa4fbc91

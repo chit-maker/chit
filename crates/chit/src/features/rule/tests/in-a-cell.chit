@@ -1,0 +1,6 @@
+{-- A rule in a cell fills the cell's width. --}
+{table 12ch|1 border=single lines=cols}
+{row}{cell}Item{/cell}{cell}Notes{/cell}{/row}
+{row}{cell}{rule}{/cell}{cell}{rule dashed}{/cell}{/row}
+{row}{cell}Tea{/cell}{cell}Green, loose leaf{/cell}{/row}
+{/table}

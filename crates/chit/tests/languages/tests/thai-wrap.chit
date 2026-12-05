@@ -1,0 +1,6 @@
+{-- A long Thai sentence. Thai writes no spaces between words, so a line breaks between the words ICU4X's Thai dictionary finds: here before เฉียง, with no hint. The second time a word joiner (U+2060) between ตะวันออก and เฉียง keeps them on one line, so the line breaks earlier, between ตะวัน and ออก (the dictionary has both as words). --}
+{wrap}
+ราชอาณาจักรไทยเป็นประเทศที่ตั้งอยู่ในภูมิภาคเอเชียตะวันออกเฉียงใต้มีพรมแดนติดต่อกับพม่าลาวกัมพูชาและมาเลเซีย
+
+ราชอาณาจักรไทยเป็นประเทศที่ตั้งอยู่ในภูมิภาคเอเชียตะวันออก⁠เฉียงใต้มีพรมแดนติดต่อกับพม่าลาวกัมพูชาและมาเลเซีย
+{/wrap}

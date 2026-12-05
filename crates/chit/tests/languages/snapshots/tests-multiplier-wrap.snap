@@ -1,0 +1,20 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/multiplier-wrap.chit
+---
+== plan
+raster ┌────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ お会計  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ は約   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 1万円  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ です。  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ ありがと  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ う合計   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 1万2千円  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ です。   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 144x288 dots, digest aaaaff18

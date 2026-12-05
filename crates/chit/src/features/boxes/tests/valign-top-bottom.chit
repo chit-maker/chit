@@ -1,0 +1,4 @@
+{-- For contrast with `valign=middle`: at the top or bottom (the default is top), a drawn box's content sits inside its padding, its line box against the padding. The order number's digits sit 8 dots below the top of the block with `top`; with `bottom`, the 60-dot line ends 8 dots above the bottom, and the room the line keeps below its letters shows. --}
+{center}{box border=none fill=black width=fit pad=8dots,2 valign=top}{size=2x}•686{/size}{/box}{/center}
+{center}{box border=none fill=black width=fit pad=8dots,2 valign=bottom}{size=2x}•686{/size}{/box}{/center}
+{box border=none fill=black width=20 pad=2,1,0 valign=bottom}Two lines{br}of text{/box}

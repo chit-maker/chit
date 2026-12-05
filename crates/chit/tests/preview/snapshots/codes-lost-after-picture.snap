@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/preview.rs
+input_file: crates/chit/tests/preview/tests/codes-lost-after-picture.bin
+---
+== notes
+== bytes
+ESC @ (reset)
+GS v 0 raster 16x4 dots, digest b3c9977c
+GS h 40 (bar height)
+GS k 73 "{BCHIT-A" (barcode)
+LF
+GS v 0 raster 16x4 dots, digest b3c9977c
+GS ( k QR model 2
+GS ( k QR module 4
+GS ( k QR level 49
+GS ( k QR store "CHIT B"
+GS ( k QR print
+LF
+GS v 0 raster 16x4 dots, digest b3c9977c
+ESC J 0 (feed dots)
+GS h 40 (bar height)
+GS k 73 "{BCHIT-A" (barcode)
+LF
+GS v 0 raster 16x4 dots, digest b3c9977c
+"Text"
+LF
+GS ( k QR store "CHIT B"
+GS ( k QR print
+LF

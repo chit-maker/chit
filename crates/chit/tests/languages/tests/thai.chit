@@ -1,0 +1,6 @@
+{-- Thai: vowels and tone marks above and below their letter (ข้าว, กุ้ง), a tone mark moved clear of a tall letter (ป่า, ฝ้าย), Thai digits and the baht sign. A tone mark stacked over a vowel (น้ำ, ที่) reaches above the 24-dot cell, so its line grows to fit it and prints it whole. --}
+{center}{bold}ร้านป่าไผ่{/bold}{/center}
+ข้าวผัดกุ้ง{leader}฿60
+ต้มยำน้ำใส{leader}฿120
+ชาเย็นฝ้าย ๒ แก้ว{leader}฿90
+ขอบคุณที่ใช้บริการ

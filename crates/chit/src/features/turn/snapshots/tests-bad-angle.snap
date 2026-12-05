@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/bad-angle.chit
+---
+== plan
+native No angle
+native Forty-five
+native Zero
+== problems
+error[C006 missing-required]: `turn` needs an angle: its content is laid out unturned
+  --> <chit>:2:1
+  |
+2 | {turn}No angle{/turn}
+  | ^
+  help: write `{turn 90}`, `{turn 180}` or `{turn 270}`
+error[C004 bad-value]: `45` isn't an angle `turn` takes: its content is laid out unturned
+  --> <chit>:3:7
+  |
+3 | {turn 45}Forty-five{/turn}
+  |       ^
+  help: use 90, 180 or 270 (clockwise): other angles come out jagged on a thermal printer
+error[C004 bad-value]: `turn 0` turns nothing: its content is laid out unturned
+  --> <chit>:4:7
+  |
+4 | {turn 0}Zero{/turn}
+  |       ^
+  help: remove the turn, or use 90, 180 or 270
+== bytes
+ESC 3 30 (line spacing)
+"No angle"
+LF
+"Forty-five"
+LF
+"Zero"
+LF
+ESC 2 (default line spacing)

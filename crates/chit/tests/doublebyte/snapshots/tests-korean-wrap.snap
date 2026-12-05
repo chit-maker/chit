@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/korean-wrap.chit
+---
+== plan
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 감사합니다.      │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 다음에 또 방문해 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 주세요. 영수증은 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 교환 및 환불 시  │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 꼭 필요합니다.   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 합계: 12,000원   │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ (부가세 포함)    │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 영수증은 교환 및 │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 환불 시 꼭       │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │ 필요합니다.      │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 240x336 dots, digest f6ab2e7f

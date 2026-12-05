@@ -1,0 +1,5 @@
+{-- Each line runs the way of its first letter that has a direction; digits and punctuation have none. --}
+שוקו חם{leader}12.00
+12 כוסות קפה
+Total{leader}12.00
+Coffee קפה

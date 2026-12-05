@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/hebrew-wrap.chit
+---
+== plan
+raster תודה רבה שקניתם אצלנו! החשבונית הזאת היא גם תעודת (`ת` isn't in any code page this printer has)
+raster אחריות לשנה אחת. סך הכול לתשלום: 125.90 ₪ (כולל (`א` isn't in any code page this printer has)
+raster מע״מ). נשמח לראותכם שוב. (`מ` isn't in any code page this printer has)
+raster ┌──────────────────┐ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │  :סך הכול לתשלום │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │  125.90 ₪ (כולל │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster │          .(מע״מ │ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+raster └──────────────────┘ (box lines drawn to join: the settings don't say the printer's own join (`native_box_lines`))
+== problems
+== bytes
+GS v 0 raster 576x210 dots, digest f0f50dce

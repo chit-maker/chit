@@ -1,0 +1,5 @@
+{-- `valign=middle` in a drawn box centres the printed letters in the box's whole inner height, padding included; the padding still sets how tall the box is. The order number, white on black: 17 dots above the digits and 17 below, in a box 76 dots tall (8 + 60 + 8). Two lines are centred as a block, and padding at the top only still leaves them in the middle. A bordered box with tall text centres inside its border. Nested, each box centres its own content. --}
+{center}{box border=none fill=black width=fit pad=8dots,2 valign=middle}{size=2x}•686{/size}{/box}{/center}
+{box border=none fill=black width=20 pad=2,1,0 valign=middle}Two lines{br}of text{/box}
+{box width=20 pad=2,1,0 valign=middle}{size=2x}Big{/size}{/box}
+{box width=30 pad=1,2,0 valign=middle}{box border=none fill=black width=fit pad=8dots,2 valign=middle}{size=2x}•686{/size}{/box}{/box}

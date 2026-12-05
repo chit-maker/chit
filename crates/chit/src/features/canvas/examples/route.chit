@@ -1,0 +1,15 @@
+{def stop x label fill=none}
+  {draw circle x=$x y=40% r=2.5mm fill=$fill}
+  {draw text x=$x y=85% align=center}{$label}{/draw}
+{/def}
+{def leg x1 x2}
+  {draw line x1=$x1 y1=40% x2=$x2 y2=40% style=dashed}
+{/def}
+
+{canvas height=22mm}
+  {stop x=8% label=DRW fill=black/}
+  {leg x1=12% x2=50%/}
+  {stop x=54% label=ASP fill=dots/}
+  {leg x1=58% x2=88%/}
+  {stop x=92% label=Home/}
+{/canvas}

@@ -1,0 +1,8 @@
+{-- Under `dir=rtl` a turn with no alignment goes at the start, the right, as an upright picture does; `{left}` and `{center}` still place it. --}
+{dir=rtl}
+{turn 90}{barcode RTL-90 width=3 height=60}{/turn}
+{turn 270}{bold}EXIT{/bold}{/turn}
+{turn 180}{barcode RTL-180 width=2 height=40}{/turn}
+{left}{turn 90}{barcode RTL-L width=3 height=60}{/turn}{/left}
+{center}{turn 270}{bold}EXIT{/bold}{/turn}{/center}
+{/dir}

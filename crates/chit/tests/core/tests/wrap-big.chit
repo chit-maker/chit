@@ -1,0 +1,6 @@
+{-- Wrapping counts big text at its own width: at `2x` a line holds 24 characters, so the paragraph breaks sooner than plain text does. --}
+{wrap}
+{big}Two flat whites and a banana bread{/big}
+
+Two flat whites and a banana bread, please, to take away today.
+{/wrap}

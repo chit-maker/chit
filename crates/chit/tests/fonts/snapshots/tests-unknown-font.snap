@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/unknown-font.chit
+---
+== plan
+native Corner Cafe
+== problems
+error[C004 bad-value]: there's no font `dispaly`: did you mean `display`?
+  --> <chit>:2:1
+  |
+2 | {font=dispaly}Corner Cafe{/font}
+  | ^
+  help: fonts here: `mono`, `mono-small`, `spleen`, `display`, `jp`
+== bytes
+ESC 3 30 (line spacing)
+"Corner Cafe"
+LF
+ESC 2 (default line spacing)

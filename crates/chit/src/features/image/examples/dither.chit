@@ -1,0 +1,7 @@
+{table 1|1|1 align=center}
+{row}
+  {cell}{image cup.png width=22mm}floyd{/cell}
+  {cell}{image cup.png width=22mm dither=ordered}ordered{/cell}
+  {cell}{image cup.png width=22mm dither=threshold}threshold{/cell}
+{/row}
+{/table}

@@ -1,0 +1,7 @@
+{-- Each symbology's data rules: wrong length, letters in a numeric code, an odd ITF, lowercase code39, non-ASCII code128, no data at all. Nothing is printed for a bad barcode. --}
+{barcode 40063813 type=ean13}
+{barcode 12A4567 type=ean8}
+{barcode 12345 type=itf}
+{barcode chit-42 type=code39}
+{barcode café}
+{barcode/}

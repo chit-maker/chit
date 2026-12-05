@@ -1,0 +1,42 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/feed/tests/space-units.chit
+---
+== plan
+native A   B
+native A   B
+native A   B
+native A B
+native A  B
+native A B
+native A B
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"A   B"
+LF
+"A   B"
+LF
+"A   B"
+LF
+"A"
+ESC $ [11, 00] (absolute position)
+"B"
+LF
+"A"
+ESC $ [2C, 00] (absolute position)
+"B"
+LF
+ESC M 1 (font)
+" "
+ESC M 0 (font)
+"                      A"
+ESC $ [22, 01] (absolute position)
+"B"
+LF
+ESC $ [23, 02] (absolute position)
+"A"
+ESC $ [34, 02] (absolute position)
+"B"
+LF
+ESC 2 (default line spacing)

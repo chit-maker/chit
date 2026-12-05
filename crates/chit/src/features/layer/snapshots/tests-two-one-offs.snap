@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/two-one-offs.chit
+---
+== plan
+raster picture 240x30 dots (box with a layer)
+== problems
+== bytes
+GS v 0 raster 240x30 dots, digest 562e2435

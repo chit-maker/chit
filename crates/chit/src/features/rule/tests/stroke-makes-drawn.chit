@@ -1,0 +1,4 @@
+{-- A `stroke=` on a solid or double rule draws it (raster) instead of printing `─` or `═`. --}
+{rule stroke=2dots}
+{rule double stroke=6dots}
+{rule double}

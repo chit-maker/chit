@@ -1,0 +1,5 @@
+{-- Measured with no width to go by (here, a turn finding its length), a `%` across takes none, as a rule does; laid out, it's a share of the length: the picture is half the longest line. --}
+{turn 90}
+This line sets the length
+{image width=50% data=iVBORw0KGgoAAAANSUhEUgAAABgAAAAMAQAAAABQS0DYAAAAOUlEQVR42mNgYGBg8P//iUmF4Q4TJ0MBC7PtISaGdgYmBgYGJoZKBpa/h+2ZvjNMYLrDoMLAwMAAAPvaClgoFfpjAAAAAElFTkSuQmCC/}
+{/turn}

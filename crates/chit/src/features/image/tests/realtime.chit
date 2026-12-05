@@ -1,0 +1,2 @@
+{-- A picture whose rows would send 10 14 01 00 08 (DLE DC4 1, which opens the cash drawer): the 0x10 byte's one dot is cleared in each row, with a hint, so the bytes sent hold no real-time command. --}
+{image drawer-kick.png}

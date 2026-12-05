@@ -1,0 +1,3 @@
+{-- A closing tag for a name that is nothing, with no opening tag, is reported as an unknown tag. --}
+Before{/sparkle}After
+{sparkel}Once{/sparkel}

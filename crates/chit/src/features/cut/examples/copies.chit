@@ -1,0 +1,11 @@
+{-- A partial cut keeps the two copies together; the full cut ends the job. --}
+{center}{bold}CORNER CAFE{/bold}
+Customer copy · Table 4{/center}
+2 Flat white{leader}9.00
+1 Banana bread{leader}6.50
+{bold}TOTAL{leader}15.50{/bold}
+{cut partial}
+{center}{bold}KITCHEN{/bold} · Table 4{/center}
+2 Flat white
+1 Banana bread, warmed
+{cut}

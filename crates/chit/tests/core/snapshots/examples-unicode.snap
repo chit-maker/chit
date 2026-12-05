@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/examples/unicode.chit
+---
+== plan
+native Grüße aus Köln (CP437, native)
+raster Arrows → ← ↑ ↓ (raster) (`→` isn't in any code page this printer has)
+raster Tokyo 東京 (missing glyphs) (`東` isn't in any code page this printer has)
+== problems
+warning[C007 missing-glyph]: no font has `東` (U+6771): it prints as a box
+  --> <chit>:3:7
+  |
+3 | Tokyo 東京 (missing glyphs)
+  |       ^
+  help: name a font that has it in the printer settings' `[fonts]` and list it in `fallback`
+warning[C007 missing-glyph]: no font has `京` (U+4EAC): it prints as a box
+  --> <chit>:3:8
+  |
+3 | Tokyo 東京 (missing glyphs)
+  |        ^
+  help: name a font that has it in the printer settings' `[fonts]` and list it in `fallback`
+== bytes
+ESC 3 30 (line spacing)
+"Grüße aus Köln (CP437, native)"
+LF
+GS v 0 raster 304x60 dots, digest c73fc556
+ESC 2 (default line spacing)

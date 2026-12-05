@@ -1,0 +1,4 @@
+{-- A bad `pad=` is an error at the value: in a table, at the column's entry, which takes the default; `|` on a row or cell (per column is only the table's), which is ignored. --}
+{table 1|1 border=single lines=cols pad=0,1|lots}
+{row pad=1|0}{cell}a{/cell}{cell pad=-1}b{/cell}{/row}
+{/table}

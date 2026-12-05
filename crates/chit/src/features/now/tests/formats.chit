@@ -1,0 +1,6 @@
+{-- strftime patterns: ISO date, 24 h with seconds, 12 h, day of year, week, a literal %, and the offset. --}
+{now format="%Y-%m-%d"}
+{now format="%H:%M:%S"}
+{now format="%-I:%M %p"}
+{now format="day %j, week %V"}
+{now format="100%% at %H:%M %z"}

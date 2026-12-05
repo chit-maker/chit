@@ -1,0 +1,8 @@
+{-- A `pad=` that isn't one is an error at the value, with the CSS forms as the hint, and the box uses `0,1`: the old across|down form (with the new order worked out), too many values, a negative, a `%`, and `ch` down or a line across. --}
+{box pad=1|0}old{/box}
+{box pad=1,2,3,4,5}five{/box}
+{box pad=-1}negative{/box}
+{box pad=10%}percent{/box}
+{box pad=2ch}ch down{/box}
+{box pad=0,1line}line across{/box}
+{box pad=1,,2}empty{/box}

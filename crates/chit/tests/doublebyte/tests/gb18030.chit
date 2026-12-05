@@ -1,0 +1,2 @@
+{-- `double_byte = "gb18030"`, GBK's old name: read as `gbk`, with a warning that chit sends only GB 18030's two-byte part --}
+米飯

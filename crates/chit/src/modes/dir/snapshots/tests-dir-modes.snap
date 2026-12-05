@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/modes/dir/tests/dir-modes.chit
+---
+== plan
+native Total......................................12.50
+raster Total 12.50 ₪ (`₪` isn't in any code page this printer has)
+raster שוקו ..........................................12 (`ש` isn't in any code page this printer has)
+raster Pay 12.50 for قهوة today (`ق` isn't in any code page this printer has)
+native Total 12.50
+raster שלום עולם (`ש` isn't in any code page this printer has)
+raster שוקו ..........................................12 (`ש` isn't in any code page this printer has)
+raster שוקו ..........................................12 (`ש` isn't in any code page this printer has)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"12.50......................................Total"
+LF
+GS v 0 raster 576x90 dots, digest 325a4b40
+"Total 12.50"
+LF
+GS v 0 raster 576x90 dots, digest f969787b
+ESC 2 (default line spacing)

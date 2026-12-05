@@ -1,0 +1,36 @@
+{params name="Jordan Example" seat="Table 4 · Seat 2" order=48151}
+{def stamp text}
+  {draw circle x=84% y=58% r=9.5mm stroke=4dots}
+  {draw circle x=84% y=58% r=8mm}
+  {draw text x=84% y=58% align=center size=2x bold text=$text/}
+{/def}
+{center}{font=display}{size=2x}{bold}TRIVIA NIGHT{/bold}{/size}
+The Corner Cafe · 12 Mitchell St{/font}{/center}
+
+{table auto|1 border=rounded lines=cols pad=0|0,1 front="stamp text=PAID"}
+  {row}{cell span=1x5 rotate=270 fill=black center}{big}{bold}ADMIT ONE{/bold}{/big}{/cell}{cell}{big}{bold}{$name}{/bold}{/big}{/cell}{/row}
+  {row}{cell}{icon clock} Fri 28 Nov, 7pm{/cell}{/row}
+  {row}{cell}{icon pin} {$seat}{/cell}{/row}
+  {row}{cell}{icon star} Quizmaster: Sam{/cell}{/row}
+  {row}{cell}{small}Order #{$order}{/small}{/cell}{/row}
+{/table}
+
+Entry{leader}15.00
+🍕 Pizza share{leader}8.50
+{bold}TOTAL{leader}23.50{/bold}
+
+{center}{big}{bold}🏆 WIN A $50 VOUCHER{/bold}{/big}
+Top team on the night takes it home.{/center}
+
+{small}Tickets aren't refundable. Doors open 6:30pm, quiz starts 7pm sharp. Teams of up to six. The quizmaster's answer is final.{/small}
+
+{rule dashed icon=scissors}
+{center}{bold}HAND IN AT THE BAR BY 9PM{/bold}{/center}
+{box title="Your team" border=single}
+Team name
+{big}{field}{/big}
+Tie-breaker: how many beans in the jar?
+{big}{field width=8ch}{/big}
+{/box}
+{center}{barcode code128 $order}{/center}
+{cut}

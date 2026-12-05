@@ -1,0 +1,18 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/leader-pattern.chit
+---
+== plan
+native Tea --------------------------------------- 4.00
+== problems
+warning[C004 bad-value]: a column's leader is one character: `-=` fills with `-`
+  --> <chit>:2:22
+  |
+2 | {table 1|auto leader=-=|}
+  |                      ^
+  help: for a pattern, put `{leader char=…}` in the cell's text
+== bytes
+ESC 3 30 (line spacing)
+"Tea --------------------------------------- 4.00"
+LF
+ESC 2 (default line spacing)

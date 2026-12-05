@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/tests/brace.chit
+---
+== plan
+raster picture 220x88 dots (Code 128 data with `{`, which printers misread in their own barcodes)
+native barcode
+raster picture 132x88 dots (Code 128 data with `{`, which printers misread in their own barcodes)
+== problems
+== bytes
+GS v 0 raster 200x88 dots, digest 0f69abe0
+ESC 3 30 (line spacing)
+GS h 60 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 73 "{BABCD" (barcode)
+LF
+GS v 0 raster 112x88 dots, digest 7c694719
+ESC 2 (default line spacing)

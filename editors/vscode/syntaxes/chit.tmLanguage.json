@@ -1,0 +1,209 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "chit",
+  "scopeName": "source.chit",
+  "fileTypes": [
+    "chit"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#escape"
+    },
+    {
+      "include": "#parameter"
+    },
+    {
+      "include": "#bad-tag"
+    },
+    {
+      "include": "#tag"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "comment": "{-- … --} or {— … —}, closed by either; it may span lines.",
+      "name": "comment.block.chit",
+      "begin": "\\{(?:--|—)",
+      "end": "(?:--|—)\\}"
+    },
+    "escape": {
+      "comment": "\\{ is a literal brace; \\\\ before a { is a backslash, then a tag.",
+      "patterns": [
+        {
+          "name": "constant.character.escape.chit",
+          "match": "\\\\\\\\(?=\\{)"
+        },
+        {
+          "name": "constant.character.escape.chit",
+          "match": "\\\\\\{"
+        }
+      ]
+    },
+    "parameter": {
+      "comment": "{$name} in text, braces and all.",
+      "name": "variable.other.chit",
+      "match": "\\{\\s*\\$[\\p{Alphabetic}\\p{N}_.\\-]+\\s*\\}"
+    },
+    "bad-tag": {
+      "comment": "An empty tag, one with no name, or a bad {$…}: an error, of which only the braces are the reader's.",
+      "patterns": [
+        {
+          "name": "meta.tag.chit",
+          "begin": "(\\{)(?=\\s*[$=}])(?=(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.chit"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.chit"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\"(?:[^\"\\\\]|\\\\.)*\""
+            }
+          ]
+        },
+        {
+          "name": "meta.tag.chit",
+          "begin": "(\\{)(?=\\s*[$=}])(?=(?=[^{}]*\\})(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\"(?:[^\"\\\\]|\\\\.)*\\\\?$)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.chit"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.chit"
+            }
+          }
+        }
+      ]
+    },
+    "tag": {
+      "comment": "A { is a tag when its } comes on the same line before another {, quoted values skipped; else it's text.",
+      "patterns": [
+        {
+          "name": "meta.tag.chit",
+          "begin": "(\\{)(?=(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.chit"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.chit"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#tag-name"
+            },
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#tag-parts"
+            }
+          ]
+        },
+        {
+          "comment": "A quote that never closes: the tag ends at the first }.",
+          "name": "meta.tag.chit",
+          "begin": "(\\{)(?=(?=[^{}]*\\})(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\"(?:[^\"\\\\]|\\\\.)*\\\\?$)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.chit"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.tag.end.chit"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#tag-name"
+            },
+            {
+              "include": "#string-to-brace"
+            },
+            {
+              "include": "#tag-parts"
+            }
+          ]
+        }
+      ]
+    },
+    "tag-name": {
+      "comment": "The first word, after a closing tag's /.",
+      "match": "\\G\\s*(?:(/)\\s*)?+([^\\s=}]+?)(?=\\s|=|/?\\s*\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.chit"
+        },
+        "2": {
+          "name": "entity.name.tag.chit"
+        }
+      }
+    },
+    "string": {
+      "name": "string.quoted.double.chit",
+      "match": "\"(?:[^\"\\\\]|\\\\.)*\""
+    },
+    "string-to-brace": {
+      "name": "string.quoted.double.chit",
+      "begin": "\"",
+      "end": "\"|(?=\\})",
+      "patterns": [
+        {
+          "match": "\\\\."
+        }
+      ]
+    },
+    "tag-parts": {
+      "patterns": [
+        {
+          "comment": "The / of a self-closing tag.",
+          "name": "punctuation.definition.tag.chit",
+          "match": "/(?=\\s*\\})"
+        },
+        {
+          "comment": "A value after =: up to whitespace, = and all.",
+          "name": "variable.other.chit",
+          "match": "(?<==)\\$(?!/?\\s*\\})[^\\s}]+?(?=\\s|/?\\s*\\})"
+        },
+        {
+          "name": "support.constant.property-value.chit",
+          "match": "(?<==)[^\\s}]+?(?=\\s|/?\\s*\\})"
+        },
+        {
+          "name": "entity.other.attribute-name.chit",
+          "match": "(?!\")[^\\s=}]+(?==)"
+        },
+        {
+          "name": "keyword.operator.assignment.chit",
+          "match": "="
+        },
+        {
+          "name": "variable.other.chit",
+          "match": "\\$[^\\s=}]*?(?=\\s|=|/?\\s*\\})"
+        },
+        {
+          "name": "support.constant.property-value.chit",
+          "match": "[^\\s=}]+?(?=\\s|=|/?\\s*\\})"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+/.venv*/
+__pycache__/
+/python/chit/*.so
+/python/chit/*.pyd
+/dist/
+.pytest_cache/

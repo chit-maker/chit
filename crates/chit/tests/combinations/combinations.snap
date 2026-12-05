@@ -1,0 +1,1213 @@
+---
+source: crates/chit/tests/combinations.rs
+expression: report
+---
+barcode/glance
+  alone        5 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×2
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       5 native, 1 raster
+  big          5 native, 1 raster
+  wrap-justify 4 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+barcode/height
+  alone        3 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×3
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       3 native, 0 raster
+  big          3 native, 0 raster
+  wrap-justify 3 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+barcode/text
+  alone        4 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×4
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       4 native, 0 raster
+  big          4 native, 0 raster
+  wrap-justify 4 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+barcode/ticket
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster; adds warning:C081
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+barcode/type
+  alone        12 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×5
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       12 native, 0 raster
+  big          12 native, 0 raster
+  wrap-justify 12 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+barcode/width
+  alone        3 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×3
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       3 native, 0 raster
+  big          3 native, 0 raster
+  wrap-justify 3 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+boxes/border
+  alone        7 native, 11 raster
+  box          9 native, 11 raster
+  narrow-box   9 native, 11 raster; adds warning:C008×2
+  auto-cell    7 native, 11 raster
+  share-cell   9 native, 11 raster
+  row          7 native, 11 raster
+  layered-box  0 native, 1 raster
+  center       7 native, 11 raster
+  big          0 native, 6 raster
+  wrap-justify 7 native, 11 raster
+  macro-body   7 native, 13 raster
+  nested       9 native, 11 raster
+boxes/fill
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   4 native, 0 raster; adds error:C008×8
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+boxes/glance
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×2
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+boxes/highlights
+  alone        0 native, 2 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 2 raster
+  big          0 native, 2 raster
+  wrap-justify 0 native, 2 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+boxes/order-number
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+boxes/order
+  alone        6 native, 0 raster
+  box          8 native, 0 raster
+  narrow-box   15 native, 0 raster; adds warning:C008
+  auto-cell    6 native, 0 raster
+  share-cell   10 native, 0 raster
+  row          6 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       6 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 6 native, 0 raster
+  macro-body   6 native, 2 raster
+  nested       9 native, 0 raster
+boxes/pad
+  alone        28 native, 0 raster
+  box          30 native, 0 raster
+  narrow-box   39 native, 0 raster; adds warning:C008×5
+  auto-cell    28 native, 0 raster
+  share-cell   30 native, 0 raster; adds warning:C008
+  row          28 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       28 native, 0 raster
+  big          0 native, 7 raster
+  wrap-justify 28 native, 0 raster
+  macro-body   28 native, 2 raster
+  nested       30 native, 0 raster; adds warning:C008
+boxes/title-ends
+  alone        24 native, 0 raster
+  box          26 native, 0 raster
+  narrow-box   26 native, 0 raster; adds warning:C008×3
+  auto-cell    24 native, 0 raster
+  share-cell   26 native, 0 raster
+  row          24 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       24 native, 0 raster
+  big          0 native, 8 raster
+  wrap-justify 24 native, 0 raster
+  macro-body   24 native, 2 raster
+  nested       26 native, 0 raster
+boxes/total
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+boxes/wrapping
+  alone        5 native, 0 raster
+  box          7 native, 0 raster
+  narrow-box   19 native, 0 raster
+  auto-cell    5 native, 0 raster
+  share-cell   12 native, 0 raster
+  row          9 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       5 native, 0 raster
+  big          2 native, 1 raster
+  wrap-justify 5 native, 0 raster
+  macro-body   5 native, 2 raster
+  nested       11 native, 0 raster
+br/address
+  alone        1 native, 5 raster
+  box          0 native, 8 raster
+  narrow-box   0 native, 11 raster
+  auto-cell    1 native, 5 raster
+  share-cell   0 native, 8 raster
+  row          1 native, 5 raster
+  layered-box  0 native, 1 raster
+  center       1 native, 5 raster
+  big          1 native, 1 raster
+  wrap-justify 1 native, 5 raster
+  macro-body   0 native, 8 raster
+  nested       0 native, 8 raster
+br/blank-lines
+  alone        6 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       6 native, 0 raster
+  big          6 native, 0 raster
+  wrap-justify 6 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+br/glance
+  alone        12 native, 0 raster
+  box          0 native, 14 raster
+  narrow-box   0 native, 25 raster
+  auto-cell    12 native, 0 raster
+  share-cell   0 native, 17 raster
+  row          13 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       12 native, 0 raster
+  big          13 native, 0 raster
+  wrap-justify 12 native, 0 raster
+  macro-body   0 native, 14 raster
+  nested       0 native, 15 raster
+br/table-cell
+  alone        7 native, 0 raster
+  box          0 native, 9 raster
+  narrow-box   0 native, 20 raster
+  auto-cell    7 native, 0 raster
+  share-cell   0 native, 10 raster
+  row          7 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       7 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 7 native, 0 raster
+  macro-body   0 native, 9 raster
+  nested       0 native, 9 raster
+canvas/connectors
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+canvas/glance
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+canvas/ribbon
+  alone        1 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       1 native, 1 raster
+  big          1 native, 1 raster
+  wrap-justify 1 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+canvas/route
+  alone        1 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       1 native, 1 raster
+  big          1 native, 1 raster
+  wrap-justify 1 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+canvas/shapes
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+cut/copies
+  alone        10 native, 0 raster
+  box          2 native, 12 raster
+  narrow-box   2 native, 19 raster
+  auto-cell    8 native, 0 raster; adds warning:C079×2
+  share-cell   0 native, 12 raster; adds warning:C079×2
+  row          8 native, 0 raster; adds warning:C079×2
+  layered-box  0 native, 1 raster; adds warning:C079×2
+  center       10 native, 0 raster
+  big          10 native, 0 raster
+  wrap-justify 8 native, 0 raster
+  macro-body   2 native, 12 raster
+  nested       0 native, 11 raster; adds warning:C079×2
+feed/glance
+  alone        12 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       12 native, 0 raster
+  big          12 native, 0 raster
+  wrap-justify 11 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+feed/n
+  alone        11 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       11 native, 0 raster
+  big          11 native, 0 raster
+  wrap-justify 11 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+field/delivery
+  alone        8 native, 4 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       8 native, 4 raster
+  big          9 native, 4 raster
+  wrap-justify 6 native, 4 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+field/details
+  alone        4 native, 7 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       4 native, 7 raster
+  big          4 native, 7 raster
+  wrap-justify 3 native, 7 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+field/glance
+  alone        7 native, 3 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       7 native, 3 raster
+  big          7 native, 5 raster
+  wrap-justify 6 native, 3 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+field/height
+  alone        0 native, 4 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 4 raster
+  big          0 native, 4 raster
+  wrap-justify 0 native, 4 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+field/stroke
+  alone        0 native, 3 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 3 raster
+  big          0 native, 3 raster
+  wrap-justify 0 native, 3 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+field/width
+  alone        1 native, 4 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       1 native, 4 raster
+  big          2 native, 4 raster
+  wrap-justify 1 native, 3 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+icon/checklist
+  alone        2 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       2 native, 1 raster
+  big          1 native, 4 raster
+  wrap-justify 2 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+icon/glance
+  alone        5 native, 4 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       5 native, 4 raster
+  big          5 native, 3 raster
+  wrap-justify 3 native, 4 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+icon/itinerary
+  alone        4 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       4 native, 0 raster
+  big          5 native, 0 raster
+  wrap-justify 2 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+icon/your-own
+  alone        2 native, 0 raster
+  box          0 native, 4 raster
+  narrow-box   0 native, 6 raster
+  auto-cell    2 native, 0 raster
+  share-cell   0 native, 4 raster
+  row          2 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       2 native, 0 raster
+  big          0 native, 2 raster
+  wrap-justify 2 native, 0 raster
+  macro-body   0 native, 4 raster
+  nested       0 native, 4 raster
+image/coupon
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×2
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+image/data
+  alone        2 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       2 native, 1 raster
+  big          3 native, 1 raster
+  wrap-justify 2 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+image/dither
+  alone        0 native, 1 raster
+  box          0 native, 1 raster; adds warning:C008×3
+  narrow-box   0 native, 1 raster; adds warning:C008×3
+  auto-cell    0 native, 1 raster; adds warning:C008
+  share-cell   0 native, 1 raster; adds warning:C008×3
+  row          0 native, 1 raster; adds warning:C008
+  layered-box  0 native, 1 raster; adds warning:C008×3
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster; adds warning:C008×3
+  nested       0 native, 1 raster; adds warning:C008×3
+image/fit
+  alone        0 native, 1 raster
+  box          0 native, 1 raster; adds warning:C008
+  narrow-box   0 native, 1 raster; adds warning:C008×2
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster; adds warning:C008×2
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster; adds warning:C008
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster; adds warning:C008
+  nested       0 native, 1 raster; adds warning:C008×2
+image/glance
+  alone        3 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       3 native, 1 raster
+  big          3 native, 1 raster
+  wrap-justify 2 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+image/inverse
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×2
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster; adds warning:C008
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+image/width
+  alone        0 native, 3 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 3 raster
+  big          0 native, 3 raster
+  wrap-justify 0 native, 3 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+layer/glance
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+layer/one-off
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+layer/paid-stamp
+  alone        1 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       1 native, 1 raster
+  big          1 native, 1 raster
+  wrap-justify 1 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+layer/torn-receipt
+  alone        1 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       1 native, 1 raster
+  big          1 native, 1 raster
+  wrap-justify 1 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+leader/char
+  alone        6 native, 0 raster
+  box          0 native, 8 raster
+  narrow-box   0 native, 14 raster
+  auto-cell    6 native, 0 raster
+  share-cell   0 native, 9 raster
+  row          6 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       6 native, 0 raster
+  big          6 native, 0 raster
+  wrap-justify 6 native, 0 raster
+  macro-body   0 native, 8 raster
+  nested       0 native, 8 raster
+leader/glance
+  alone        13 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       13 native, 0 raster
+  big          15 native, 0 raster
+  wrap-justify 12 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+leader/payment
+  alone        9 native, 0 raster
+  box          0 native, 11 raster
+  narrow-box   0 native, 16 raster
+  auto-cell    9 native, 0 raster
+  share-cell   0 native, 11 raster
+  row          9 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       9 native, 0 raster
+  big          9 native, 0 raster
+  wrap-justify 9 native, 0 raster
+  macro-body   0 native, 11 raster
+  nested       0 native, 11 raster
+leader/underline
+  alone        5 native, 0 raster
+  box          0 native, 7 raster
+  narrow-box   0 native, 8 raster
+  auto-cell    5 native, 0 raster
+  share-cell   0 native, 7 raster
+  row          5 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       5 native, 0 raster
+  big          5 native, 0 raster
+  wrap-justify 5 native, 0 raster
+  macro-body   0 native, 7 raster
+  nested       0 native, 7 raster
+logo/glance
+  alone        4 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       4 native, 0 raster
+  big          5 native, 0 raster
+  wrap-justify 4 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+logo/key
+  alone        3 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×2
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       3 native, 0 raster
+  big          3 native, 0 raster
+  wrap-justify 3 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+logo/size
+  alone        4 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×4
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       4 native, 0 raster
+  big          4 native, 0 raster
+  wrap-justify 4 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+logo/stamp
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008×2
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+now/format
+  alone        6 native, 0 raster
+  box          0 native, 8 raster
+  narrow-box   0 native, 12 raster
+  auto-cell    6 native, 0 raster
+  share-cell   0 native, 9 raster
+  row          6 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       6 native, 0 raster
+  big          6 native, 0 raster
+  wrap-justify 3 native, 0 raster
+  macro-body   0 native, 8 raster
+  nested       0 native, 8 raster
+now/glance
+  alone        9 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       9 native, 0 raster
+  big          9 native, 0 raster
+  wrap-justify 6 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+now/parking
+  alone        7 native, 0 raster
+  box          0 native, 9 raster
+  narrow-box   0 native, 15 raster
+  auto-cell    7 native, 0 raster
+  share-cell   0 native, 10 raster
+  row          8 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       7 native, 0 raster
+  big          8 native, 0 raster
+  wrap-justify 7 native, 0 raster
+  macro-body   0 native, 9 raster
+  nested       0 native, 10 raster
+now/tz
+  alone        5 native, 0 raster
+  box          0 native, 7 raster
+  narrow-box   0 native, 12 raster
+  auto-cell    5 native, 0 raster
+  share-cell   0 native, 8 raster
+  row          5 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       5 native, 0 raster
+  big          5 native, 0 raster
+  wrap-justify 5 native, 0 raster
+  macro-body   0 native, 7 raster
+  nested       0 native, 7 raster
+qr/data
+  alone        2 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       2 native, 0 raster
+  big          2 native, 0 raster
+  wrap-justify 2 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+qr/glance
+  alone        6 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       6 native, 1 raster
+  big          6 native, 1 raster
+  wrap-justify 4 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+qr/level
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds error:C008×3 warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster; adds warning:C008
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+qr/size
+  alone        6 native, 0 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       6 native, 0 raster
+  big          6 native, 0 raster
+  wrap-justify 6 native, 0 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+raw/glance
+  alone        8 native, 0 raster
+  box          2 native, 8 raster
+  narrow-box   2 native, 10 raster
+  auto-cell    0 native, 1 raster; adds warning:C079×2
+  share-cell   0 native, 1 raster; adds warning:C079×2
+  row          0 native, 1 raster; adds warning:C079×2
+  layered-box  0 native, 1 raster; adds warning:C079×2
+  center       8 native, 0 raster
+  big          8 native, 0 raster
+  wrap-justify 8 native, 0 raster
+  macro-body   2 native, 8 raster
+  nested       0 native, 1 raster; adds warning:C079×2
+rule/char
+  alone        5 native, 0 raster
+  box          0 native, 7 raster
+  narrow-box   0 native, 7 raster
+  auto-cell    4 native, 0 raster
+  share-cell   0 native, 7 raster
+  row          5 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       5 native, 0 raster
+  big          5 native, 0 raster
+  wrap-justify 5 native, 0 raster
+  macro-body   0 native, 7 raster
+  nested       0 native, 7 raster
+rule/glance
+  alone        11 native, 2 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       11 native, 2 raster
+  big          12 native, 2 raster
+  wrap-justify 11 native, 2 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+rule/height
+  alone        5 native, 5 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       5 native, 5 raster
+  big          5 native, 5 raster
+  wrap-justify 5 native, 5 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+rule/icon
+  alone        3 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       3 native, 1 raster
+  big          3 native, 1 raster
+  wrap-justify 2 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+rule/in-blocks
+  alone        2 native, 5 raster
+  box          0 native, 9 raster
+  narrow-box   0 native, 11 raster
+  auto-cell    2 native, 5 raster
+  share-cell   0 native, 9 raster
+  row          2 native, 5 raster
+  layered-box  0 native, 1 raster
+  center       2 native, 5 raster
+  big          2 native, 1 raster
+  wrap-justify 2 native, 5 raster
+  macro-body   0 native, 9 raster
+  nested       0 native, 9 raster
+rule/stroke
+  alone        0 native, 4 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 4 raster
+  big          0 native, 4 raster
+  wrap-justify 0 native, 4 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+rule/style
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+rule/width
+  alone        3 native, 2 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       3 native, 2 raster
+  big          3 native, 2 raster
+  wrap-justify 3 native, 2 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+table/cell-lines
+  alone        7 native, 0 raster
+  box          9 native, 0 raster
+  narrow-box   25 native, 0 raster
+  auto-cell    7 native, 0 raster
+  share-cell   15 native, 0 raster
+  row          9 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       7 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 7 native, 0 raster
+  macro-body   7 native, 2 raster
+  nested       13 native, 0 raster
+table/glance
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+table/leader
+  alone        2 native, 0 raster
+  box          4 native, 0 raster
+  narrow-box   9 native, 0 raster
+  auto-cell    2 native, 0 raster
+  share-cell   6 native, 0 raster
+  row          3 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       2 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 2 native, 0 raster
+  macro-body   2 native, 2 raster
+  nested       5 native, 0 raster
+table/lines
+  alone        23 native, 0 raster
+  box          25 native, 0 raster
+  narrow-box   59 native, 0 raster
+  auto-cell    23 native, 0 raster
+  share-cell   49 native, 0 raster
+  row          38 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       23 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 23 native, 0 raster
+  macro-body   23 native, 2 raster
+  nested       41 native, 0 raster
+table/order-number
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+table/pad
+  alone        15 native, 0 raster
+  box          17 native, 0 raster
+  narrow-box   41 native, 0 raster
+  auto-cell    15 native, 0 raster
+  share-cell   21 native, 0 raster
+  row          16 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       15 native, 0 raster
+  big          0 native, 5 raster
+  wrap-justify 15 native, 0 raster
+  macro-body   15 native, 2 raster
+  nested       18 native, 0 raster
+table/receipt
+  alone        6 native, 0 raster
+  box          8 native, 0 raster
+  narrow-box   19 native, 0 raster
+  auto-cell    6 native, 0 raster
+  share-cell   10 native, 0 raster
+  row          7 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       6 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 6 native, 0 raster
+  macro-body   6 native, 2 raster
+  nested       10 native, 0 raster
+table/row-lines
+  alone        4 native, 0 raster
+  box          6 native, 0 raster
+  narrow-box   12 native, 0 raster
+  auto-cell    4 native, 0 raster
+  share-cell   6 native, 0 raster
+  row          4 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       4 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 4 native, 0 raster
+  macro-body   4 native, 2 raster
+  nested       6 native, 0 raster
+table/single-row
+  alone        1 native, 0 raster
+  box          3 native, 0 raster
+  narrow-box   4 native, 0 raster
+  auto-cell    1 native, 0 raster
+  share-cell   3 native, 0 raster
+  row          1 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       1 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 1 native, 0 raster
+  macro-body   1 native, 2 raster
+  nested       3 native, 0 raster
+table/spans
+  alone        7 native, 0 raster
+  box          9 native, 0 raster
+  narrow-box   30 native, 0 raster
+  auto-cell    7 native, 0 raster
+  share-cell   15 native, 0 raster
+  row          11 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       7 native, 0 raster
+  big          0 native, 1 raster
+  wrap-justify 7 native, 0 raster
+  macro-body   7 native, 2 raster
+  nested       14 native, 0 raster
+table/ticket-stub
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+table/totals-box
+  alone        5 native, 3 raster
+  box          7 native, 3 raster
+  narrow-box   33 native, 3 raster
+  auto-cell    5 native, 3 raster
+  share-cell   15 native, 3 raster
+  row          10 native, 3 raster
+  layered-box  0 native, 1 raster
+  center       5 native, 3 raster
+  big          0 native, 1 raster
+  wrap-justify 5 native, 3 raster
+  macro-body   5 native, 5 raster
+  nested       14 native, 3 raster
+table/widths
+  alone        7 native, 0 raster
+  box          9 native, 0 raster
+  narrow-box   21 native, 0 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   15 native, 0 raster
+  row          9 native, 0 raster
+  layered-box  0 native, 1 raster
+  center       7 native, 0 raster
+  big          0 native, 7 raster
+  wrap-justify 7 native, 0 raster
+  macro-body   7 native, 2 raster
+  nested       0 native, 1 raster
+turn/angle
+  alone        0 native, 3 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 3 raster
+  big          0 native, 3 raster
+  wrap-justify 0 native, 3 raster; adds warning:C081×2
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+turn/banner
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster; adds warning:C081
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+turn/glance
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster; adds warning:C081
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+turn/landscape-ticket
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster; adds warning:C008
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster; adds warning:C081
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+turn/length
+  alone        0 native, 1 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 1 raster
+  big          0 native, 1 raster
+  wrap-justify 0 native, 1 raster
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster
+turn/placed
+  alone        0 native, 2 raster
+  box          0 native, 1 raster
+  narrow-box   0 native, 1 raster
+  auto-cell    0 native, 1 raster
+  share-cell   0 native, 1 raster
+  row          0 native, 1 raster
+  layered-box  0 native, 1 raster
+  center       0 native, 2 raster
+  big          0 native, 2 raster
+  wrap-justify 0 native, 2 raster; adds warning:C081×2
+  macro-body   0 native, 1 raster
+  nested       0 native, 1 raster

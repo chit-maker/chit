@@ -1,0 +1,48 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/param-direction.chit
+---
+== plan
+native Coffee 12.50
+native Coffee.....................................12.50
+native A name long enough to wrap onto the price's line
+native at its end 9.99
+native Tea 3.00
+native Tea 1.00
+native Typed 4.00
+== problems
+warning[C061 direction-override]: `$item` holds a direction override (RLO U+202E), which can make its own text read as something else
+  --> <chit>:4:1
+  |
+4 | {$item} 12.50
+  | ^
+  help: it's isolated, so it can't move the text beside it; take it out of the value unless it's meant
+warning[C061 direction-override]: `$long` holds a direction override (RLO U+202E), which can make its own text read as something else
+  --> <chit>:6:1
+  |
+6 | {$long} 9.99
+  | ^
+  help: it's isolated, so it can't move the text beside it; take it out of the value unless it's meant
+warning[C061 direction-override]: `$escape` holds a direction override (RLO U+202E), which can make its own text read as something else
+  --> <chit>:7:1
+  |
+7 | {$escape} 3.00
+  | ^
+  help: it's isolated, so it can't move the text beside it; take it out of the value unless it's meant
+== bytes
+ESC 3 30 (line spacing)
+"Coffee 12.50"
+LF
+"Coffee.....................................12.50"
+LF
+"A name long enough to wrap onto the price's line"
+LF
+"dne sti ta 9.99"
+LF
+"Tea 3.00"
+LF
+"Tea 1.00"
+LF
+"Typed 00.4"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,57 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/raster-never.chit
+---
+== plan
+native ------------------------------------------------
+native ................................................
+native ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native ────────────────────────────────────────────────
+native ────────────────────────────────────────────────
+native ────────────────────────────────────────────────
+== problems
+warning[C076 cannot-draw]: this rule needs drawing (the printer has no dashed line), and raster=never forbids it: printed as `-` characters
+  --> <chit>:3:1
+  |
+3 | {rule dashed}
+  | ^
+  help: allow drawing here (`raster=auto`), or use a rule the printer has: `{rule}` or `{rule double}`
+warning[C076 cannot-draw]: this rule needs drawing (the printer has no dotted line), and raster=never forbids it: printed as `.` characters
+  --> <chit>:4:1
+  |
+4 | {rule dotted}
+  | ^
+  help: allow drawing here (`raster=auto`), or use a rule the printer has: `{rule}` or `{rule double}`
+warning[C076 cannot-draw]: this rule needs drawing (the printer has no wavy line), and raster=never forbids it: printed as `~` characters
+  --> <chit>:5:1
+  |
+5 | {rule wavy}
+  | ^
+  help: allow drawing here (`raster=auto`), or use a rule the printer has: `{rule}` or `{rule double}`
+warning[C076 cannot-draw]: this rule needs drawing (`stroke=` is drawn exactly), and raster=never forbids it: printed as a plain native rule, `stroke=` ignored
+  --> <chit>:6:1
+  |
+6 | {rule stroke=4dots}
+  | ^
+  help: allow drawing here (`raster=auto`), or use a rule the printer has: `{rule}` or `{rule double}`
+warning[C076 cannot-draw]: this rule needs drawing (it starts with an icon), and raster=never forbids it: printed as a plain native rule, its icon left out
+  --> <chit>:7:1
+  |
+7 | {rule icon=scissors}
+  | ^
+  help: allow drawing here (`raster=auto`), or use a rule the printer has: `{rule}` or `{rule double}`
+== bytes
+ESC 3 30 (line spacing)
+"------------------------------------------------"
+LF
+"................................................"
+LF
+"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+LF
+"────────────────────────────────────────────────"
+LF
+"────────────────────────────────────────────────"
+LF
+"────────────────────────────────────────────────"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,26 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/underline-double.chit
+---
+== plan
+native single double plain
+native both
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC - 1 (underline)
+"single"
+ESC - 0 (underline)
+" "
+ESC - 2 (underline)
+"double"
+ESC - 0 (underline)
+" plain"
+LF
+ESC - 1 (underline)
+GS B 1 (inverse)
+"both"
+LF
+ESC - 0 (underline)
+GS B 0 (inverse)
+ESC 2 (default line spacing)

@@ -1,0 +1,3 @@
+{-- A native barcode follows the alignment: centred, then right. --}
+{center}{barcode CHIT-42}{/center}
+{right}{barcode CHIT-42}{/right}

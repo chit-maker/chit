@@ -1,0 +1,6 @@
+{-- Hindi with English, digits and leaders: the line runs left to right, prices stay at the right, ₹ and Devanagari digits are drawn. --}
+{center}{bold}चाय की दुकान{/bold}{/center}
+मसाला चाय (Masala chai){leader}₹ 20.00
+समोसा x2{leader}₹ 30.00
+{bold}कुल Total{leader}₹ 50.00{/bold}
+तालिका ५

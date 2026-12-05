@@ -1,0 +1,8 @@
+{-- Canvas text at a fractional size: a one-line `{draw text size=1.5x}` is cropped to its letters' 1.5x height and centred on `y`, and a `w=` block wraps at 1.5x. --}
+{font=display}
+{canvas height=24mm}
+  {draw line x1=0 y1=6mm x2=100% y2=6mm}
+  {draw text x=50% y=6mm align=center bg=paper size=1.5x}Corner Cafe{/draw}
+  {draw rect x=2mm y=11.5mm w=40mm h=12mm}
+  {draw text x=3mm y=17.5mm w=38mm size=1.5x}Open every day from seven{/draw}
+{/canvas}

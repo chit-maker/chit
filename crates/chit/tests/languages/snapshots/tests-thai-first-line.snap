@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/thai-first-line.chit
+---
+== plan
+raster ที่นี่ น้ำ (`ท` isn't in any code page this printer has; grown 3 dots above, to fit its ink)
+native Native text between
+raster ปั้น ปี๊บ (`ป` isn't in any code page this printer has; grown 3 dots above, to fit its ink)
+== problems
+== bytes
+GS v 0 raster 56x33 dots, digest 5802de4a
+ESC 3 30 (line spacing)
+"Native text between"
+LF
+GS v 0 raster 64x33 dots, digest e463e9f1
+ESC 2 (default line spacing)

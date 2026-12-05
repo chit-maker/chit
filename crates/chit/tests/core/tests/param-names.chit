@@ -1,0 +1,5 @@
+{-- A parameter name `{$…}` couldn't use is an error where it's declared, in `{params}` and in a `{def}`; the good ones still work. --}
+{params "first name" table=4}
+{def greet "the who" who=you}Hi {$who}{/def}
+Table {$table}
+{greet/}

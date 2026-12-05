@@ -1,0 +1,24 @@
+{
+  "name": "chit-editor",
+  "version": "0.5.0",
+  "private": true,
+  "description": "CodeMirror 6 editor for chit: highlighting and problems underlined, bundled for the demo",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@codemirror/language": "^6.10.0",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/lint": "^6.8.0",
+    "@codemirror/state": "^6.4.0",
+    "@codemirror/view": "^6.26.0",
+    "@lezer/highlight": "^1.2.0",
+    "codemirror": "^6.0.1",
+    "esbuild": "^0.25.0",
+    "highlight.js": "10.1.1",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.3.2"
+  }
+}

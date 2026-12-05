@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chit live editor</title>
+<!-- Chitty, from the brand files' one home: the page is served from the repository's root. -->
+<link rel="icon" href="../../../docs/brand/chitty-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../docs/brand/chitty-favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../docs/brand/chitty-favicon-180.png">
+<style>
+  :root { color-scheme: light dark; --line: #8884; --muted: #888; --card: #8881; --accent: #1f6fbf; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; }
+  header { display: flex; gap: 1rem; align-items: center; padding: .55rem 1.1rem; }
+  header h1 { font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: .45rem; }
+  header h1 img { height: 34px; width: auto; margin: -4px 0; }
+  header h1 b { color: var(--accent); }
+  header .version { color: var(--muted); font-size: 12px; }
+  header .spacer { flex: 1; }
+  header a { color: inherit; text-decoration: none; padding: .3rem .7rem; border-radius: 6px; background: var(--card); }
+  main { flex: 1; min-height: 0; display: flex; padding: 0 .8rem .8rem; }
+  .col { display: flex; flex-direction: column; min-width: 260px; min-height: 0; gap: .6rem; }
+  #left { flex: 0 0 44%; }
+  .card { display: flex; flex-direction: column; min-height: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .card.grow { flex: 1; }
+  .card > .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .35rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .card > .bar .spacer { flex: 1; }
+  .card.closed > :not(.bar) { display: none !important; } .card.closed > .bar { border-bottom: 0; } .card.closed { flex: 0 0 auto !important; }
+  .card > .body { flex: 1; min-height: 0; overflow: auto; background: Canvas; }
+  .fold { cursor: pointer; user-select: none; font-weight: 600; display: flex; gap: .4rem; align-items: center; }
+  .fold::before { content: "▾"; color: var(--muted); } .card.closed .fold::before { content: "▸"; }
+  .tabs { display: flex; gap: .2rem; }
+  .tabs button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; padding: .3rem .6rem; border-radius: 6px; cursor: pointer; }
+  .tabs button.on { color: inherit; background: Canvas; box-shadow: 0 0 0 1px var(--line); }
+  .tabbody { display: none; } .tabbody.on { display: block; }
+  .card > .body > .tabbody.on.fill { height: 100%; }
+  .cm-editor { height: 100%; font-size: 13px; } .cm-scroller { font-family: ui-monospace, Menlo, monospace; }
+  .split-v { flex: 0 0 .8rem; cursor: col-resize; position: relative; }
+  .split-h { flex: 0 0 4px; margin: -.3rem 0; cursor: row-resize; border-radius: 2px; }
+  .split-v::after { content: ""; position: absolute; inset: 40% .35rem; border-radius: 2px; background: var(--line); }
+  .split-v:hover::after, .split-v.dragging::after, .split-h:hover, .split-h.dragging { background: var(--accent); }
+  #examples { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+  #examples .label { color: var(--muted); font-size: 12px; margin-right: .2rem; }
+  #examples button { font: inherit; font-size: 12px; padding: .2rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: Canvas; cursor: pointer; }
+  #examples button:hover, #examples button.on { border-color: var(--accent); }
+  #values { display: grid; grid-template-columns: max-content 1fr; gap: .4rem .7rem; padding: .7rem; align-items: center; font-size: 13px; }
+  #values label { font-family: ui-monospace, Menlo, monospace; }
+  #values input { font: inherit; padding: .25rem .45rem; width: 100%; }
+  #values .none { grid-column: 1 / -1; color: var(--muted); }
+  #values .req::after { content: " *"; color: #d33; }
+  #settings-error { color: #d33; font-size: 12px; white-space: pre-wrap; padding: .3rem .7rem; }
+  #settings-error:empty { display: none; }
+  ul { list-style: none; padding: 0 .7rem; margin: 0; font: 12px/1.5 ui-monospace, Menlo, monospace; }
+  li { padding: .2rem 0; border-bottom: 1px solid var(--line); }
+  .error { color: #d33; } .warning { color: #c80; } .hint { color: var(--muted); }
+  .raster { color: #a5c; } .native { color: #3a7; }
+  pre#listing { font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; margin: 0; padding: .5rem .7rem; }
+  /* What the listing sums up instead of showing: picture dots, defined characters. */
+  .cut { background: #f5d76e55; border: 1px dashed #c9a227; border-radius: 4px; padding: 0 .3rem; color: #8a6d00; font-style: italic; }
+  @media (prefers-color-scheme: dark) { .cut { color: #f0d278; } }
+  #listing .note { color: var(--muted); font-family: system-ui, sans-serif; font-style: italic; margin-bottom: .4rem; user-select: none; }
+  .tool { display: none; gap: .6rem; align-items: center; font-size: 12px; } .tool.on { display: flex; }
+  .copy { font: inherit; font-size: 12px; padding: .2rem .65rem; border-radius: 6px; border: 1px solid var(--line); background: Canvas; cursor: pointer; }
+  .tool button { font: inherit; padding: .2rem .6rem; border-radius: 6px; border: 1px solid var(--line); background: Canvas; cursor: pointer; }
+  /* The preview: paper on a dotted canvas, with controls floating over it. */
+  #right { flex: 1; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+    background-color: Canvas; background-image: radial-gradient(#8885 1px, transparent 1px); background-size: 18px 18px; }
+  #canvas { position: absolute; inset: 0; overflow: auto; display: flex; }
+  #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; color: var(--muted); }
+  #loading img { width: 150px; height: auto; }
+  #paper { margin: auto; padding: 3rem 1.5rem; }
+  #paper img { display: block; image-rendering: pixelated; box-shadow: 0 2px 12px #0003; }
+  .canvas-tools { position: absolute; top: .6rem; right: .6rem; display: flex; gap: .2rem; padding: .25rem; border-radius: 8px; background: var(--card); backdrop-filter: blur(6px); border: 1px solid var(--line); }
+  .canvas-tools button { font: inherit; border: 0; background: none; min-width: 2rem; padding: .2rem .5rem; border-radius: 6px; cursor: pointer; }
+  .canvas-tools button:hover { background: #8883; }
+  .canvas-tools .zoom { align-self: center; color: var(--muted); font-size: 12px; min-width: 3.2rem; text-align: center; }
+  .status { position: absolute; left: .6rem; bottom: .6rem; padding: .25rem .6rem; border-radius: 8px; background: var(--card); backdrop-filter: blur(6px); border: 1px solid var(--line); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><img src="../../../docs/brand/chitty.svg" alt="Chitty, chit's mascot"><span><b>chit</b> live editor</span></h1><span class="version" id="version"></span>
+  <span class="spacer"></span>
+  <a href="../../../target/book/index.html" target="_blank" title="The book (build it with mdbook build docs)">Docs</a>
+</header>
+<main>
+  <div class="col" id="left">
+    <div id="examples"><span class="label">Examples</span></div>
+    <div class="card grow" id="card-src">
+      <div class="bar">
+        <div class="tabs" data-group="left">
+          <button data-tab="src" class="on">Chit</button>
+          <button data-tab="values">Parameters <span id="n-values"></span></button>
+          <button data-tab="printer">Printer settings</button>
+        </div>
+        <span class="spacer"></span>
+        <button id="copy" class="copy" title="Copy this tab to the clipboard">Copy</button>
+      </div>
+      <div class="body">
+        <div class="tabbody fill on" data-group="left" data-name="src" id="src"></div>
+        <div class="tabbody" data-group="left" data-name="values"><form id="values"></form></div>
+        <div class="tabbody fill" data-group="left" data-name="printer"><div id="settings-error"></div><div id="printer" style="height:100%"></div></div>
+      </div>
+    </div>
+    <div class="split-h" data-pane="card-out" data-dir="up"></div>
+    <div class="card" id="card-out" style="flex: 0 0 30%">
+      <div class="bar">
+        <span class="fold" title="Show or hide"></span>
+        <div class="tabs" data-group="out">
+          <button data-tab="problems" class="on">Problems <span id="n-problems"></span></button>
+          <button data-tab="plan">Plan <span id="n-plan"></span></button>
+          <button data-tab="bytes">ESC/POS <span id="size"></span></button>
+        </div>
+        <span class="spacer"></span>
+        <span class="tool" id="bytes-tool">
+          <label><input type="radio" name="bytesview" value="listing" checked> commands</label>
+          <label><input type="radio" name="bytesview" value="hex"> hex</label>
+          <button id="download" title="Save the bytes that go to the printer, as chit compile -o does">Save .bin</button>
+        </span>
+      </div>
+      <div class="body">
+        <ul id="problems" class="tabbody on" data-group="out" data-name="problems"></ul>
+        <ul id="plan" class="tabbody" data-group="out" data-name="plan"></ul>
+        <pre id="listing" class="tabbody" data-group="out" data-name="bytes"></pre>
+      </div>
+    </div>
+  </div>
+  <div class="split-v" data-pane="left"></div>
+  <div id="right">
+    <div id="loading"><img src="../../../docs/brand/chitty-printing.svg" alt="Chitty printing while chit loads"><span>Loading chit…</span></div><div id="canvas"><div id="paper"><img id="png" alt="The printout"></div></div>
+    <div class="canvas-tools">
+      <button id="fit" title="Fit to the window">Fit</button>
+      <button id="zoom-out" title="Zoom out">−</button>
+      <span class="zoom" id="zoom"></span>
+      <button id="zoom-in" title="Zoom in">+</button>
+      <button id="real" title="Real size: as wide on the screen as on the paper">Real</button>
+      <button id="actual" title="One printer dot to one screen pixel">1:1</button>
+      <button id="save-png" title="Save the preview as a PNG">PNG</button>
+      <button id="full" title="Full screen">⛶</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+</main>
+<script>
+// Tabs: each group's buttons show the body with the same name.
+for (const b of document.querySelectorAll(".tabs button")) {
+  const group = b.closest(".tabs").dataset.group;
+  b.addEventListener("click", () => {
+    b.closest(".card").classList.remove("closed");
+    for (const o of document.querySelectorAll(`.tabs[data-group=${group}] button`)) o.classList.toggle("on", o === b);
+    for (const t of document.querySelectorAll(`.tabbody[data-group=${group}]`)) t.classList.toggle("on", t.dataset.name === b.dataset.tab);
+    if (group === "out") document.getElementById("bytes-tool").classList.toggle("on", b.dataset.tab === "bytes");
+  });
+}
+// Cards fold away.
+for (const f of document.querySelectorAll(".fold")) f.addEventListener("click", () => f.closest(".card").classList.toggle("closed"));
+// Splitters: drag to resize the pane they name; sizes are kept for next time.
+for (const s of document.querySelectorAll(".split-v, .split-h")) {
+  const pane = document.getElementById(s.dataset.pane);
+  const vertical = s.classList.contains("split-v");
+  const key = "chit-live-" + s.dataset.pane;
+  if (localStorage[key]) pane.style.flex = `0 0 ${localStorage[key]}px`;
+  s.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    s.setPointerCapture(e.pointerId);
+    s.classList.add("dragging");
+    const box = pane.getBoundingClientRect();
+    const start = vertical ? e.clientX : e.clientY;
+    const size0 = vertical ? box.width : box.height;
+    const up = s.dataset.dir === "up";
+    const move = (ev) => {
+      const d = (vertical ? ev.clientX : ev.clientY) - start;
+      const size = Math.max(80, size0 + (up ? -d : d));
+      pane.style.flex = `0 0 ${size}px`;
+      localStorage[key] = Math.round(size);
+    };
+    s.addEventListener("pointermove", move);
+    s.addEventListener("pointerup", () => { s.classList.remove("dragging"); s.removeEventListener("pointermove", move); }, { once: true });
+  });
+}
+</script>
+<script src="editor.bundle.js"></script>
+<script type="module">
+import init, { Chit } from "../pkg/chit_wasm.js";
+
+// Served from the repo's root, so the examples and fonts are its own files.
+const repo = "../../../";
+const EXAMPLES = {
+  "Sushi": { chit: "docs/readme/sushi.chit", printer: "docs/readme/printer.toml" },
+  "Trivia ticket": { chit: "docs/readme/ticket.chit", printer: "docs/readme/printer.toml" },
+  "To-do note": { chit: "docs/readme/todo.chit", printer: "docs/readme/printer.toml" },
+  "Shopping list": { chit: "docs/readme/shopping.chit", printer: "docs/readme/printer.toml" },
+  "Weather forecast": { chit: "docs/readme/forecast.chit", printer: "docs/readme/printer.toml" },
+  "Share price": { chit: "docs/readme/stock.chit", printer: "docs/readme/printer.toml" },
+  "Hello": { chit: "docs/start/hello.chit" },
+  "Box": { chit: "crates/chit/src/features/boxes/examples/glance.chit" },
+  "Table": { chit: "crates/chit/src/features/table/examples/glance.chit" },
+  "Canvas": { chit: "crates/chit/src/features/canvas/examples/glance.chit" },
+  "QR": { chit: "crates/chit/src/features/qr/examples/glance.chit" },
+  "Icons": { chit: "crates/chit/src/features/icon/examples/glance.chit" },
+  "Turn": { chit: "crates/chit/src/features/turn/examples/glance.chit" },
+};
+// The fonts, under the paths docs/readme/printer.toml names them by.
+const FONTS = ["NotoSansJP-Bold-subset.ttf", "ChitDisplay-Regular.ttf", "ChitDisplay-Bold.ttf"];
+
+const $ = (id) => document.getElementById(id);
+const text = async (p) => (await fetch(repo + p)).text();
+const bytes = async (p) => new Uint8Array(await (await fetch(repo + p)).arrayBuffer());
+const later = (f, ms = 120) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
+
+await init();
+const files = {};
+for (const f of FONTS) files["../../fonts/" + f] = await bytes("fonts/" + f);
+// The share price's logo, by the name its chit gives it.
+files["chitty.png"] = await bytes("docs/readme/chitty.png");
+
+let chit = new Chit({ files });
+let out = null;
+let current = Object.keys(EXAMPLES)[0];
+$("version").textContent = "v" + chit.version;
+
+const editor = ChitEditor.create($("src"), { onChange: () => later_render() });
+const printerEditor = ChitEditor.create($("printer"), { language: "toml", onChange: () => later_settings() });
+const later_render = later(render);
+const later_settings = later(settings, 300);
+
+function settings() {
+  try {
+    chit = new Chit({ printer: printerEditor.getContent(), files });
+    $("settings-error").textContent = "";
+  } catch (e) {
+    $("settings-error").textContent = String(e.message ?? e);
+  }
+  render();
+}
+
+// Parameters, from the chit's {params}: a field for each one it declares, its
+// default as the placeholder. What's typed is kept by name across edits.
+const typed = {};
+let shown = "";
+function valuesForm(declared) {
+  const key = JSON.stringify(declared);
+  if (key === shown) return;
+  shown = key;
+  const form = $("values");
+  form.replaceChildren();
+  $("n-values").textContent = `(${declared.length})`;
+  if (!declared.length) {
+    form.innerHTML = '<div class="none">This chit declares no parameters. Add <code>{params name="default"}</code> and use <code>{$name}</code>.</div>';
+    return;
+  }
+  for (const p of declared) {
+    const label = Object.assign(document.createElement("label"), { textContent: p.name, htmlFor: "v-" + p.name });
+    if (p.default === null) label.className = "req";
+    const input = Object.assign(document.createElement("input"), { id: "v-" + p.name, value: typed[p.name] ?? "", placeholder: p.default ?? "required" });
+    input.addEventListener("input", () => { typed[p.name] = input.value; later_render(); });
+    form.append(label, input);
+  }
+}
+function values(declared) {
+  const params = {};
+  for (const p of declared) if (typed[p.name]) params[p.name] = typed[p.name];
+  return params;
+}
+
+// The preview canvas: zoom, fit, 1:1, full screen.
+// "real": as wide on the screen as on the paper (CSS millimetres, close to
+// true size on most screens); "fit": to the window; or a number.
+let zoom = "real";
+const realZoom = () => (96 / 25.4) / chit.dotsPerMm;
+function applyZoom() {
+  const img = $("png");
+  if (!img.naturalWidth) return;
+  const room = $("canvas").clientWidth - 48;
+  const z = zoom === "real" ? realZoom() : zoom === "fit" ? Math.min(1, room / img.naturalWidth) : zoom;
+  img.style.width = Math.round(img.naturalWidth * z) + "px";
+  $("zoom").textContent = Math.round(z * 100) + "%";
+}
+const zoomBy = (f) => { const img = $("png"); zoom = Math.min(8, Math.max(0.2, (img.clientWidth / img.naturalWidth) * f)); applyZoom(); };
+$("zoom-in").onclick = () => zoomBy(1.25);
+$("zoom-out").onclick = () => zoomBy(0.8);
+$("fit").onclick = () => { zoom = "fit"; applyZoom(); };
+$("real").onclick = () => { zoom = "real"; applyZoom(); };
+$("actual").onclick = () => { zoom = 1; applyZoom(); };
+$("full").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : $("right").requestFullscreen());
+$("png").addEventListener("load", applyZoom);
+new ResizeObserver(() => { if (zoom === "fit") applyZoom(); }).observe($("canvas"));
+
+let pngUrl = null;
+function render() {
+  const src = editor.getContent();
+  const declared = chit.params(src);
+  valuesForm(declared);
+  out = chit.compile(src, { params: values(declared) });
+  editor.setProblems(out.problems);
+  if (pngUrl) URL.revokeObjectURL(pngUrl);
+  pngUrl = URL.createObjectURL(new Blob([out.png], { type: "image/png" }));
+  $("png").src = pngUrl;
+  const count = (l) => out.problems.filter((p) => p.level === l).length;
+  const [errors, warnings] = [count("error"), count("warning")];
+  $("problems").replaceChildren(...out.problems.map((p) => {
+    const li = document.createElement("li");
+    li.className = p.level;
+    li.textContent = `${p.line}:${p.column} ${p.level} ${p.code} ${p.message}${p.help ? " (" + p.help + ")" : ""}`;
+    return li;
+  }));
+  if (!out.problems.length) $("problems").innerHTML = "<li class=hint>none</li>";
+  $("n-problems").textContent = `(${out.problems.length})`;
+  const raster = out.plan.filter((s) => s.how === "raster").length;
+  $("n-plan").textContent = `(${out.plan.length - raster} native, ${raster} raster)`;
+  $("plan").replaceChildren(...out.plan.map((s) => {
+    const li = document.createElement("li");
+    li.className = s.how;
+    li.textContent = `${s.how.padEnd(7)} ${s.what}${s.why ? "  (" + s.why + ")" : ""}`;
+    return li;
+  }));
+  $("status").innerHTML = (errors ? `<span class=error>${errors} error${errors > 1 ? "s" : ""}</span> · ` : "")
+    + (warnings ? `<span class=warning>${warnings} warning${warnings > 1 ? "s" : ""}</span> · ` : "")
+    + `${out.bytes.length.toLocaleString()} bytes · ${out.plan.length - raster} native, ${raster} raster`;
+  showBytes();
+}
+
+// The bytes: chit's listing (pictures as size and digest), or a hex dump in
+// which each picture's dots (GS v 0) are cut to a line saying how many.
+function hex(b) {
+  const lines = [];
+  const row = (i, n = 16) => {
+    const s = b.subarray(i, i + n);
+    const h = Array.from(s, (x) => x.toString(16).padStart(2, "0")).join(" ").padEnd(48);
+    const a = Array.from(s, (x) => (x >= 32 && x < 127 ? String.fromCharCode(x) : ".")).join("");
+    return i.toString(16).padStart(6, "0") + "  " + h + " " + a;
+  };
+  let i = 0;
+  while (i < b.length) {
+    // GS v 0 m xL xH yL yH, then xL+256*xH bytes a row for yL+256*yH rows.
+    let pic = -1;
+    for (let j = i; j + 8 <= b.length; j++) {
+      if (b[j] === 0x1d && b[j + 1] === 0x76 && b[j + 2] === 0x30) { pic = j; break; }
+    }
+    const stop = pic >= 0 ? pic + 8 : b.length;
+    for (; i < stop; i += 16) lines.push(row(i, Math.min(16, stop - i)));
+    i = stop;
+    if (pic >= 0) {
+      const n = Math.min((b[pic + 4] + 256 * b[pic + 5]) * (b[pic + 6] + 256 * b[pic + 7]), b.length - i);
+      lines.push(`        \u0001${n.toLocaleString()} bytes of picture dots not shown\u0002`);
+      i += n;
+    }
+  }
+  return lines.join("\n");
+}
+function showBytes() {
+  if (!out) return;
+  $("size").textContent = `(${out.bytes.length.toLocaleString()} bytes)`;
+  const view = document.querySelector('input[name="bytesview"]:checked').value;
+  // Summed-up parts are marked \u0001…\u0002, then drawn as <…> in colour.
+  const marked = view === "hex" ? hex(out.bytes) : out.listing
+    .replace(/^GS v 0 raster (\d+)x(\d+) dots, digest (\w+)$/gm, (_, w, h, d) =>
+      `GS v 0 \u0001picture ${w}×${h} dots · ${(w / 8 * h).toLocaleString()} bytes · digest ${d}\u0002`)
+    .replace(/\(define characters (\d+) to (\d+), (\d+) bytes tall, digest (\w+)\)$/gm, (_, a, b, t, d) =>
+      `\u0001define characters ${a}–${b} · ${t * 8} dots tall · digest ${d}\u0002`);
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const note = view === "hex"
+    ? "A hex dump to read, with picture dots left out: to send these bytes, use Save .bin."
+    : "A listing to read, not bytes to send: parts in <…> are summed up. To send these bytes, use Save .bin.";
+  $("listing").innerHTML = `<div class="note">${note.replace(/</g, "&lt;")}</div>` + esc(marked).replace(/\u0001/g, '<span class="cut" title="Summed up here, not shown in full">&lt;').replace(/\u0002/g, "&gt;</span>");
+}
+for (const r of document.querySelectorAll('input[name="bytesview"]')) r.addEventListener("change", showBytes);
+
+function save(data, type, ext) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], { type }));
+  a.download = current.toLowerCase().replace(/\W+/g, "-") + ext;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+// Copy what the left card's tab shows: the chit, the printer settings, or
+// the parameters typed, as the JSON a proxy takes (FS $ {…}).
+$("copy").onclick = async () => {
+  const tab = document.querySelector('.tabs[data-group=left] button.on').dataset.tab;
+  const declared = chit.params(editor.getContent());
+  const text = tab === "printer" ? printerEditor.getContent()
+    : tab === "values" ? JSON.stringify(values(declared), null, 2)
+    : editor.getContent();
+  await navigator.clipboard.writeText(text);
+  $("copy").textContent = "Copied";
+  setTimeout(() => ($("copy").textContent = "Copy"), 1200);
+};
+$("download").onclick = () => save(out.bytes, "application/octet-stream", ".bin");
+$("save-png").onclick = () => save(out.png, "image/png", ".png");
+
+async function load(name) {
+  current = name;
+  const ex = EXAMPLES[name];
+  editor.setContent(await text(ex.chit));
+  printerEditor.setContent(ex.printer ? await text(ex.printer) : "");
+  for (const b of $("examples").querySelectorAll("button")) b.classList.toggle("on", b.textContent === name);
+  settings();
+}
+for (const name of Object.keys(EXAMPLES)) {
+  const b = Object.assign(document.createElement("button"), { textContent: name });
+  b.onclick = () => load(name);
+  $("examples").append(b);
+}
+await load(current);
+$("loading").remove();
+</script>
+</body>
+</html>

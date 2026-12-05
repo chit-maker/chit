@@ -1,0 +1,10 @@
+# The repo's fonts for writing that isn't in a code page (see fonts/README.md).
+name = "languages"
+
+[fonts]
+jp = "../../../../fonts/NotoSansJP-Bold-subset.ttf"
+hebrew = "../../../../fonts/NotoSansHebrew-Bold-subset.ttf"
+arabic = "../../../../fonts/NotoSansArabic-Bold-subset.ttf"
+thai = "../../../../fonts/NotoSansThai-Bold-subset.ttf"
+devanagari = "../../../../fonts/NotoSansDevanagari-Bold-subset.ttf"
+fallback = ["jp", "hebrew", "arabic", "thai", "devanagari"]

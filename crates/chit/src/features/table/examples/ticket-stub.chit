@@ -1,0 +1,5 @@
+{table auto|1 border=single lines=cols}
+  {row}{cell span=1x3 rotate=270}{bold}ADMIT ONE{/bold}{/cell}{cell}Corner Cafe Trivia Night{/cell}{/row}
+  {row}{cell}Fri 28 Nov, 7pm{/cell}{/row}
+  {row}{cell}Table 4{/cell}{/row}
+{/table}

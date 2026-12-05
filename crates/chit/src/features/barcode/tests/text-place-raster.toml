@@ -1,0 +1,3 @@
+# A printer without native barcodes.
+name = "no-barcodes"
+native_barcode = false

@@ -1,0 +1,6 @@
+{-- An empty table prints nothing and reports nothing; the text around it is unaffected. --}
+Before
+{table}{/table}
+{table 1|auto border=single}
+{/table}
+After

@@ -1,0 +1,2 @@
+{-- `{icon}` without a name is an error, and prints nothing. --}
+Before {icon} after

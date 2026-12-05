@@ -1,0 +1,2 @@
+{-- Characters in the pattern that the printer's code page lacks: the line goes raster. --}
+{now format="%H:%M → %-d %b"}

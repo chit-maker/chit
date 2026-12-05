@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/tests/bad-file.chit
+---
+== plan
+native stored logo C3
+== problems
+error[C048 bad-logo]: logo `C3`: `logos/broken.png`: can't decode the image: The image format could not be determined
+  --> <chit>:2:1
+  |
+2 | {logo C3}
+  | ^
+  help: fix its file in the printer settings' `[logos]`
+== bytes
+GS ( L print NV graphics "C3" 1x1

@@ -1,0 +1,9 @@
+{-- A parameter's value that reads no file is never silent: a missing file and an empty value are `include-missing`, pointing at the value; `missing=ignore` says nothing, as asked. An `{import}` named by a macro's parameter would come too late to be read, and says so. --}
+{params gone=parts/nothere.chit none=""}
+{include $gone}
+{include $none}
+{include $none missing=ignore}
+{import $gone}
+{def defs f}{import $f}{/def}
+{defs f=parts/styles.chit}
+After

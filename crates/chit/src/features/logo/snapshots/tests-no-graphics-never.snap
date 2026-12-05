@@ -1,0 +1,13 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/tests/no-graphics-never.chit
+---
+== plan
+== problems
+warning[C078 no-graphics-logo]: logo `B2` has a two-character key, which needs `GS ( L`, and this printer lacks it: raster=never forbids drawing it from its file, so it's left out
+  --> <chit>:3:1
+  |
+3 | {logo B2}
+  | ^
+  help: store it under a numbered key, which the printer keeps with `FS q`: `chit logo upload --key 1`
+== bytes

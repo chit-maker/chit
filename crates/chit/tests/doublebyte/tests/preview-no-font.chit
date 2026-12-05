@@ -1,0 +1,2 @@
+{-- 谢 is in GB 2312 but not in the preview's fallback font: native, and the preview draws a box with a note --}
+谢谢

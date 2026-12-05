@@ -1,0 +1,27 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/box-lines-gap.chit
+---
+== plan
+native Before
+raster ┌──┐ (box lines drawn to join: the printer steps at least 27 dots)
+raster │ok│ (box lines drawn to join: the printer steps at least 27 dots)
+raster └──┘ (box lines drawn to join: the printer steps at least 27 dots)
+raster ┌──────────────────────────────────────────────┐ (box lines drawn to join: the printer steps at least 27 dots)
+raster │ In a box                                     │ (box lines drawn to join: the printer steps at least 27 dots)
+raster └──────────────────────────────────────────────┘ (box lines drawn to join: the printer steps at least 27 dots)
+raster ┌──────┬──────┐ (box lines drawn to join: the printer steps at least 27 dots)
+raster │ Tea  │ 3.00 │ (box lines drawn to join: the printer steps at least 27 dots)
+raster ├──────┼──────┤ (box lines drawn to join: the printer steps at least 27 dots)
+raster │ Cake │ 4.50 │ (box lines drawn to join: the printer steps at least 27 dots)
+raster └──────┴──────┘ (box lines drawn to join: the printer steps at least 27 dots)
+native After
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Before"
+LF
+GS v 0 raster 576x264 dots, digest 96758f5d
+"After"
+LF
+ESC 2 (default line spacing)

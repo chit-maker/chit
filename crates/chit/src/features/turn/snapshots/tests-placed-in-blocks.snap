@@ -1,0 +1,16 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/turn/tests/placed-in-blocks.chit
+---
+== plan
+raster picture 576x498 dots (box containing a picture)
+raster picture 576x246 dots (table with a picture or rotated cell)
+== problems
+hint[C052 turned-barcode]: a turned barcode's bars lie across the paper, where heat thickens them: with the thinnest bars, scanners may not read it
+  --> <chit>:8:28
+  |
+8 | {row}{cell center}{turn 90}{barcode CELL width=2 height=40}{/turn}{/cell}{cell r…
+  |                            ^
+  help: use `width=3` for a barcode on its side
+== bytes
+GS v 0 raster 576x744 dots, digest 1d1a625a

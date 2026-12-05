@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/languages/tests/unchanged.chit
+---
+== plan
+native Plain mono line
+raster ご注文番号 42 (`ご` isn't in any code page this printer has)
+raster Coffee ▣ 4.50 (emoji `☕` is always drawn)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Plain mono line"
+LF
+GS v 0 raster 168x60 dots, digest 7e81cc83
+ESC 2 (default line spacing)

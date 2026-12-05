@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/tests/unknown.chit
+---
+== plan
+native stored logo Z9
+raster picture 576x78 dots (box containing a picture)
+== problems
+warning[C047 unknown-logo]: logo `Z9` isn't in the printer settings' `[logos]`: the printer is asked for it anyway, and where it's drawn it's a labelled box
+  --> <chit>:2:1
+  |
+2 | {logo Z9}
+  | ^
+  help: store it with `chit logo upload`, or list it under `[logos]` if the printer has it
+warning[C047 unknown-logo]: logo `7` isn't in the printer settings' `[logos]`: the printer is asked for it anyway, and where it's drawn it's a labelled box
+  --> <chit>:3:6
+  |
+3 | {box}{logo 7}{/box}
+  |      ^
+  help: store it with `chit logo upload`, or list it under `[logos]` if the printer has it
+== bytes
+GS ( L print NV graphics "Z9" 1x1
+GS v 0 raster 576x78 dots, digest 5a59105e

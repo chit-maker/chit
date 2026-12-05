@@ -1,0 +1,11 @@
+{-- Feed and space inside a box and a table cell. --}
+{box}
+Top
+{feed 2}
+Indented:{space 4}here
+{/box}
+{table 1|1 border=single}
+  {row}{cell}A
+{feed 1}
+B{/cell}{cell}{space 2}C{/cell}{/row}
+{/table}

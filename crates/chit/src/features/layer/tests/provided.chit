@@ -1,0 +1,8 @@
+{-- `behind=` and `front=` come from the layer feature, on any block. --}
+{def frame}{draw rect x=0 y=0 w=100% h=100% corner=2}{/def}
+{row 2|1 front=frame}
+{cell}Flat white{/cell}{cell right}4.50{/cell}
+{/row}
+{canvas height=8mm behind="frame"}
+{draw circle x=50% y=50% r=3 fill=dots}
+{/canvas}

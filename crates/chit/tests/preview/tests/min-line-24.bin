@@ -1,0 +1,4 @@
+{-- Box-drawing lines at ESC 3 24 join on a printer whose least line step is 24 dots (the default min_line_dots). --}
+@3ÚÄÄ¿
+³ok³
+ÀÄÄÙ

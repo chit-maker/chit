@@ -1,0 +1,17 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/raw-filled.chit
+---
+== plan
+raster picture 576x72 dots (box with a fill)
+native raw 4 bytes (a command that changes no print settings)
+== problems
+warning[C079 misplaced]: raw bytes inside a filled box are ignored
+  --> <chit>:4:1
+  |
+4 | {raw 1b 42 03 02}
+  | ^
+  help: put them after the box
+== bytes
+GS v 0 raster 576x72 dots, digest 6c56e1ae
+ESC B [03, 02] (buzzer)

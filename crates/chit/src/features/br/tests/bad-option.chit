@@ -1,0 +1,2 @@
+{-- {br} takes no options: one given is reported with a hint saying so, and the line still breaks. --}
+a{br x}b{br icon=clock}c

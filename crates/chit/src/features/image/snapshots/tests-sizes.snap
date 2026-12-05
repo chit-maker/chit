@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/sizes.chit
+---
+== plan
+raster picture 120x60 dots (images are always raster)
+raster picture 64x32 dots (images are always raster)
+raster picture 24x12 dots (images are always raster)
+== problems
+== bytes
+GS v 0 raster 120x104 dots, digest 9f62bee9

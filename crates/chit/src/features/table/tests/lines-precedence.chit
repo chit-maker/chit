@@ -1,0 +1,6 @@
+{-- The nearest `lines=` wins, edge by edge: the table draws every line, the row takes them off, and one cell in it puts its top back; its other edges still follow the row, and the third row the table. --}
+{table 1|1|1 lines=all}
+  {row}{cell}a{/cell}{cell}b{/cell}{cell}c{/cell}{/row}
+  {row lines=none}{cell}d{/cell}{cell lines=top}top{/cell}{cell}f{/cell}{/row}
+  {row}{cell}g{/cell}{cell}h{/cell}{cell}i{/cell}{/row}
+{/table}

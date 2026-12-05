@@ -1,0 +1,36 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/pad-bad.chit
+---
+== plan
+native ┌───────────────────────┬──────────────────────┐
+native │ a                     │ b                    │
+native └───────────────────────┴──────────────────────┘
+== problems
+error[C004 bad-value]: `lots` isn't a padding
+  --> <chit>:2:45
+  |
+2 | {table 1|1 border=single lines=cols pad=0,1|lots}
+  |                                             ^
+  help: use 1 to 4 values in CSS order: `1` (all sides), `0,1` (top and bottom, then left and right), `0,1,2` (top, left and right, bottom) or `0,1,2,1` (top, right, bottom, left); it's taken as `0,1`
+error[C004 bad-value]: `1|0` is per column: only a table's `pad` is
+  --> <chit>:3:10
+  |
+3 | {row pad=1|0}{cell}a{/cell}{cell pad=-1}b{/cell}{/row}
+  |          ^
+  help: give a row one value, or put `pad=1|0` on the table; it's ignored
+error[C004 bad-value]: padding can't be negative: `-1`
+  --> <chit>:3:38
+  |
+3 | {row pad=1|0}{cell}a{/cell}{cell pad=-1}b{/cell}{/row}
+  |                                      ^
+  help: use `0` for none; it's taken as the table's
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────────────┬──────────────────────┐"
+LF
+"│ a                     │ b                    │"
+LF
+"└───────────────────────┴──────────────────────┘"
+LF
+ESC 2 (default line spacing)

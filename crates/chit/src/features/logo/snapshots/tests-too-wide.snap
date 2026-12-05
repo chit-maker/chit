@@ -1,0 +1,23 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/tests/too-wide.chit
+---
+== plan
+native stored logo W1
+raster picture 576x260 dots (box containing a picture)
+== problems
+warning[C008 does-not-fit]: logo `W1` is 640 dots wide, but there's room for 576: the printer cuts off the rest, and where it's drawn it's shrunk to fit
+  --> <chit>:2:1
+  |
+2 | {logo W1}
+  | ^
+  help: store it narrower with `chit logo upload --width`, or use a smaller `size=`
+warning[C008 does-not-fit]: logo `W1` is 640 dots wide, but there's room for 528: the printer cuts off the rest, and where it's drawn it's shrunk to fit
+  --> <chit>:3:6
+  |
+3 | {box}{logo W1}{/box}
+  |      ^
+  help: store it narrower with `chit logo upload --width`, or use a smaller `size=`
+== bytes
+GS ( L print NV graphics "W1" 1x1
+GS v 0 raster 576x260 dots, digest 20f60c61

@@ -1,0 +1,4 @@
+{-- A fractional size with `mono` prints at the nearest whole size (`2.4x` as `2x`, `0.8x` as `1x`), natively, with one warning pointing at the first `size=` value. --}
+{size=2.4x}Corner Cafe{/size}
+{size=0.8x}12 Hill Street{/size}
+plain

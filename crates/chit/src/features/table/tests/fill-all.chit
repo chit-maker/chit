@@ -1,0 +1,8 @@
+{-- Every fill on a cell, in a table with lines all round: each covers its whole cell, out to the lines, with bare paper round the text on a pattern. `paper` and `none` leave the cell bare. --}
+{table 1|1 border=single lines=all}
+{row}{cell fill=dots}dots{/cell}{cell fill=hatch}hatch{/cell}{/row}
+{row}{cell fill=crosshatch}crosshatch{/cell}{cell fill=grey25}grey25{/cell}{/row}
+{row}{cell fill=grey50}grey50{/cell}{cell fill=grey75}grey75{/cell}{/row}
+{row}{cell fill=black}black{/cell}{cell fill=paper}paper{/cell}{/row}
+{row}{cell fill=none}none{/cell}{cell}no fill{/cell}{/row}
+{/table}

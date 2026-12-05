@@ -1,0 +1,6 @@
+{-- Blank cells can span: two columns across, and two rows down, each one hole with no lines inside it. --}
+{table 1|1|1 border=single lines=all}
+  {row}{cell blank span=2/}{cell}Total{/cell}{/row}
+  {row}{cell}A{/cell}{cell}B{/cell}{cell blank span=1x2/}{/row}
+  {row}{cell}C{/cell}{cell}D{/cell}{/row}
+{/table}

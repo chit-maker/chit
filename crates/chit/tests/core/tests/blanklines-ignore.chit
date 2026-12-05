@@ -1,0 +1,11 @@
+{-- `blanklines=ignore` drops blank lines altogether; `keep` (the start) prints each. --}
+{blanklines=ignore}
+One
+
+
+Two
+{blanklines=keep}
+Three
+
+
+Four

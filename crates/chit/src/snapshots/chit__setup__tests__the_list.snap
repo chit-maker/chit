@@ -1,0 +1,18 @@
+---
+source: crates/chit/src/setup.rs
+expression: "list(\"kitchen.toml\")"
+---
+Quick check: chit printer check kitchen.toml
+  T1   QR codes            native_qr              does the printer make QR codes itself?
+  T2   Barcodes            native_barcode         does it make barcodes itself?
+  T3   Box borders         native_box_lines       do its box lines join, or leave gaps?
+  T4   Cutter              has_cutter             is there a cutter?
+When something looks wrong: chit printer test kitchen.toml T5
+  T5   Code pages          [codepages] changes    some characters print as the wrong ones
+  T6   Sideways barcodes   bar_shave_dots         a barcode on its side won't scan
+  T7   Drawn text height   raster_baseline_offset drawn lines sit higher or lower than printed ones
+  T8   Smallest text       smallest_text_mm       shrunk text is too small to read
+  T9   Space before a cut  feed_before_cut_mm     the cut clips the text, or wastes paper
+  T10  Upside-down text    native_upside_down     turned blocks could print crisper and quicker
+Answer a test: chit printer set kitchen.toml T5=same
+Set anything:  chit printer set kitchen.toml feed_before_cut_mm=4

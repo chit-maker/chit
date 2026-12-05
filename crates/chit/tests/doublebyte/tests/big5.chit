@@ -1,0 +1,3 @@
+{-- Traditional Chinese in Big5; 会 is a simplified form Big5 lacks, so its line is drawn --}
+東京 牛肉{leader}120
+会{leader}5

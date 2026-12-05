@@ -1,0 +1,53 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/pad.chit
+---
+== plan
+native ┌──────────────────┐
+native │none              │
+native └──────────────────┘
+native ┌──────────────────┐
+native │ default 0,1      │
+native └──────────────────┘
+native ┌──────────────────┐
+native │   across 3       │
+native └──────────────────┘
+native ┌──────────────────┐
+native │                  │
+native │ across 1, down 1 │
+native │                  │
+native └──────────────────┘
+raster picture 288x150 dots (box with a fill)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────┐"
+LF
+"│none              │"
+LF
+"└──────────────────┘"
+LF
+"┌──────────────────┐"
+LF
+"│ default 0,1      │"
+LF
+"└──────────────────┘"
+LF
+"┌──────────────────┐"
+LF
+"│   across 3       │"
+LF
+"└──────────────────┘"
+LF
+"┌──────────────────┐"
+LF
+"│                  │"
+LF
+"│ across 1, down 1 │"
+LF
+"│                  │"
+LF
+"└──────────────────┘"
+LF
+GS v 0 raster 288x150 dots, digest e4c1f3fb
+ESC 2 (default line spacing)

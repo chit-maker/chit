@@ -1,0 +1,39 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/valign-native.chit
+---
+== plan
+native ┌──────────────────┐
+native │                  │
+native │                  │
+native │ Native           │
+native └──────────────────┘
+native ┌──────────────────┐
+native │                  │
+native │                  │
+native │ Native           │
+native └──────────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌──────────────────┐"
+LF
+"│                  │"
+LF
+"│                  │"
+LF
+"│ Native           │"
+LF
+"└──────────────────┘"
+LF
+"┌──────────────────┐"
+LF
+"│                  │"
+LF
+"│                  │"
+LF
+"│ Native           │"
+LF
+"└──────────────────┘"
+LF
+ESC 2 (default line spacing)

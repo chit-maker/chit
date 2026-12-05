@@ -1,0 +1,4 @@
+{-- With fs_p_ignores_align, a numbered logo is placed with GS L and the margin put back; GS ( L still uses ESC a. --}
+left {logo B2} after
+{center}{logo B2}{/center}
+{right}{logo 1}{/right}

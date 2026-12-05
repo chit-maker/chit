@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/image/tests/sent-centred.chit
+---
+== plan
+raster picture 24x12 dots (images are always raster)
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 32x12 dots, digest db766f54
+ESC a 0 (align)

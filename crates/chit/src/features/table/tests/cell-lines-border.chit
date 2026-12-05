@@ -1,0 +1,9 @@
+{-- The border is just edges: the top-left cell with `lines=none` takes it away above and beside it (and its own inside lines), and in a table with no border, `lines=left` on a cell adds a line down the table's left, with room made for it. --}
+{table 1|auto border=single lines=cols}
+  {row}{cell lines=none}Note{/cell}{cell}0.00{/cell}{/row}
+  {row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}
+{table 1|auto}
+  {row}{cell lines=left}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row}{cell}Cake{/cell}{cell}6.50{/cell}{/row}
+{/table}

@@ -1,0 +1,5 @@
+{-- An address from a parameter: its line breaks break the line, as {br} does.
+    Given as --param $'address=Jordan Example\n12 Smith St\nDarwin NT 0800' --}
+{params address}
+{bold}Deliver to{/bold}
+{box}{$address}{/box}

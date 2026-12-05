@@ -1,0 +1,4 @@
+{-- A leader fills the line whatever the alignment, in the size of the text it's in; after mixed sizes it takes the size of the text just before it. --}
+{center}Mid{leader}9{/center}
+{big}Big{leader}1{/big}
+Half{big}big{/big}{leader}2

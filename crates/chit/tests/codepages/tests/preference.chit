@@ -1,0 +1,2 @@
+{-- é is on both listed pages; the printer starts on page 0, which isn't listed, so CP850 (listed first) is picked --}
+café

@@ -1,0 +1,4 @@
+# The barcode tests' printer: one that makes barcodes itself, so the tests
+# show the bytes it gets. Without this, chit draws them (`native_barcode`).
+name = "barcodes"
+native_barcode = true

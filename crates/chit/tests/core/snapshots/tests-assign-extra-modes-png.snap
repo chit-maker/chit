@@ -1,0 +1,6 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/assign-extra-modes.chit
+extension: png
+snapshot_kind: binary
+---

@@ -1,0 +1,8 @@
+{-- Hebrew cells: the table's first letter is Hebrew, so it runs right to left and the item column, written first, prints at the right. A cell's text sits at the right of its cell, and the item column's `leader=` fills to its left, towards the price. An explicit column alignment wins (`left` in the second table). --}
+{table 1|auto leader=.|}
+  {row}{cell}הפוך{/cell}{cell}12.50{/cell}{/row}
+  {row}{cell}עוגת גבינה (גדולה){/cell}{cell}18.00{/cell}{/row}
+{/table}
+{table 1|1 align=left|}
+  {row}{cell}מוצר{/cell}{cell}מחיר{/cell}{/row}
+{/table}

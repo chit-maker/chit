@@ -1,0 +1,4 @@
+{-- A word too long for its cell breaks between letters, but never between a letter and its mark. --}
+{table 8|1 border=single}
+{row}{cell}abcdefghijklmnopqrstuvwxyzabcdefghijklmnoq̈rstuvwxyz{/cell}{cell}1{/cell}{/row}
+{/table}

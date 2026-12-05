@@ -1,0 +1,61 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/raw/tests/realtime.chit
+---
+== plan
+native Paid
+native raw 5 bytes (not understood by chit)
+native raw 4 bytes (a command that changes no print settings)
+native raw 2 bytes (not understood by chit)
+native feed 16 dots
+native raw 1 bytes (not understood by chit)
+native Thank you
+== problems
+hint[C023 raw-effects]: chit doesn't track what raw bytes do; settings they change may affect what follows
+  --> <chit>:3:1
+  |
+3 | {raw 10 14 01 00 08}
+  | ^
+warning[C058 realtime-in-raw]: `{raw}` holds a real-time command: DLE DC4 1: opens the cash drawer
+  --> <chit>:3:1
+  |
+3 | {raw 10 14 01 00 08}
+  | ^
+  help: the printer acts on it as soon as it arrives, wherever it is in the bytes; it's sent as written
+warning[C058 realtime-in-raw]: `{raw}` holds a real-time command: DLE EOT 1: asks for the printer's status
+  --> <chit>:4:1
+  |
+4 | {raw 1b 42 02 10}{raw 04 01}
+  | ^
+  help: the printer acts on it as soon as it arrives, wherever it is in the bytes; it's sent as written
+hint[C023 raw-effects]: chit doesn't track what raw bytes do; settings they change may affect what follows
+  --> <chit>:4:18
+  |
+4 | {raw 1b 42 02 10}{raw 04 01}
+  |                  ^
+hint[C023 raw-effects]: chit doesn't track what raw bytes do; settings they change may affect what follows
+  --> <chit>:5:11
+  |
+5 | {feed 2mm}{raw 14}
+  |           ^
+== bytes
+ESC 3 30 (line spacing)
+"Paid"
+LF
+DLE [14, 01, 00, 08] (real-time command)
+ESC B [02, 10] (buzzer)
+04 (unknown)
+01 (unknown)
+ESC J 16 (feed dots)
+ESC J 0 (feed dots)
+14 (unknown)
+ESC 3 30 (line spacing)
+ESC a 0 (align)
+ESC E 0 (bold)
+ESC - 0 (underline)
+GS B 0 (inverse)
+ESC M 0 (font)
+GS ! 0x00 (size 1x1)
+"Thank you"
+LF
+ESC 2 (default line spacing)

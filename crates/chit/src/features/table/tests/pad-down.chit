@@ -1,0 +1,12 @@
+{-- Padding at the top and bottom of cells: a padded cell is taller, and its row takes the tallest. It applies with lines or without, and the table stays native text: the lines join round the taller rows. --}
+{table 1|auto border=single lines=all pad=1,1}
+{row}{cell}Flat white{/cell}{cell}5.50{/cell}{/row}
+{row}{cell}Long black{/cell}{cell}4.50{/cell}{/row}
+{/table}
+{table 1|auto pad=1,0}
+{row}{cell}No lines{/cell}{cell}5.50{/cell}{/row}
+{/table}
+{table 1|1 border=single lines=cols pad=0,1,1}
+{row}{cell valign=bottom}bottom, 1 below{/cell}{cell}two
+lines{/cell}{/row}
+{/table}

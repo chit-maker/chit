@@ -1,0 +1,4 @@
+{-- A macro that calls itself is stopped where it does by the nesting guard, and the job is refused: nothing prints. --}
+{def again}x{again/}{/def}
+{again/}
+After

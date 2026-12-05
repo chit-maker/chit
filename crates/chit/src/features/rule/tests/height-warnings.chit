@@ -1,0 +1,13 @@
+{-- A height the rule can't fit in grows to fit, with a warning: smaller than its line (stroke, or the swing of wavy, zigzag, double), or than its icon. A % height, and a height with char=, warn and take a whole line. raster=never drops the height. --}
+{rule height=0}
+{rule stroke=4dots height=2dots}
+{rule wavy height=4dots}
+{rule double height=2dots}
+{rule dashed icon=scissors height=6dots}
+{rule dashed icon=scissors height=30dots}
+{rule height=50%}
+{rule char=* height=6dots}
+{raster=never}
+{rule height=6dots}
+{rule dashed height=6dots}
+{/raster}

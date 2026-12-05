@@ -1,0 +1,6 @@
+{-- On a printer without native QR codes, raster=never leaves the code out, with a warning. --}
+{raster=never}
+Before
+{qr CHIT}
+After
+{/raster}

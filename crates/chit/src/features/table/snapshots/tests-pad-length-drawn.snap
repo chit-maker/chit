@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/pad-length-drawn.chit
+---
+== plan
+raster picture 120x76 dots (table with a filled cell)
+raster picture 204x88 dots (table with a filled cell)
+== problems
+== bytes
+GS v 0 raster 200x164 dots, digest ef528605

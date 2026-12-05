@@ -1,0 +1,8 @@
+{-- `chit explain` lists a mirrored table's lines in the order written, though the first column prints at the right: the first cell first, each cell's text as written, and the border and lines turned back, so it reads as the table was written. --}
+{dir=rtl}
+{table 5ch|auto|7ch border=double lines=all}
+  {row}{cell}Qty{/cell}{cell}Item{/cell}{cell}Price{/cell}{/row}
+  {row}{cell}2{/cell}{cell}Flat white{/cell}{cell}9.00{/cell}{/row}
+  {row}{cell span=2}Total (2 items){/cell}{cell}9.00{/cell}{/row}
+{/table}
+{/dir}

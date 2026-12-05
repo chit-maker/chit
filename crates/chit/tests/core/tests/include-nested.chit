@@ -1,0 +1,2 @@
+{-- An included file's own includes are found relative to that file, not to the chit: `parts/sub/outer.chit` includes `inner.chit` beside it. --}
+{include parts/sub/outer.chit}

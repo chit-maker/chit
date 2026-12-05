@@ -1,0 +1,8 @@
+{-- A turn in a cell: the cell's width is its room across, and the row grows to its length; in an `auto` column it's as wide as its content. --}
+{table 12ch|1 border=single lines=cols}
+{row}{cell}{turn 270}{bold}ADMIT ONE{/bold}
+Row 12{/turn}{/cell}{cell}Corner Cafe Trivia Night{/cell}{/row}
+{/table}
+{table auto|1 border=single lines=cols}
+{row}{cell}{turn 90}SIDE{/turn}{/cell}{cell}Next to it{/cell}{/row}
+{/table}

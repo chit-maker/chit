@@ -1,0 +1,15 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/doublebyte/tests/preview-no-font.chit
+---
+== plan
+native 谢谢 (the printer's own GB2312 characters)
+== problems
+== bytes
+ESC 3 30 (line spacing)
+FS S [00, 00] (kanji spacing)
+FS & (kanji mode on)
+double-byte "谢谢" (D0 BB D0 BB)
+LF
+FS . (kanji mode off)
+ESC 2 (default line spacing)

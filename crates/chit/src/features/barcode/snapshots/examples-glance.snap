@@ -1,0 +1,38 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/barcode/examples/glance.chit
+---
+== plan
+native RETURNS
+native Order CC-20417 · 2 items
+native barcode
+raster picture 576x30 dots (dashed rule is drawn)
+native Gift card · $25.00
+native barcode
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"RETURNS"
+LF
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+"Order CC-20417 · 2 items"
+LF
+GS h 80 (bar height)
+GS w 2 (bar width)
+GS H 2 (bar text)
+GS k 73 "{BCC-2{C0417" (barcode)
+LF
+ESC a 0 (align)
+GS v 0 raster 568x30 dots, digest 2ebc671b
+ESC a 1 (align)
+"Gift card · $25.00"
+LF
+GS h 60 (bar height)
+GS k 67 "9300601234561" (barcode)
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

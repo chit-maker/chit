@@ -1,0 +1,9 @@
+{-- one line --} and {— an em-dash one —}, {-- mixed —}.
+{-- across
+    several lines, with {tags} and "quotes" and \{ inside
+
+--}after
+{—
+—}
+{---} still a comment that closes here --}
+text {-- one --}{-- two --} touching

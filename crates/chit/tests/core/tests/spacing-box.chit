@@ -1,0 +1,13 @@
+{-- Spacing in boxes. At 24 dots (as box lines already are) the bordered box stays text, borders joined. Spaced otherwise, a bordered box is drawn so its border still joins. Without a border, the box stays text and its padding lines take the spacing too. --}
+{box spacing=24dots}
+Joined borders
+Still text
+{/box}
+{box spacing=1.5}
+Spaced lines
+Drawn border
+{/box}
+{box border=none pad=1,2 spacing=1.5}
+No border
+Spaced text
+{/box}

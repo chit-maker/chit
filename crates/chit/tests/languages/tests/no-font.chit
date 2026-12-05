@@ -1,0 +1,2 @@
+{-- With no font that has Hebrew, it prints as boxes, with a warning: still in right-to-left order, at the right. --}
+שלום 42

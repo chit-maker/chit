@@ -1,0 +1,62 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/pad-down.chit
+---
+== plan
+native ┌───────────────────────────────────────┬──────┐
+native │                                       │      │
+native │ Flat white                            │ 5.50 │
+native │                                       │      │
+native ├───────────────────────────────────────┼──────┤
+native │                                       │      │
+native │ Long black                            │ 4.50 │
+native │                                       │      │
+native └───────────────────────────────────────┴──────┘
+native (blank line)
+native No lines                                    5.50
+native (blank line)
+native ┌───────────────────────┬──────────────────────┐
+native │                       │ two                  │
+native │ bottom, 1 below       │ lines                │
+native │                       │                      │
+native └───────────────────────┴──────────────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────────────────────────────┬──────┐"
+LF
+"│                                       │      │"
+LF
+"│ Flat white                            │ 5.50 │"
+LF
+"│                                       │      │"
+LF
+"├───────────────────────────────────────┼──────┤"
+LF
+"│                                       │      │"
+LF
+"│ Long black                            │ 4.50 │"
+LF
+"│                                       │      │"
+LF
+"└───────────────────────────────────────┴──────┘"
+LF
+ESC 3 30 (line spacing)
+"                                                "
+LF
+"No lines                                    5.50"
+LF
+"                                                "
+LF
+ESC 3 24 (line spacing)
+"┌───────────────────────┬──────────────────────┐"
+LF
+"│                       │ two                  │"
+LF
+"│ bottom, 1 below       │ lines                │"
+LF
+"│                       │                      │"
+LF
+"└───────────────────────┴──────────────────────┘"
+LF
+ESC 2 (default line spacing)

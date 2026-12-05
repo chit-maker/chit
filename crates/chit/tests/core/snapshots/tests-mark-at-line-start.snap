@@ -1,0 +1,30 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/mark-at-line-start.chit
+---
+== plan
+native ab|
+native ab|
+== problems
+warning[C012 control-character]: the mark U+0308 has no letter before it: it's left out, as no font has a dotted circle `◌` to put it on
+  --> <chit>:2:1
+  |
+2 | ̈ab|
+  | ^
+  help: write the mark straight after its letter, or remove it
+warning[C012 control-character]: the mark U+0308 has no letter before it: it's left out, as no font has a dotted circle `◌` to put it on
+  --> <chit>:3:7
+  |
+3 | {bold}̈ab{/bold}|
+  |       ^
+  help: write the mark straight after its letter, or remove it
+== bytes
+ESC 3 30 (line spacing)
+"ab|"
+LF
+ESC E 1 (bold)
+"ab"
+ESC E 0 (bold)
+"|"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,5 @@
+{-- A row with more cells than the table has widths: a warning at the first extra cell, which gets an `auto` column (nothing is dropped). Only one warning per row. --}
+{table 1|1}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{row}{cell}Coffee{/cell}{cell}5.50{/cell}{cell}large{/cell}{cell}oat{/cell}{/row}
+{/table}

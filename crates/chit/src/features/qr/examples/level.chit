@@ -1,0 +1,8 @@
+{table 1|1|1|1 align=center}
+{row}
+  {cell}{qr https://example.com/order level=L size=3}L{/cell}
+  {cell}{qr https://example.com/order level=M size=3}M{/cell}
+  {cell}{qr https://example.com/order level=Q size=3}Q{/cell}
+  {cell}{qr https://example.com/order level=H size=3}H{/cell}
+{/row}
+{/table}

@@ -1,0 +1,3 @@
+{-- A {br} in a body used as an option's value has no line to break: it's a space there, with a warning at the option. --}
+{def card &body}{box title=$body}x{/box}{/def}
+{card}Table{br}4{/card}

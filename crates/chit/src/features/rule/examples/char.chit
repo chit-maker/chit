@@ -1,0 +1,5 @@
+{rule char=*}
+{rule char=-=}
+{rule char=". "}
+{rule char="="}
+{center}{rule char=~* width=50%}{/center}

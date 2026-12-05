@@ -1,0 +1,21 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/share-rounding.chit
+---
+== plan
+native 16              │15             │15
+native ┌───────────────┬───────────────┬──────────────┐
+native │15             │15             │14            │
+native └───────────────┴───────────────┴──────────────┘
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"16              │15             │15"
+LF
+"┌───────────────┬───────────────┬──────────────┐"
+LF
+"│15             │15             │14            │"
+LF
+"└───────────────┴───────────────┴──────────────┘"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,12 @@
+{center}{bold}DELIVERY DOCKET{/bold}
+No. 20418{/center}
+{rule}
+Deliver to: 14 Bay Rd, Sandy Bay
+Driver: {field}
+{rule char=-}
+3 Crates, mixed veg
+2 Boxes, dairy
+{rule char=-}
+Received by: {field}
+Time: {field width=6ch}  Boxes: {field width=3ch}
+Signature: {field height=12mm}

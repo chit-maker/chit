@@ -1,0 +1,37 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/bad-input.chit
+---
+== plan
+raster picture 576x80 dots (canvas)
+== problems
+error[C004 bad-value]: `abc` is not a length for `height`: use a number with `ch`, `line`, `mm`, `dots` or `%`
+  --> <chit>:2:16
+  |
+2 | {canvas height=abc}
+  |                ^
+warning[C079 misplaced]: text in a canvas is ignored: draw it with `{draw …}` or `{turn …}`
+  --> <chit>:3:1
+  |
+3 | Just some text
+  | ^
+error[C004 bad-value]: `draw polygon` needs `points="x,y x,y x,y"`, at least three: nothing is drawn
+  --> <chit>:4:22
+  |
+4 | {draw polygon points="5,5"}
+  |                      ^
+  help: for a line through two points, draw a `path`
+error[C004 bad-value]: `from` needs a whole number, not `abc`
+  --> <chit>:5:29
+  |
+5 | {draw arc x=60 y=5 r=4 from=abc}
+  |                             ^
+error[C004 bad-value]: `45` is not a value for `rotate` (allowed: 0, 90, 180, 270)
+  --> <chit>:6:28
+  |
+6 | {draw text x=20 y=5 rotate=45 text=flat/}
+  |                            ^
+== bytes
+ESC a 2 (align)
+GS v 0 raster 416x80 dots, digest 695177e9
+ESC a 0 (align)

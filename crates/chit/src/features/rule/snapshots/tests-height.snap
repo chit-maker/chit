@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/rule/tests/height.chit
+---
+== plan
+native Above
+raster picture 576x6 dots (rule with a height is drawn)
+raster picture 576x8 dots (rule with a height is drawn)
+native ────────────────────────────────────────────────
+native ────────────────────────────────────────────────
+raster picture 576x60 dots (rule with a height is drawn)
+raster picture 576x8 dots (rule with a height is drawn)
+raster picture 576x6 dots (thick rule is drawn)
+raster picture 576x5 dots (solid rule is drawn)
+raster picture 576x9 dots (dashed rule is drawn)
+raster picture 576x12 dots (zigzag rule is drawn)
+raster picture 288x6 dots (rule with a height is drawn)
+raster picture 144x6 dots (rule with a height is drawn)
+native Below
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Above"
+LF
+GS v 0 raster 576x14 dots, digest 3dcb9ed8
+"────────────────────────────────────────────────"
+LF
+"────────────────────────────────────────────────"
+LF
+GS v 0 raster 576x112 dots, digest a40c7db6
+"Below"
+LF
+ESC 2 (default line spacing)

@@ -1,0 +1,6 @@
+{-- `pad=0,2` with `lines=all`, spans and a leader column: spanned cells, the row-spanning cell and the leader fill all line up inside their padding. --}
+{table 1|1|auto border=single lines=all pad=0,2 leader=.||}
+{row}{cell span=2}Jordan Example{/cell}{cell}2026{/cell}{/row}
+{row}{cell span=1x2}Diploma{/cell}{cell}Class 3B{/cell}{cell}A{/cell}{/row}
+{row}{cell}Dean{/cell}{cell}B{/cell}{/row}
+{/table}

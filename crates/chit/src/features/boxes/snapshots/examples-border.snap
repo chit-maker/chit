@@ -1,0 +1,43 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/examples/border.chit
+---
+== plan
+native ┌─ single ─────────────┐
+native │ Table 4              │
+native └──────────────────────┘
+native ╔═ double ═════════════╗
+native ║ Table 4              ║
+native ╚══════════════════════╝
+raster ╭─ rounded ────────────╮ (`╭` isn't in any code page this printer has)
+native │ Table 4              │
+raster ╰──────────────────────╯ (`╰` isn't in any code page this printer has)
+raster ┏━┫ thick ┣━━━━━━━━━━━━┓ (`┏` isn't in any code page this printer has)
+raster ┃ Table 4              ┃ (`┃` isn't in any code page this printer has)
+raster ┗━━━━━━━━━━━━━━━━━━━━━━┛ (`┗` isn't in any code page this printer has)
+raster ┌╌╌╌╌╌╌╌ dashed ╌╌╌╌╌╌╌┐ (`╌` isn't in any code page this printer has)
+raster ╎ Table 4              ╎ (`╎` isn't in any code page this printer has)
+raster └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘ (`╌` isn't in any code page this printer has)
+raster ┌┈┈┈┈┈┈┈┈┈┈┈┈┈ dotted ┈┐ (`┈` isn't in any code page this printer has)
+raster ┊ Table 4              ┊ (`┊` isn't in any code page this printer has)
+raster └┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┘ (`┈` isn't in any code page this printer has)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌─ single ─────────────┐"
+LF
+"│ Table 4              │"
+LF
+"└──────────────────────┘"
+LF
+"╔═ double ═════════════╗"
+LF
+"║ Table 4              ║"
+LF
+"╚══════════════════════╝"
+LF
+GS v 0 raster 288x24 dots, digest c717b893
+"│ Table 4              │"
+LF
+GS v 0 raster 288x240 dots, digest 11204b99
+ESC 2 (default line spacing)

@@ -1,0 +1,4 @@
+{-- `{raw}` with no bytes is an error, and sends nothing. --}
+Before
+{raw}
+After

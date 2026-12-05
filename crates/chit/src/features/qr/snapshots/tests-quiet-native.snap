@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/qr/tests/quiet-native.chit
+---
+== plan
+native QR code
+raster picture 576x123 dots (box containing a picture)
+== problems
+warning[C075 unused-option]: `quiet` does nothing on a native QR code: the printer gives it its own margin
+  --> <chit>:2:38
+  |
+2 | {qr https://example.com size=4 quiet=off}
+  |                                      ^
+  help: only a drawn code takes `quiet`: remove it
+== bytes
+ESC 3 30 (line spacing)
+GS ( k QR model 2
+GS ( k QR module 4
+GS ( k QR level 49
+GS ( k QR store "https://example.com"
+GS ( k QR print
+LF
+GS v 0 raster 576x123 dots, digest ea5796cc
+ESC 2 (default line spacing)

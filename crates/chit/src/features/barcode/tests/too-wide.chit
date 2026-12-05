@@ -1,0 +1,2 @@
+{-- A barcode wider than the paper is a warning: the printer would cut it off or skip it. --}
+{barcode ORDER-2026-11-23-TABLE-04 width=6}

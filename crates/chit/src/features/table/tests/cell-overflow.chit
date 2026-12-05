@@ -1,0 +1,4 @@
+{-- Modes on a cell shape its text within the column: `wrap` word-wraps it, `overflow=ellipsis` cuts it with an ellipsis, `overflow=clip` cuts it short. Rows grow to the tallest cell. --}
+{table 12ch|12ch|12ch border=single lines=cols}
+{row}{cell wrap}Ham and cheese toastie{/cell}{cell overflow=ellipsis}Ham and cheese toastie{/cell}{cell overflow=clip}Ham and cheese toastie{/cell}{/row}
+{/table}

@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/boxes/tests/tall-text.chit
+---
+== plan
+raster picture 312x120 dots (box containing tall text)
+raster picture 360x120 dots (box containing tall text)
+== problems
+== bytes
+GS v 0 raster 440x240 dots, digest f9be4ad5

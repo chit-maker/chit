@@ -1,0 +1,7 @@
+{center}{bold}בית קפה{/bold}{/center}
+{table 1|auto leader=.|}
+{row}{cell}קפה הפוך{/cell}{cell}14.00{/cell}{/row}
+{row}{cell}עוגת גבינה{/cell}{cell}18.50{/cell}{/row}
+{row}{cell}Espresso{/cell}{cell}9.00{/cell}{/row}
+{row}{cell}{bold}Total{/bold}{/cell}{cell}{bold}41.50{/bold}{/cell}{/row}
+{/table}

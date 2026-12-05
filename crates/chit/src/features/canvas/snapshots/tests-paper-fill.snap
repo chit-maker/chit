@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/paper-fill.chit
+---
+== plan
+raster picture 576x160 dots (canvas)
+== problems
+== bytes
+GS v 0 raster 576x160 dots, digest 44b1aeee

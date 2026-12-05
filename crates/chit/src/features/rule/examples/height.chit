@@ -1,0 +1,10 @@
+{bold}DELIVERY SLIP{/bold}
+{rule thick height=1mm}
+Name
+{rule height=6dots}
+Address
+{rule height=6dots}
+Phone
+{rule height=6dots}
+Signed
+{rule dashed height=6dots}

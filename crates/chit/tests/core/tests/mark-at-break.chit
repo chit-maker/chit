@@ -1,0 +1,5 @@
+{-- A word broken between letters never leaves a mark (U+0308, which Spleen has) without its letter, wrapped or not. --}
+{wrap}
+abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuq̈rst
+{/wrap}
+abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuq̈rst

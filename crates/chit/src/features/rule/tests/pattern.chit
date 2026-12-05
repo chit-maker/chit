@@ -1,0 +1,5 @@
+{-- A `char=` pattern repeats in whole characters, cut off at the end. --}
+{rule char=-=}
+{rule char=<> width=7ch}
+{rule char=abc width=10ch align=center}
+{rule char=-= icon=scissors}

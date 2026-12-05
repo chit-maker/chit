@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/fonts/tests/mixed-line.chit
+---
+== plan
+raster Table 12 Flat white 東京 x2 (font display is an outline font)
+== problems
+== bytes
+GS v 0 raster 304x30 dots, digest 8ca7185c

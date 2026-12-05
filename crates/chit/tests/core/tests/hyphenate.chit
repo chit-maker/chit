@@ -1,0 +1,14 @@
+{-- Words that don't fit break at pattern points. --}
+{wrap hyphenate}
+Accommodation is provided at the conference centre, extraordinarily comfortable.
+
+{lang=en-au}
+Accommodation is provided at the conference centre, extraordinarily comfortable.
+{/lang}
+
+Soft hyphens break only there, at a big confer{-}ence centre, extraordinary.
+
+After a hyphen: the plan we have is a well-established arrangement.
+
+{italic}Raster text hyphenates the same way: accommodation is provided, extraordinarily.{/italic}
+{/wrap}

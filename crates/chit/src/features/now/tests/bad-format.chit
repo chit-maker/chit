@@ -1,0 +1,2 @@
+{-- A pattern chrono can't format is an error, and nothing is printed for it; the rest of the line still is. --}
+Printed {now format="%Q"} today

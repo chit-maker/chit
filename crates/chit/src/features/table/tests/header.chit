@@ -1,0 +1,5 @@
+{-- A header row is bold: the bytes turn bold on for each header cell and off after it, and the rows below aren't bold. --}
+{table 1|auto lines=header}
+{row header}{cell}Item{/cell}{cell}Price{/cell}{/row}
+{row}{cell}Flat white{/cell}{cell}5.50{/cell}{/row}
+{/table}

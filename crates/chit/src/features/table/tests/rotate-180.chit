@@ -1,0 +1,4 @@
+{-- A cell turned 180° keeps its width (upside-down text is as wide as the text), unlike 90° or 270°; the turn makes the table drawn. --}
+{table auto|1 border=single lines=cols}
+{row}{cell rotate=180}UPSIDE{/cell}{cell}Down under{/cell}{/row}
+{/table}

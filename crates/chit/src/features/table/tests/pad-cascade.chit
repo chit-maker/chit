@@ -1,0 +1,7 @@
+{-- The nearest `pad=` wins, whole: the cell's, then the row's, then the column's, then the table's. Row 1 follows the columns; row 2's `pad=1` is every cell's but the last, whose own `0,0` packs it; a column with less padding than one of its cells gets the rest as content width. A row outside a table takes `pad` too. --}
+{table 1|1 border=single lines=all pad=0,2|0,1}
+{row}{cell}col 2ch{/cell}{cell}col 1ch{/cell}{/row}
+{row pad=1}{cell}row 1{/cell}{cell pad=0,0}cell 0{/cell}{/row}
+{row}{cell pad=0,3,1}cell 3ch{/cell}{cell}col 1ch{/cell}{/row}
+{/table}
+{row 1|1 pad=1}{cell}a row{/cell}{cell}on its own{/cell}{/row}

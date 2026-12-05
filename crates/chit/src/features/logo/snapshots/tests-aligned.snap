@@ -1,0 +1,24 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/tests/aligned.chit
+---
+== plan
+native left
+native stored logo B2
+native after
+native stored logo B2
+native stored logo 1
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"left"
+LF
+GS ( L print NV graphics "B2" 1x1
+"after"
+LF
+ESC a 1 (align)
+GS ( L print NV graphics "B2" 1x1
+ESC a 2 (align)
+FS p 1 0 (print NV image 1)
+ESC a 0 (align)
+ESC 2 (default line spacing)

@@ -1,0 +1,9 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/widths-percent-drawn.chit
+---
+== plan
+raster picture 322x72 dots (table with a column `33%` wide, not whole characters)
+== problems
+== bytes
+GS v 0 raster 320x72 dots, digest 815af56a

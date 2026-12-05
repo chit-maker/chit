@@ -1,0 +1,8 @@
+{-- A filled cell keeps its side padding with no line beside it, as a box does whatever its border. The order number: `2ch` of black each side of the digits. A filled cell beside a bare one: the fill reaches the filled cell's edges, its text `1ch` in, and the bare cell's text starts at its column. Per column, `pad=0,2|0,1`: the first filled cell `2ch` in, the second `1ch`. A filled header row: each header cell's text `1ch` in from its fill, and the rows under it start at the same place, the column's padding being the most any of its cells has. --}
+{table auto pad=8dots,2}{row}{cell fill=black}{size=2x}686{/size}{/cell}{/row}{/table}
+{table auto|1}{row}{cell fill=black}Ready{/cell}{cell}at the counter{/cell}{/row}{/table}
+{table auto|auto pad=0,2|0,1}{row}{cell fill=black}Two{/cell}{cell fill=grey50}One{/cell}{/row}{/table}
+{table auto|auto|1}
+{row header}{cell fill=black}Qty{/cell}{cell fill=black}Item{/cell}{cell fill=black}Note{/cell}{/row}
+{row}{cell}2{/cell}{cell}Tea{/cell}{cell}no sugar{/cell}{/row}
+{/table}

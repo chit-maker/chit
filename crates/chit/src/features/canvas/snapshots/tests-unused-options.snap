@@ -1,0 +1,33 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/canvas/tests/unused-options.chit
+---
+== plan
+raster picture 576x80 dots (canvas)
+== problems
+warning[C075 unused-option]: `corner` does nothing on a circle
+  --> <chit>:3:39
+  |
+3 | {draw circle x=5mm y=5mm r=4mm corner=2mm}
+  |                                       ^
+  help: a circle takes `x`, `y`, `r`, `style`, `stroke`, `fill`: remove `corner=`
+warning[C075 unused-option]: `x` does nothing on a line
+  --> <chit>:4:14
+  |
+4 | {draw line x=3mm x1=12mm y1=5mm x2=30mm y2=5mm fill=black}
+  |              ^
+  help: a line takes `x1`, `y1`, `x2`, `y2`, `style`, `stroke`, `arrow`: remove `x=`
+warning[C075 unused-option]: `fill` does nothing on a line
+  --> <chit>:4:53
+  |
+4 | {draw line x=3mm x1=12mm y1=5mm x2=30mm y2=5mm fill=black}
+  |                                                     ^
+  help: a line takes `x1`, `y1`, `x2`, `y2`, `style`, `stroke`, `arrow`: remove `fill=`
+warning[C075 unused-option]: `stroke` does nothing on text
+  --> <chit>:5:40
+  |
+5 | {draw text x=34mm y=5mm text=Hi stroke=1/}
+  |                                        ^
+  help: text takes `x`, `y`, `w`, `text`, `align`, `size`, `bold`, `rotate`, `bg`: remove `stroke=`
+== bytes
+GS v 0 raster 296x80 dots, digest fff43be8

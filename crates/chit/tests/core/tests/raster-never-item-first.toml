@@ -1,0 +1,3 @@
+# A printer without user-defined characters, so icons need raster and
+# raster=never prints a stand-in.
+lacks = ["ESC &"]

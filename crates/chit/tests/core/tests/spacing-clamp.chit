@@ -1,0 +1,10 @@
+{-- Closer than the characters are tall: `mono` lines can't be under 24 dots apart, so they're set 24 apart, with one warning saying so. `mono-small` (17 dots tall) takes the 20 asked for. --}
+{spacing=20dots}
+Order 1042
+Pickup 12:30
+{small}
+Ask at the counter for
+allergen information.
+{/small}
+{/spacing}
+After: back to the natural spacing.

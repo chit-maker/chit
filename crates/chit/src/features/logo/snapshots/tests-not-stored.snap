@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/logo/tests/not-stored.chit
+---
+== plan
+raster picture 96x48 dots (the printer doesn't hold logo 2 (`stored = false`))
+== problems
+== bytes
+ESC a 1 (align)
+GS v 0 raster 48x48 dots, digest a708cfba
+ESC a 0 (align)

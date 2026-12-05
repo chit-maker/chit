@@ -1,0 +1,26 @@
+{-- The joins row and cell lines make, in every border style: `{row lines=top}` above the totals and a cell's `lines=bottom` above the cell hanging below meet the column lines and the border with the style's `┼ ┤ ┴`, and the outside corners match the style (`rounded` rounds them). --}
+{table 1|1|auto border=single lines=cols}
+  {row}{cell}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}
+{table 1|1|auto border=double lines=cols}
+  {row}{cell}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}
+{table 1|1|auto border=thick lines=cols}
+  {row}{cell}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}
+{table 1|1|auto border=rounded lines=cols}
+  {row}{cell}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}
+{table 1|1|auto border=dashed lines=cols}
+  {row}{cell}Tea{/cell}{cell}2{/cell}{cell}8.00{/cell}{/row}
+  {row lines=top}{cell blank/}{cell}Total{/cell}{cell lines=bottom}8.00{/cell}{/row}
+  {row}{cell blank/}{cell blank/}{cell}paid{/cell}{/row}
+{/table}

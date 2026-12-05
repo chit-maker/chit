@@ -1,0 +1,4 @@
+{-- A native table pads its top and bottom in whole lines: the table's `8dots` is rounded to none and a cell's `1mm` too, each with a warning, and the table stays native. --}
+{table 1|auto border=single lines=cols pad=8dots,1}
+{row}{cell}Flat white{/cell}{cell pad=1mm,1}5.50{/cell}{/row}
+{/table}

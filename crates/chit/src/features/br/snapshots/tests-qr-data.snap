@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/br/tests/qr-data.chit
+---
+== plan
+raster QR code (the settings don't say the printer makes its own QR codes (`native_qr`))
+raster QR code (the settings don't say the printer makes its own QR codes (`native_qr`))
+== problems
+== bytes
+GS v 0 raster 152x348 dots, digest 8b85d1d6

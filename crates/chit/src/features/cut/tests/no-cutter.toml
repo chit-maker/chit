@@ -1,0 +1,3 @@
+# A printer without a cutter.
+name = "no-cutter"
+has_cutter = false

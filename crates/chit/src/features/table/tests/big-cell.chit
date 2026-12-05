@@ -1,0 +1,5 @@
+{-- A cell with big text makes its row two lines tall; its neighbours' text sits at the top. The table is drawn, as its lines aren't all a line high. --}
+{table 1|auto border=single lines=all}
+{row}{cell}Total{/cell}{cell}{big}$12{/big}{/cell}{/row}
+{row}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+{/table}

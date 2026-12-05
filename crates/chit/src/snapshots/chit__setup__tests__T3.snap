@@ -1,0 +1,23 @@
+---
+source: crates/chit/src/setup.rs
+expression: chit_of(&parts)
+---
+{big}{bold}T3 Box borders{/bold}{/big}
+Printers have characters for drawing boxes: lines, corners and joins. Printed one row under another, they should meet in an unbroken border. On some printers each row sits a little apart from the next, so a box's sides show white gaps between the rows. Until you say yours joins them, chit draws box and table lines as pictures, which always join.
+
+Below is a box made of the printer's own characters, three rows of text tall.
+
+{bold}Look for:{/bold} the box's left and right sides. Do they run unbroken from top to bottom, or are there thin white gaps where one row meets the next?
+{box width=24}One
+Two
+Three{/box}
+
+Answer, one of:
+{bold}T3=yes{/bold} · the sides are unbroken
+{bold}T3=no{/bold} · there are gaps in the sides
+If you're not sure, answer no: chit keeps drawing box lines, which always join.
+{rule}
+
+{center}{bold}Then type{/bold} your answer in place of the _:{/center}
+chit printer set kitchen.toml T3=_
+{cut}

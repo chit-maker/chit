@@ -1,0 +1,11 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/field/tests/two-on-a-line.chit
+---
+== plan
+raster Name [________________] Table [________________] (a field is a drawn box)
+raster Day [________] Month [________] Year [________] (a field is a drawn box)
+raster Tip......................$[____________________] (a field is a drawn box)
+== problems
+== bytes
+GS v 0 raster 576x153 dots, digest 502e3da7

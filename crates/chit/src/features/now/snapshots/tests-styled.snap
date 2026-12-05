@@ -1,0 +1,19 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/now/tests/styled.chit
+---
+== plan
+native 19:05
+native Printed                              23 Nov 2026
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC E 1 (bold)
+GS ! 0x11 (size 2x2)
+"19:05"
+LF
+ESC E 0 (bold)
+GS ! 0x00 (size 1x1)
+"Printed                              23 Nov 2026"
+LF
+ESC 2 (default line spacing)

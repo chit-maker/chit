@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/tests/char-problems.chit
+---
+== plan
+native Bbababababababababababababababababababababababa2
+native C..............................................3
+raster E★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★5 (`★` isn't in any code page this printer has)
+== problems
+warning[C004 bad-value]: `char=` is empty: printing an ordinary leader
+  --> <chit>:3:15
+  |
+3 | C{leader char=}3
+  |               ^
+  help: give a character or pattern, e.g. `char=-`
+warning[C007 missing-glyph]: no font has `★` (U+2605): it prints as a box
+  --> <chit>:4:15
+  |
+4 | E{leader char=★}5
+  |               ^
+  help: name a font that has it in the printer settings' `[fonts]` and list it in `fallback`
+== bytes
+ESC 3 30 (line spacing)
+"Bbababababababababababababababababababababababa2"
+LF
+"C..............................................3"
+LF
+GS v 0 raster 576x30 dots, digest 30c9be4e
+ESC 2 (default line spacing)

@@ -1,0 +1,2 @@
+{-- A `char=` no font has prints as boxes, with the missing-glyph warning at the value. --}
+{rule char=★}

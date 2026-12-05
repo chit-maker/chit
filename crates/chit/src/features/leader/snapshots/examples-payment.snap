@@ -1,0 +1,42 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/leader/examples/payment.chit
+---
+== plan
+native CARD PAYMENT
+native ------------------------------------------------
+native Card                               Visa ****1234
+native Entry                                Contactless
+native Auth code                                 083412
+native Terminal                                  T-0042
+native ------------------------------------------------
+native AMOUNT                                 AUD 21.00
+native APPROVED
+== problems
+== bytes
+ESC 3 30 (line spacing)
+ESC a 1 (align)
+ESC E 1 (bold)
+"CARD PAYMENT"
+LF
+ESC E 0 (bold)
+"------------------------------------------------"
+LF
+"Card                               Visa ****1234"
+LF
+"Entry                                Contactless"
+LF
+"Auth code                                 083412"
+LF
+"Terminal                                  T-0042"
+LF
+"------------------------------------------------"
+LF
+ESC E 1 (bold)
+"AMOUNT                                 AUD 21.00"
+LF
+ESC E 0 (bold)
+"APPROVED"
+LF
+ESC a 0 (align)
+ESC 2 (default line spacing)

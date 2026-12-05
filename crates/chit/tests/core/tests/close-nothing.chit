@@ -1,0 +1,4 @@
+{-- A closing tag with nothing to close: for a block (`{/box}`) it's an error; for a mode or style (`{/bold}`, `{/center}`) a warning. The text around prints. --}
+Before{/box}
+Plain{/bold} text
+{/center}Still left

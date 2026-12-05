@@ -1,0 +1,6 @@
+{box border=single title=single width=24}Table 4{/box}
+{box border=double title=double width=24}Table 4{/box}
+{box border=rounded title=rounded width=24}Table 4{/box}
+{box border=thick title=thick title-ends=bar width=24}Table 4{/box}
+{box border=dashed title=dashed title-align=center width=24}Table 4{/box}
+{box border=dotted title=dotted title-align=right width=24}Table 4{/box}

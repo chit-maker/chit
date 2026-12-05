@@ -1,0 +1,3 @@
+{-- A mark with no letter before it on its line (at its start, even after a tag) is left out with a warning: no font here has the dotted circle `◌` it would go on. --}
+̈ab|
+{bold}̈ab{/bold}|

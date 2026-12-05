@@ -1,0 +1,24 @@
+[book]
+title = "chit"
+language = "en"
+src = "."
+
+[build]
+build-dir = "../target/book"
+# Only the links preprocessor ({{#include}}): the index one would turn each
+# README.md into index.html and break the links to it.
+use-default-preprocessors = false
+
+[preprocessor.links]
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/chit-maker/chit"
+no-section-label = true
+sidebar-header-nav = false
+additional-js = ["mermaid.min.js", "mermaid-init.js", "chit-highlight.js"]
+additional-css = ["chit.css"]

@@ -1,0 +1,10 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/layer/tests/provided.chit
+---
+== plan
+raster picture 576x30 dots (row with a layer)
+raster picture 576x64 dots (canvas with a layer)
+== problems
+== bytes
+GS v 0 raster 576x94 dots, digest 5172ee1e

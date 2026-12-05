@@ -1,0 +1,7 @@
+{-- Neighbours disagreeing about the line between them: the line is drawn, with a warning at the one that leaves it out. A cell leaving out a line only the table draws (above `Total`) isn't a disagreement. --}
+{table 1|auto lines=rows}
+  {row lines=bottom}{cell}Tea{/cell}{cell}4.00{/cell}{/row}
+  {row lines=none}{cell}Cake{/cell}{cell}6.50{/cell}{/row}
+  {row}{cell}Scone{/cell}{cell}3.00{/cell}{/row}
+  {row}{cell lines=none}Total{/cell}{cell}13.50{/cell}{/row}
+{/table}

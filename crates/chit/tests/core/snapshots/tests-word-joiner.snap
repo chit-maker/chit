@@ -1,0 +1,29 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/tests/core/tests/word-joiner.chit
+---
+== plan
+native Some words and then the very long well-known-
+native compound
+native (blank line)
+native Some words and then the very long well-
+native known-compound
+native abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstu
+native vwxyz
+== problems
+== bytes
+ESC 3 30 (line spacing)
+"Some words and then the very long well-known-"
+LF
+"compound"
+LF
+LF
+"Some words and then the very long well-"
+LF
+"known-compound"
+LF
+"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstu"
+LF
+"vwxyz"
+LF
+ESC 2 (default line spacing)

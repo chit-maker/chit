@@ -1,0 +1,45 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/table/tests/cell-lines-none.chit
+---
+== plan
+native ┌───────────────┬───────────────┬──────────────┐
+native │ a             │ b             │ c            │
+native ├───────────────┘               └──────────────┤
+native │ d              none            f             │
+native ├───────────────┐               ┌──────────────┤
+native │ g             │ h             │ i            │
+native └───────────────┴───────────────┴──────────────┘
+native a               b                c (lines 24 dots apart)
+native                ┌────────────────┐
+native d              │ all            │ f
+native                └────────────────┘
+native g               h                i (lines 24 dots apart)
+== problems
+== bytes
+ESC 3 24 (line spacing)
+"┌───────────────┬───────────────┬──────────────┐"
+LF
+"│ a             │ b             │ c            │"
+LF
+"├───────────────┘               └──────────────┤"
+LF
+"│ d              none            f             │"
+LF
+"├───────────────┐               ┌──────────────┤"
+LF
+"│ g             │ h             │ i            │"
+LF
+"└───────────────┴───────────────┴──────────────┘"
+LF
+"a               b                c"
+LF
+"               ┌────────────────┐"
+LF
+"d              │ all            │ f"
+LF
+"               └────────────────┘"
+LF
+"g               h                i"
+LF
+ESC 2 (default line spacing)

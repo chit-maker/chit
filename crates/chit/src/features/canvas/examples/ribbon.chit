@@ -1,0 +1,22 @@
+{-- A ribbon banner as a macro: the band is filled with paper so it covers the tails behind it. --}
+{def ribbon &body}
+{canvas height=14mm}
+  {draw polygon points="0,28% 8%,28% 8%,97% 0,97% 3%,62%" stroke=3dots}
+  {draw polygon points="100%,28% 92%,28% 92%,97% 100%,97% 97%,62%" stroke=3dots}
+  {draw line x1=1% y1=35% x2=4% y2=35%}
+  {draw line x1=1% y1=90% x2=8% y2=90%}
+  {draw line x1=96% y1=35% x2=99% y2=35%}
+  {draw line x1=92% y1=90% x2=99% y2=90%}
+  {draw polygon points="4%,78% 8%,97% 8%,78%" fill=black stroke=3dots}
+  {draw polygon points="96%,78% 92%,97% 92%,78%" fill=black stroke=3dots}
+  {draw rect x=4% y=3% w=92% h=75% fill=paper stroke=3dots}
+  {draw line x1=4% y1=10% x2=96% y2=10%}
+  {draw line x1=4% y1=71% x2=96% y2=71%}
+  {draw text x=4% y=41% w=92% align=center}{$body}{/draw}
+{/canvas}
+{/def}
+
+{ribbon}
+{bold}ARE YOU A REGULAR?{/bold}
+GET A PERSONALISED RECEIPT NEXT TIME.
+{/ribbon}

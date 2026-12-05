@@ -1,0 +1,22 @@
+---
+source: crates/chit/tests/features.rs
+input_file: crates/chit/src/features/icon/examples/your-own.chit
+---
+== plan
+native ▣ Flat white...............................4.50 (icons as defined characters)
+native ▣ Chai latte...............................5.50 (icons as defined characters)
+== problems
+== bytes
+ESC & 3 125 126 (define characters 125 to 126, 3 bytes tall, digest 1d79fc0d)
+ESC 3 30 (line spacing)
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Flat white...............................4.50"
+LF
+ESC % 1 (user characters on)
+defined characters 125 126
+ESC % 0 (user characters off)
+" Chai latte...............................5.50"
+LF
+ESC 2 (default line spacing)

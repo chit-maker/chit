@@ -1,0 +1,8 @@
+{-- Code 39 natively, then drawn: a block with a layer is one picture, so
+    the barcode in it is raster, as on a printer without native barcodes. Both show
+    the text with its `*` start and stop signs, as Epson prints it. --}
+{barcode CHIT-42 type=code39}
+{box border=none}
+{behind}{draw rect x=0 y=0 w=100% h=100% stroke=1mm}{/behind}
+{barcode CHIT-42 type=code39}
+{/box}

@@ -1,0 +1,5 @@
+{-- `font=display` is an outline font with its own bold file: regular, bold and big, each a raster line, proportional (the `i`s are narrow, the `W`s wide). --}
+{font=display}
+Corner Cafe, Wiliwili Way
+{bold}Corner Cafe, Wiliwili Way{/bold}
+{big}Open daily{/big}

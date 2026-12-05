@@ -1,0 +1,12 @@
+{-- Justified, with and without hyphenation. --}
+{wrap justify}
+Accommodation is provided at the conference centre, which is extraordinarily comfortable, and international participants are welcome.
+
+{hyphenate}
+Accommodation is provided at the conference centre, which is extraordinarily comfortable, and international participants are welcome.
+{/hyphenate}
+
+{hyphenate font=spleen}
+Accommodation is provided at the conference centre, which is extraordinarily comfortable, and international participants are welcome.
+{/hyphenate}
+{/wrap}

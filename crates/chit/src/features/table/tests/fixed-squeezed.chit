@@ -1,0 +1,4 @@
+{-- Fixed widths that add up to more than the paper (5 × 10ch on 48 columns, less 4ch between) are squeezed to fit, with a warning at the widths. --}
+{table 10ch|10ch|10ch|10ch|10ch}
+{row}{cell}One{/cell}{cell}Two{/cell}{cell}Three{/cell}{cell}Four{/cell}{cell}Five{/cell}{/row}
+{/table}
