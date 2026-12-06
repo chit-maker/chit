@@ -78,11 +78,34 @@ A tag's page is built from its code, its reference text and its `examples/`: the
 
 An example with a picture on a hand-written page is a chit in `docs/start` or `docs/guide/examples`, included with `{{#include examples/name.chit}}`; `chit docs` draws its `.png` beside it, and `just check` fails if the picture is stale or the chit has a warning. It's compiled as the parity tests compile it: with its own `name.toml` or the folder's `printer.toml`, the values in `name.json`, and a fixed time.
 
+## Commits and the changelog
+
+A commit's subject is its type and what changed, in plain words with no full stop:
+
+```
+feat: the chit command from PyPI, for uvx and uv tool install
+fix: flush stdout before returning, so piped output isn't cut short
+```
+
+| Type | For | In the changelog |
+|---|---|---|
+| `feat` | something new people can use | Added |
+| `fix` | something that was wrong | Fixed |
+| `deps` | dependencies | Changed, if people notice |
+| `docs` | the book, the README | only a large addition |
+| `test` | tests and snapshots only | no |
+| `ci` | workflows and release tooling | no |
+| `chore` | tidying and refactoring | no |
+
+A change that breaks old chits or old code adds `!` (`feat!:`), and its body says what breaks and why.
+
+A change that people will notice adds its line to `CHANGELOG.md` in the same commit, under `## Unreleased` at the top, in **Added**, **Fixed** or **Changed**. The line is written for whoever reads the release page, not copied from the subject.
+
 ## Making a release
 
 A release is a tag. `release.yml` (dist, set up in `dist-workspace.toml`) builds the `chit` command and its installers; `python.yml` builds the Python package and uploads it to PyPI.
 
-1. Bump `version` in `Cargo.toml`'s `[workspace.package]`, and add the release's entry to `CHANGELOG.md`, under a `## X.Y.Z` heading (the release page starts with it). `just check`, commit, and push to `main`.
+1. Bump `version` in `Cargo.toml`'s `[workspace.package]`, and in `CHANGELOG.md` rename `## Unreleased` to `## X.Y.Z` (the release page starts with that entry). `just check`, commit, and push to `main`.
 2. Tag the commit `vX.Y.Z` (the same version) and push the tag. That's all: the release appears with the binaries and installers, the tap is updated, and the package goes to PyPI. PyPI refuses a tag that doesn't match the version, isn't on `main`, or is already there.
 
 If a build fails, fix the build and tag again. If a release turns out broken, fix it and release the next patch version.
