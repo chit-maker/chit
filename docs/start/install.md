@@ -20,6 +20,8 @@ Each release's downloads are also on the [releases page](https://github.com/chit
 
 To try it without installing it: `uvx --from chit-maker chit preview menu.chit -o menu.png`. uv fetches it from PyPI the first time and runs it from its cache after that. The command from PyPI runs through Python, which adds a moment to each start, but it is the same command and gives the same output.
 
+To try chit with nothing to install, use the [playground](../play/) in your browser: write a chit and see the printout as you type.
+
 For Python, the package is on PyPI: `pip install chit-maker`. See [Python](../sdk/python.md).
 
 ## From source

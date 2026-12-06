@@ -13,10 +13,10 @@ For anyone, person or agent, who changes chit: its code, tests, docs or scripts.
 | `crates/chit/src/docs/text/` | The fixed text of the generated pages: Markdown for the book, HTML for `summary.html`. `{{name}}` marks where `chit docs` fills in what it reads from the code. |
 | `crates/chit-cli` | The `chit` command. |
 | `crates/chit-py` | The Python package (`chit-maker`, imported as `chit`): PyO3 in `src/lib.rs`, the API in `python/chit/`. |
-| `crates/chit-wasm` | The browser build (WebAssembly), its parity test, and the demo page with its editor. |
+| `crates/chit-wasm` | The browser build (WebAssembly), its parity test, and the demo page with its editor, published beside the book as the playground (`just build wasm play` puts it together in `target/book/play`). |
 | `editors/vscode` | The VS Code extension: highlighting for `.chit` files. |
 | `printers/` | Example printer settings to copy and edit. `crates/chit/tests/printers.rs` loads each. |
-| `scripts/` | What `just` runs: a folder per part (`rust/`, `wasm/`, `python/`, `book/`), a script per verb (`test.sh`), and `run.sh`, which runs a verb across parts. |
+| `scripts/` | What `just` runs: a folder per part (`rust/`, `wasm/`, `python/`, `book/`, `play/`), a script per verb (`test.sh`), and `run.sh`, which runs a verb across parts. |
 | `docs/brand/` | Chitty, the mascot, and the wordmark. The SVGs are the source; `just brand` makes the PNGs and the book's favicon (`docs/theme/`) from them. |
 | `docs/` | The book (mdBook). The reference, command pages, sidebar, `summary.html` and `language.md` are generated, and so are the pictures of the hand-written pages' examples; the rest is written by hand. |
 

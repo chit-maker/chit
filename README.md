@@ -49,7 +49,9 @@ A receipt printer is cheap, quick and quiet, and great for small printouts: chit
 
 ## Try it
 
-Install the `chit` command:
+**[Try chit in your browser](https://chit-maker.github.io/chit/play/)**, with nothing to install: write a chit and see the printout as you type.
+
+Then install the `chit` command:
 
 ```
 # macOS and Linux

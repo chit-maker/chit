@@ -4,7 +4,7 @@ Chit runs in the browser: the same engine as the `chit` command, compiled to Web
 
 It is the same engine, byte for byte: a test compiles every example and test chit in the repository (over 350) with both the browser build and the `chit` command, and the ESC/POS, the preview PNG and the problems must be identical.
 
-The [live editor](#the-live-editor) is a working page built on it.
+The [playground](../play/) is a working page built on it: try chit there with nothing to install.
 
 ## Build it
 
@@ -175,14 +175,38 @@ Printing straight from the browser, over USB or serial (Web USB, Web Serial), is
 
 ## The live editor
 
-`crates/chit-wasm/demo/` is a working page built on this, and the best example of using it: chit with highlighting and problems underlined as you type, a parameters form made from `chit.params`, printer settings, the preview with zoom and real size, and the problems, plan and bytes. Run it from the repository:
+`crates/chit-wasm/demo/` is a working page built on this, and the best example of using it: chit with highlighting and problems underlined as you type, a parameters form made from `chit.params`, printer settings, the preview with zoom and real size, and the problems, plan and bytes. It's published as the [playground](../play/).
+
+A link can carry a chit, after `play/#`:
+
+| | |
+|---|---|
+| `c` | The chit. |
+| `s` | Printer settings, as a settings file holds them. |
+| `v` | Values for the chit's `{params}`, as a JSON object. |
+| `d` | A folder of the playground's files (its `files.json`), for the files the chit and settings read. The book's examples use it. |
+
+`c`, `s` and `v` are UTF-8, compressed with deflate-raw and written in base64url: `play/#c=…&s=…`. The page's **Share** button makes one, with what the page holds, and so does the playground button on each chit block in this book. Both use the playground's `link.js` (`crates/chit-wasm/demo/link.js`). In JavaScript:
+
+```js
+const pack = async (text) => {
+  const deflated = new Blob([text]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  const b = new Uint8Array(await new Response(deflated).arrayBuffer());
+  let bin = "";
+  for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+const link = "https://chit-maker.github.io/chit/play/#c=" + (await pack(src)) + "&s=" + (await pack(settings));
+```
+
+To run it from the repository, build the browser build, then put the page together with what it loads in `target/book/play` (`mdbook build docs` empties `target/book`, so build the book first if you want it too):
 
 ```
-cd crates/chit-wasm && wasm-pack build --target web
-python3 -m http.server 8000 --directory ../..
+just build wasm play
+python3 -m http.server 8000 --directory target/book
 ```
 
-and open <http://localhost:8000/crates/chit-wasm/demo/>.
+and open <http://localhost:8000/play/>.
 
 ## In Node
 

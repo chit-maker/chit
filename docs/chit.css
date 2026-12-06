@@ -12,3 +12,15 @@
 
 /* Chitty, the mascot, beside a page's opening. */
 img.chitty { float: right; width: 120px; height: auto; margin: 0 0 1rem 1.5rem; }
+
+/* The playground button in a chit block's buttons, beside mdBook's copy
+   button and drawn the same way: a black icon its themes' filter colours
+   (chit-play.js). */
+pre > .buttons button.chit-play-button { padding: 2px 4px 0px 6px; }
+pre > .buttons button.chit-play-button::before {
+    content: url('data:image/svg+xml,<svg width="21" height="20" viewBox="0 0 24 25" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5v18l15-9z" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"/></svg>');
+    filter: var(--copy-button-filter);
+}
+pre > .buttons button.chit-play-button:hover::before,
+pre > .buttons button.chit-play-button:focus-visible::before { filter: var(--copy-button-filter-hover); }
+pre:focus-within > .buttons { visibility: visible; opacity: 1; }

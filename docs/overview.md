@@ -44,6 +44,7 @@ flowchart LR
 
 ## Ways to use it
 
+- **In your browser:** the [playground](play/), to write a chit and see the printout as you type, with nothing to install. The examples in this book open in it.
 - **The command line:** [`chit compile`](commands/compile.md) to bytes, [`chit print`](commands/print.md) to a printer, [`chit preview`](commands/preview.md) to a picture, [`chit explain`](commands/explain.md) and [`chit check`](commands/check.md) to see how it will print and what's wrong.
 - **The proxy:** [`chit serve`](commands/serve.md) sits in front of the printer, so a POS app prints to it as if it were the printer.
 - **In your app:** the library in Rust, the [Python](sdk/python.md) package (`pip install chit-maker`) and the browser build. See [Using chit in your app](sdk/overview.md).

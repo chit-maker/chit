@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>chit live editor</title>
-<!-- Chitty, from the brand files' one home: the page is served from the repository's root. -->
-<link rel="icon" href="../../../docs/brand/chitty-favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../docs/brand/chitty-favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="../../../docs/brand/chitty-favicon-180.png">
+<title>chit playground</title>
+<!-- Repository files are named by their path in the repository: scripts/play/build.sh copies
+     each one the page names into the playground's folder, under that path. -->
+<link rel="icon" href="docs/brand/chitty-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="docs/brand/chitty-favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="docs/brand/chitty-favicon-180.png">
 <style>
   :root { color-scheme: light dark; --line: #8884; --muted: #888; --card: #8881; --accent: #1f6fbf; }
   * { box-sizing: border-box; }
@@ -19,7 +20,9 @@
   header h1 b { color: var(--accent); }
   header .version { color: var(--muted); font-size: 12px; }
   header .spacer { flex: 1; }
-  header a { color: inherit; text-decoration: none; padding: .3rem .7rem; border-radius: 6px; background: var(--card); }
+  header a, header button { color: inherit; font: inherit; border: 0; cursor: pointer; text-decoration: none; padding: .3rem .7rem; border-radius: 6px; background: var(--card); }
+  header .notice { color: var(--muted); font-size: 12px; }
+  header .notice.bad { color: #d33; }
   main { flex: 1; min-height: 0; display: flex; padding: 0 .8rem .8rem; }
   .col { display: flex; flex-direction: column; min-width: 260px; min-height: 0; gap: .6rem; }
   #left { flex: 0 0 44%; }
@@ -81,9 +84,12 @@
 </head>
 <body>
 <header>
-  <h1><img src="../../../docs/brand/chitty.svg" alt="Chitty, chit's mascot"><span><b>chit</b> live editor</span></h1><span class="version" id="version"></span>
+  <h1><img src="docs/brand/chitty.svg" alt="Chitty, chit's mascot"><span><b>chit</b> playground</span></h1><span class="version" id="version"></span>
   <span class="spacer"></span>
-  <a href="../../../target/book/index.html" target="_blank" title="The book (build it with mdbook build docs)">Docs</a>
+  <span class="notice" id="notice" role="status"></span>
+  <button id="share" title="Put this chit in the page's address and copy the link">Share</button>
+  <a href="../" target="_blank" title="The book">Docs</a>
+  <a href="licences/THIRD-PARTY.txt" target="_blank" title="What this page and the browser build carry, and their licences">Licences</a>
 </header>
 <main>
   <div class="col" id="left">
@@ -129,7 +135,7 @@
   </div>
   <div class="split-v" data-pane="left"></div>
   <div id="right">
-    <div id="loading"><img src="../../../docs/brand/chitty-printing.svg" alt="Chitty printing while chit loads"><span>Loading chit…</span></div><div id="canvas"><div id="paper"><img id="png" alt="The printout"></div></div>
+    <div id="loading"><img src="docs/brand/chitty-printing.svg" alt="Chitty printing while chit loads"><span>Loading chit…</span></div><div id="canvas"><div id="paper"><img id="png" alt="The printout"></div></div>
     <div class="canvas-tools">
       <button id="fit" title="Fit to the window">Fit</button>
       <button id="zoom-out" title="Zoom out">−</button>
@@ -183,10 +189,10 @@ for (const s of document.querySelectorAll(".split-v, .split-h")) {
 </script>
 <script src="editor.bundle.js"></script>
 <script type="module">
-import init, { Chit } from "../pkg/chit_wasm.js";
+import init, { Chit } from "./pkg/chit_wasm.js";
+import { link, read } from "./link.js";
 
-// Served from the repo's root, so the examples and fonts are its own files.
-const repo = "../../../";
+// The examples, by their paths in the repository (see the top of the page).
 const EXAMPLES = {
   "Sushi": { chit: "docs/readme/sushi.chit", printer: "docs/readme/printer.toml" },
   "Trivia ticket": { chit: "docs/readme/ticket.chit", printer: "docs/readme/printer.toml" },
@@ -202,19 +208,39 @@ const EXAMPLES = {
   "Icons": { chit: "crates/chit/src/features/icon/examples/glance.chit" },
   "Turn": { chit: "crates/chit/src/features/turn/examples/glance.chit" },
 };
-// The fonts, under the paths docs/readme/printer.toml names them by.
-const FONTS = ["NotoSansJP-Bold-subset.ttf", "ChitDisplay-Regular.ttf", "ChitDisplay-Bold.ttf"];
-
 const $ = (id) => document.getElementById(id);
-const text = async (p) => (await fetch(repo + p)).text();
-const bytes = async (p) => new Uint8Array(await (await fetch(repo + p)).arrayBuffer());
+// A file of the playground's, or an error saying which one isn't there.
+async function fetched(p) {
+  const r = await fetch(p);
+  if (!r.ok) throw new Error(`${p} (${r.status})`);
+  return r;
+}
+const text = async (p) => (await fetched(p)).text();
+const bytes = async (p) => new Uint8Array(await (await fetched(p)).arrayBuffer());
 const later = (f, ms = 120) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
 
 await init();
-const files = {};
-for (const f of FONTS) files["../../fonts/" + f] = await bytes("fonts/" + f);
-// The share price's logo, by the name its chit gives it.
-files["chitty.png"] = await bytes("docs/readme/chitty.png");
+// The files each folder's chits and settings may read ({image}, fonts,
+// logos), by the names they give them (scripts/play/examples.mjs). The chit
+// on show reads those of one folder: its example's, or a link's `d`.
+const FOLDERS = await (await fetched("files.json")).json();
+const known = (d) => (typeof d === "string" && Object.hasOwn(FOLDERS, d) ? d : null);
+const folderFiles = new Map();
+// A folder's files, fetched once: { name: bytes }.
+function filesOf(d) {
+  if (!d) return Promise.resolve({});
+  if (!folderFiles.has(d)) {
+    const got = Promise.all(Object.entries(FOLDERS[d]).map(async ([name, path]) => [name, await bytes(path)])).then(Object.fromEntries);
+    got.catch(() => folderFiles.delete(d));
+    folderFiles.set(d, got);
+  }
+  return folderFiles.get(d);
+}
+let folder = null;
+let files = {};
+// Loads (an example, a link) can overlap: each takes the next number, and
+// after waiting goes on only if no later one has started.
+let loads = 0;
 
 let chit = new Chit({ files });
 let out = null;
@@ -238,7 +264,7 @@ function settings() {
 
 // Parameters, from the chit's {params}: a field for each one it declares, its
 // default as the placeholder. What's typed is kept by name across edits.
-const typed = {};
+const typed = Object.create(null);
 let shown = "";
 function valuesForm(declared) {
   const key = JSON.stringify(declared);
@@ -391,19 +417,95 @@ $("download").onclick = () => save(out.bytes, "application/octet-stream", ".bin"
 $("save-png").onclick = () => save(out.png, "image/png", ".png");
 
 async function load(name) {
-  current = name;
+  const n = ++loads;
   const ex = EXAMPLES[name];
-  editor.setContent(await text(ex.chit));
-  printerEditor.setContent(ex.printer ? await text(ex.printer) : "");
+  const d = known(ex.chit.replace(/\/[^/]*$/, ""));
+  let got;
+  try {
+    got = await Promise.all([filesOf(d), text(ex.chit), ex.printer ? text(ex.printer) : ""]);
+  } catch (e) {
+    if (n === loads) notice(`The ${name} example couldn't be loaded: ${e.message} is missing.`, true);
+    return false;
+  }
+  if (n !== loads) return false;
+  [files] = got;
+  folder = d;
+  current = name;
+  editor.setContent(got[1]);
+  printerEditor.setContent(got[2]);
   for (const b of $("examples").querySelectorAll("button")) b.classList.toggle("on", b.textContent === name);
   settings();
+  return true;
 }
 for (const name of Object.keys(EXAMPLES)) {
   const b = Object.assign(document.createElement("button"), { textContent: name });
-  b.onclick = () => load(name);
+  b.onclick = () => {
+    history.replaceState(null, "", location.pathname + location.search);
+    notice("");
+    load(name);
+  };
   $("examples").append(b);
 }
-await load(current);
+
+// A chit passed in the page's address (link.js says how): with its settings,
+// values and folder if the link has them. It's anyone's text, so it's only
+// ever used as text. False if there's none, or it can't be read.
+async function fromAddress() {
+  if (!new URLSearchParams(location.hash.slice(1)).has("c")) return false;
+  const n = ++loads;
+  let got, d, f;
+  try {
+    got = await read(location.hash);
+  } catch {
+    if (n === loads) notice("The chit in this link couldn't be read.", true);
+    return false;
+  }
+  try {
+    d = known(got.folder);
+    f = await filesOf(d);
+  } catch (e) {
+    if (n === loads) notice(`The files for this link couldn't be loaded: ${e.message} is missing.`, true);
+    return false;
+  }
+  if (n !== loads) return false;
+  folder = d;
+  files = f;
+  current = "chit";
+  for (const k of Object.keys(typed)) delete typed[k];
+  Object.assign(typed, got.values);
+  shown = "";
+  editor.setContent(got.chit);
+  printerEditor.setContent(got.settings);
+  for (const b of $("examples").querySelectorAll("button")) b.classList.remove("on");
+  notice("");
+  settings();
+  return true;
+}
+window.addEventListener("hashchange", fromAddress);
+
+let noticeTimer;
+function notice(message, bad = false, ms = 0) {
+  clearTimeout(noticeTimer);
+  $("notice").textContent = message;
+  $("notice").classList.toggle("bad", bad);
+  if (ms) noticeTimer = setTimeout(() => notice(""), ms);
+}
+// Share: the chit, its settings, the values typed and the folder into the
+// address (replaced, so it isn't loaded again), and the link copied. A
+// refused clipboard leaves the link in the address bar.
+$("share").onclick = async () => {
+  const src = editor.getContent();
+  const settings = printerEditor.getContent().trim() ? printerEditor.getContent() : "";
+  history.replaceState(null, "", await link("", { chit: src, settings, values: values(chit.params(src)), folder }));
+  try {
+    await navigator.clipboard.writeText(location.href);
+    notice("Link copied.", false, 6000);
+  } catch {
+    notice("Copy the link from the address bar.", false, 10000);
+  }
+};
+
+if (!(await fromAddress())) await load(current);
 $("loading").remove();
 </script>
 </body>

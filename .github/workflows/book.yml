@@ -1,8 +1,9 @@
 # The book: built from docs/ with mdBook and published to GitHub Pages
-# (https://chit-maker.github.io/chit/) on each change to main. Pull requests
-# build it without publishing, so a broken page shows before it's merged.
-# The generated pages are committed and checked by `just check`, so this only
-# builds what's there.
+# (https://chit-maker.github.io/chit/) on each change to main, with the
+# playground, the browser build's live editor, in play/ beside it. Pull
+# requests build both without publishing, so a broken page shows before it's
+# merged. The generated pages are committed and checked by `just check`, so
+# this only builds what's there.
 
 name: book
 
@@ -30,12 +31,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install mdBook and mdbook-mermaid
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      # scripts/play/examples.mjs needs Node 20.11 or later.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Install mdBook, mdbook-mermaid and wasm-pack
         uses: taiki-e/install-action@v2
         with:
-          tool: mdbook@${{ env.MDBOOK }},mdbook-mermaid@${{ env.MDBOOK_MERMAID }}
-      - name: Build
+          tool: mdbook@${{ env.MDBOOK }},mdbook-mermaid@${{ env.MDBOOK_MERMAID }},wasm-pack
+      - name: Build the book
         run: mdbook build docs
+      # After the book, which empties target/book.
+      - name: Build the playground
+        run: |
+          scripts/wasm/build.sh
+          scripts/play/build.sh target/book/play
       - uses: actions/upload-pages-artifact@v5
         with:
           path: target/book

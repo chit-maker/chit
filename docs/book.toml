@@ -20,5 +20,5 @@ preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/chit-maker/chit"
 no-section-label = true
 sidebar-header-nav = false
-additional-js = ["mermaid.min.js", "mermaid-init.js", "chit-highlight.js"]
+additional-js = ["mermaid.min.js", "mermaid-init.js", "chit-highlight.js", "chit-play.js"]
 additional-css = ["chit.css"]

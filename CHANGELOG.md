@@ -6,6 +6,7 @@ Each release of chit, newest first. The release pages on GitHub start with the r
 
 ### Added
 
+- **A playground in the browser** at <https://chit-maker.github.io/chit/play/>: write a chit and see the printout, the problems and the plan as you type, with nothing to install. **Share** puts the chit and its printer settings in a link, and every chit in the book has a button that opens it there, the book's examples with their own settings and files.
 - **The `chit` command from PyPI.** The `chit-maker` package brings the `chit` command, so `uv tool install chit-maker` installs it, and `uvx --from chit-maker chit` runs it without installing. It is the same command as the binary, run through Python.
 
 ### Changed

@@ -48,13 +48,17 @@ chit.version
 
 ## Demo
 
-A page with the chit on the left and its preview, problems and plan on the right, updated as you type, plus the printer settings and a button to download the `.bin`. It loads the README's sushi example with the repo's fonts, so serve the repo's root:
+A page with the chit on the left and its preview, problems and plan on the right, updated as you type, plus the printer settings and a button to download the `.bin`. It's published, next to the book, as the [playground](https://chit-maker.github.io/chit/play/).
+
+It names the files it loads (examples, fonts, Chitty) by their paths in the repository. `scripts/play/build.sh` puts it together in `target/book/play` with those files and `pkg/`, the same for the published site and on your machine. From the repository's root:
 
 ```
-cd crates/chit-wasm && wasm-pack build --target web
-python3 -m http.server 8000 --directory ../..
-# open http://localhost:8000/crates/chit-wasm/demo/
+just build wasm play     # after mdbook build docs, which empties target/book
+python3 -m http.server 8000 --directory target/book
+# open http://localhost:8000/play/
 ```
+
+A link can open a chit instead of the sushi example, with its printer settings, values and files: `#c=…&s=…&v=…&d=…`, as `demo/link.js` makes and reads them, for **Share** and the book's playground buttons. The book's examples, and the files they read, are put in the folder by `scripts/play/examples.mjs`. See the book's [Web (WASM)](../../docs/sdk/web.md#the-live-editor) page.
 
 ## Parity test
 
