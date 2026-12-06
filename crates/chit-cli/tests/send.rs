@@ -82,6 +82,14 @@ fn picture_job() -> Vec<u8> {
     job
 }
 
+/// A `--wait` for a fake printer that closes once it has the job and has
+/// answered: chit leaves when it closes. The operating system takes the
+/// whole job into the fake's buffer at once, so chit's quiet time starts
+/// before the fake has read most of it; a busy machine can hold up the
+/// fake's thread for longer than a short quiet time, and chit then rightly
+/// leaves without the answers still to come.
+const UNTIL_CLOSED: &str = "30";
+
 fn print(job: &[u8], to: &str, wait: &str) -> (Output, Duration) {
     print_with(job, to, wait, &[])
 }
@@ -119,7 +127,7 @@ fn every_byte_arrives_though_the_printer_answers_mid_job() {
         hold: Duration::ZERO,
     });
     let job = picture_job();
-    let (out, _) = print(&job, &to, "0.5");
+    let (out, _) = print(&job, &to, UNTIL_CLOSED);
     let err = String::from_utf8_lossy(&out.stderr);
     assert!(out.status.success(), "{err}");
     let got = got.recv_timeout(Duration::from_secs(30)).unwrap();
@@ -144,7 +152,7 @@ fn the_answer_to_status_is_said_plainly() {
         slow: Duration::ZERO,
         hold: Duration::ZERO,
     });
-    let (out, _) = print_with(b"Hi\n{status}\n", &to, "0.5", &["--copies", "2"]);
+    let (out, _) = print_with(b"Hi\n{status}\n", &to, UNTIL_CLOSED, &["--copies", "2"]);
     let err = String::from_utf8_lossy(&out.stderr);
     assert!(out.status.success(), "{err}");
     let job = got.recv_timeout(Duration::from_secs(5)).unwrap();

@@ -132,7 +132,7 @@ class Answering:
 
     def _serve(self):
         conn, _ = self.sock.accept()
-        buf, asked = bytearray(), 0
+        buf = bytearray()
         with conn:
             while True:
                 try:
@@ -141,19 +141,20 @@ class Answering:
                     break
                 if not chunk:
                     break
+                # Only the new bytes, and the two before them, can hold a question not yet answered.
+                start = max(0, len(buf) - 2)
                 buf += chunk
                 if self.answer:
                     qs = [
                         buf[i + 2]
-                        for i in range(len(buf) - 2)
+                        for i in range(start, len(buf) - 2)
                         if buf[i] == 0x10 and buf[i + 1] == 0x04 and 1 <= buf[i + 2] <= 4
                     ]
-                    for q in qs[asked:]:
+                    for q in qs:
                         try:
                             conn.sendall(b"\x16" if q == 1 else b"\x12")
                         except OSError:
                             pass
-                    asked = len(qs)
                 time.sleep(self.slow)
             self.got = bytes(buf)
             self.done.set()
@@ -177,6 +178,12 @@ def picture_job():
     return bytes([0x1D, ord("v"), ord("0"), 0, w, 0, h & 0xFF, h >> 8]) + bytes(data) + b"\x1dVA\x00"
 
 
+# A quiet time for a fake printer that closes once it has the job and has answered: chit leaves when it closes. The
+# OS takes the whole job into the fake's buffer at once, so chit's quiet time starts before the fake has read most of
+# it; a busy machine can hold up the fake's thread for longer than a short quiet time, and chit then rightly leaves
+# without the answers still to come.
+UNTIL_CLOSED = 30
+
 NOTE = "the printer sent 35 status bytes unasked: online, no errors; the job has 35 status questions (DLE EOT, 10 04 n)"
 
 
@@ -184,7 +191,7 @@ def test_every_byte_arrives_though_the_printer_answers_mid_job():
     # Closing with the printer's replies unread resets the connection and throws away what hadn't been sent.
     p = Answering(slow=0.002)
     job = picture_job()
-    sent = chit.send(job, p.to, wait=0.5)
+    sent = chit.send(job, p.to, wait=UNTIL_CLOSED)
     got = p.received()
     assert len(got) == len(job)
     assert got == job
@@ -196,7 +203,7 @@ def test_every_byte_arrives_though_the_printer_answers_mid_job():
 def test_every_byte_arrives_async():
     p = Answering(slow=0.002)
     job = picture_job()
-    sent = asyncio.run(chit.send_async(job, p.to, wait=0.5))
+    sent = asyncio.run(chit.send_async(job, p.to, wait=UNTIL_CLOSED))
     got = p.received()
     assert len(got) == len(job)
     assert got == job
@@ -209,7 +216,11 @@ def test_the_answer_to_status_is_said_not_warned(use_async):
     out = chit.Chit().compile("Hi\n{status}\n")
     assert len(out.asked) == 1 and out.bytes[out.asked[0] : out.asked[0] + 2] == b"\x10\x04"
     p = Answering()
-    sent = asyncio.run(chit.send_async(out, p.to, wait=0.5)) if use_async else chit.send(out, p.to, wait=0.5)
+    sent = (
+        asyncio.run(chit.send_async(out, p.to, wait=UNTIL_CLOSED))
+        if use_async
+        else chit.send(out, p.to, wait=UNTIL_CLOSED)
+    )
     assert p.received() == out.bytes
     assert sent == chit.Sent(b"\x16", None, 0, "online, no errors")
 
@@ -218,7 +229,7 @@ def test_status_from_bytes_alone_is_unasked():
     # Bytes alone don't say where the chit asks, so the answer is warned about as `chit.send` always has.
     out = chit.Chit().compile("Hi\n{status}\n")
     p = Answering()
-    sent = chit.send(out.bytes, p.to, wait=0.5)
+    sent = chit.send(out.bytes, p.to, wait=UNTIL_CLOSED)
     assert sent.status is None and sent.note.startswith("the printer sent 1 status byte unasked")
 
 
