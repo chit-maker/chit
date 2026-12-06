@@ -12,7 +12,8 @@
 #
 # A pull request gets a fast set: the Linux x86-64 wheels, tested on the oldest and newest
 # Python. The whole set runs on main and tags, and on a pull request that touches the
-# package, Cargo.lock or the workflows, or has the `full-ci` label (`scope` decides).
+# package, the engine or the command it carries (crates/chit, crates/chit-cli), Cargo.lock
+# or the workflows, or has the `full-ci` label (`scope` decides).
 
 name: python
 
@@ -59,7 +60,7 @@ jobs:
           full=true
           if [ "$EVENT" = pull_request ] && [ "$LABELLED" != true ]; then
             if ! gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename' \
-              | grep -q -E '^(crates/chit-py/|Cargo\.lock$|\.github/workflows/)'; then
+              | grep -q -E '^(crates/(chit|chit-cli|chit-py)/|Cargo\.lock$|\.github/workflows/)'; then
               full=false
             fi
           fi
@@ -262,11 +263,14 @@ jobs:
       - run: cargo build -p chit-cli
       - name: pytest
         working-directory: ${{ env.PKG }}
-        # --no-project: test the wheel from dist, not a build of the source here.
-        run: >
-          uv run --isolated --no-project --python ${{ matrix.python }}
-          --find-links ../../dist --with chit-maker --with pytest --with pillow
-          pytest -q
+        # The wheel from dist, not a build of the source here. chit-maker comes from dist
+        # only (--no-index): with no wheel there for this Python, uv would otherwise
+        # quietly test the last release from PyPI. Then pytest and Pillow from PyPI.
+        run: |
+          uv venv --python ${{ matrix.python }} .venv
+          uv pip install --no-index --find-links ../../dist chit-maker
+          uv pip install pytest pillow
+          uv run --no-project pytest -q
 
   release:
     # Everything that could refuse a release, before the upload: a version burns on
