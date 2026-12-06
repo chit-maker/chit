@@ -350,3 +350,41 @@ jobs:
           path: dist
           merge-multiple: true
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  release-notes:
+    # Once the package is on PyPI, the release page's install section (dist's) gains
+    # uv. dist makes the page in release.yml, which may still be running: wait for it.
+    needs: [release, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Add uv to the release's install section
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          for _ in $(seq 60); do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            sleep 30
+          done
+          body=$(gh release view "$TAG" --json body --jq .body) || {
+            echo "No release page for $TAG after 30 minutes." >&2
+            exit 1
+          }
+          heading='### Install from PyPI with uv'
+          if grep -qF "$heading" <<<"$body"; then
+            echo "The release page already has uv."
+            exit 0
+          fi
+          uv=$(printf '%s\n' "$heading" '' '```sh' 'uv tool install chit-maker' '```' '' \
+            'Or run it without installing: `uvx --from chit-maker chit preview menu.chit -o menu.png`.')
+          # Before dist's downloads table if it's there, else at the end.
+          mark=$'\n## Download '
+          if [[ $body == *"$mark"* ]]; then
+            new="${body%%"$mark"*}"$'\n'"$uv"$'\n'"$mark${body#*"$mark"}"
+          else
+            new="$body"$'\n\n'"$uv"
+          fi
+          gh release edit "$TAG" --notes "$new"
