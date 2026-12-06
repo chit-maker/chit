@@ -266,11 +266,15 @@ jobs:
         # The wheel from dist, not a build of the source here. chit-maker comes from dist
         # only (--no-index): with no wheel there for this Python, uv would otherwise
         # quietly test the last release from PyPI. Then pytest and Pillow from PyPI.
+        # Run with the environment's own Python (bin/ on Linux and macOS, Scripts/ on
+        # Windows): `uv run --no-project` doesn't use .venv on the runners.
         run: |
           uv venv --python ${{ matrix.python }} .venv
-          uv pip install --no-index --find-links ../../dist chit-maker
-          uv pip install pytest pillow
-          uv run --no-project pytest -q
+          uv pip install --python .venv --no-index --find-links ../../dist chit-maker
+          uv pip install --python .venv pytest pillow
+          py=.venv/bin/python
+          [ -x "$py" ] || py=.venv/Scripts/python.exe
+          "$py" -m pytest -q
 
   release:
     # Everything that could refuse a release, before the upload: a version burns on
