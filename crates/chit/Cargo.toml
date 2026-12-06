@@ -24,7 +24,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 hyphenation = { version = "0.8.4", features = ["embed_en-us"] }
 serde_json = "1"
 unicode-segmentation = "1.13.3"
-rustybuzz = "0.20.1"
+harfrust = "0.16.2"
 # Draws `GS ( k` DataMatrix symbols in the preview (pure Rust, no_std, MIT/Apache).
 datamatrix = "0.3.3"
 # Draws `GS ( k` PDF417 symbols in the preview (ZXing port, Apache-2.0); only its PDF417 encoder.

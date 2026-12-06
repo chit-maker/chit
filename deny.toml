@@ -10,8 +10,6 @@ all-features = true
 yanked = "deny"
 # Unmaintained, not vulnerable: each stays until it's replaced.
 ignore = [
-    # rustybuzz shapes Thai, Devanagari and Arabic; harfrust is its successor.
-    { id = "RUSTSEC-2026-0206", reason = "unmaintained; move to harfrust" },
     # chrono and chrono-tz: dates in tests and the command, time zones; rxing
     # uses chrono too. jiff covers both.
     { id = "RUSTSEC-2026-0543", reason = "unmaintained; move to jiff" },

@@ -2,7 +2,7 @@
 //! SIL Open Font Licence), sized like icons.
 //!
 //! A single emoji is looked up by character. A sequence (a ZWJ family, a
-//! flag, a keycap, a tag sequence) is shaped with `rustybuzz` against the
+//! flag, a keycap, a tag sequence) is shaped with `harfrust` against the
 //! same font, which joins it into one glyph if the font has one.
 
 use std::cell::RefCell;
@@ -52,13 +52,17 @@ pub fn is_sequence(cluster: &str) -> bool {
 /// without skin tones and variation selectors first (they print nothing
 /// here), then as written, since some fonts list a sequence with `U+FE0F`.
 fn joined_glyph(cluster: &str) -> Option<u16> {
-    static FACE: OnceLock<rustybuzz::Face<'static>> = OnceLock::new();
-    let face =
-        FACE.get_or_init(|| rustybuzz::Face::from_slice(NOTO_EMOJI, 0).expect("Noto Emoji loads"));
+    static FONT: OnceLock<harfrust::Font> = OnceLock::new();
+    let font = harfrust::ShaperFont::new(
+        FONT.get_or_init(|| harfrust::Font::new(NOTO_EMOJI, 0).expect("Noto Emoji loads")),
+    );
     let shape = |s: &str| {
-        let mut buf = rustybuzz::UnicodeBuffer::new();
+        let mut buf = harfrust::Buffer::new();
         buf.push_str(s);
-        match rustybuzz::shape(face, &[], buf).glyph_infos() {
+        buf.guess_segment_properties();
+        // Can't fail today; if harfrust ever does, the sequence isn't joined.
+        harfrust::shape(&font, &mut buf, harfrust::ShapeOptions::new()).ok()?;
+        match buf.glyph_infos() {
             [g] if g.glyph_id != 0 => u16::try_from(g.glyph_id).ok(),
             _ => None,
         }

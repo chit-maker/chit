@@ -295,8 +295,13 @@ pub fn shape(cells: Vec<Inline>, base: Option<Level>) -> Vec<Inline> {
         let CellFont::Outline(id) = l.font else {
             unreachable!()
         };
-        let clusters =
-            crate::outline::shape(id, &text, lv[i].is_rtl(), l.bold, l.fine, &pre, &post);
+        let Some(clusters) =
+            crate::outline::shape(id, &text, lv[i].is_rtl(), l.bold, l.fine, &pre, &post)
+        else {
+            out.extend(run.iter().cloned());
+            i = j;
+            continue;
+        };
         for (k, c) in clusters.iter().enumerate() {
             let end = clusters.get(k + 1).map_or(chars.len(), |n| n.start);
             let text: String = chars[c.start..end.max(c.start)].iter().collect();

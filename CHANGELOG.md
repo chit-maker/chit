@@ -8,6 +8,10 @@ Each release of chit, newest first. The release pages on GitHub start with the r
 
 - **The `chit` command from PyPI.** The `chit-maker` package brings the `chit` command, so `uv tool install chit-maker` installs it, and `uvx --from chit-maker chit` runs it without installing. It is the same command as the binary, run through Python.
 
+### Changed
+
+- **Text is shaped with harfrust** in place of rustybuzz, which is no longer maintained. Printouts are unchanged.
+
 ## 0.5.0
 
 Pleased to put chit out into the world.

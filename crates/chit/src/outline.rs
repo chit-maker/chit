@@ -10,7 +10,7 @@
 //! - **Black and white:** antialiased coverage is cut at 50%.
 //!
 //! - **Shaped where the writing needs it:** a word in Arabic, Hebrew, an
-//!   Indic language, Thai and the like is shaped with `rustybuzz` ([`shape`]),
+//!   Indic language, Thai and the like is shaped with `harfrust` ([`shape`]),
 //!   so letters take their joined forms, marks sit where the font puts them
 //!   and syllables are reordered; other text is drawn a character at a time.
 //!
@@ -49,8 +49,8 @@ pub struct Face {
     regular: fontdue::Font,
     bold: Option<fontdue::Font>,
     /// The same files for shaping.
-    shaper: rustybuzz::Face<'static>,
-    shaper_bold: Option<rustybuzz::Face<'static>>,
+    shaper: harfrust::Font,
+    shaper_bold: Option<harfrust::Font>,
     key: u64,
 }
 
@@ -73,7 +73,7 @@ impl Face {
         }
     }
 
-    fn shaper(&self, bold: bool) -> &rustybuzz::Face<'static> {
+    fn shaper(&self, bold: bool) -> &harfrust::Font {
         if bold {
             self.shaper_bold.as_ref().unwrap_or(&self.shaper)
         } else {
@@ -114,10 +114,8 @@ pub fn intern(name: &str, regular: &[u8], bold: Option<&[u8]>) -> Result<u16, St
     let parse = |b: &[u8]| {
         fontdue::Font::from_bytes(b, fontdue::FontSettings::default()).map_err(|e| e.to_string())
     };
-    // The shaper borrows the file's bytes, which live as long as the face: for the process.
     let shaper = |b: &[u8]| {
-        let b: &'static [u8] = Box::leak(b.to_vec().into_boxed_slice());
-        rustybuzz::Face::from_slice(b, 0).ok_or_else(|| "its tables can't be read".to_owned())
+        harfrust::Font::new(b.to_vec(), 0).ok_or_else(|| "its tables can't be read".to_owned())
     };
     let face = Face {
         name: name.to_owned(),
@@ -567,28 +565,30 @@ pub fn shape(
     size: (u16, u16),
     pre: &str,
     post: &str,
-) -> Vec<Cluster> {
+) -> Option<Vec<Cluster>> {
     let f = face(id);
-    let rb = f.shaper(bold);
-    let mut buf = rustybuzz::UnicodeBuffer::new();
+    let font = harfrust::ShaperFont::new(f.shaper(bold));
+    let mut buf = harfrust::Buffer::new();
     buf.push_str(text);
     buf.set_pre_context(pre);
     buf.set_post_context(post);
     buf.set_direction(if rtl {
-        rustybuzz::Direction::RightToLeft
+        harfrust::Direction::RightToLeft
     } else {
-        rustybuzz::Direction::LeftToRight
+        harfrust::Direction::LeftToRight
     });
     buf.guess_segment_properties();
-    let out = rustybuzz::shape(rb, &[], buf);
-    let ky = em(size.1) / rb.units_per_em() as f32;
+    // A fresh buffer with a direction can't fail today, but harfrust may add
+    // errors: the caller draws the run a character at a time instead.
+    harfrust::shape(&font, &mut buf, harfrust::ShapeOptions::new()).ok()?;
+    let ky = em(size.1) / font.units_per_em() as f32;
     let kx = ky * scale(size.0) / scale(size.1);
     let extra = f.embolden(bold, size.1) as f32;
     // Each glyph, left to right: its cluster (a byte offset), number, place
     // and the pen after it, in dots.
     let mut pen = 0.0f32;
     let mut placed: Vec<(u32, u16, f32, f32, f32, f32)> = Vec::new();
-    for (info, pos) in out.glyph_infos().iter().zip(out.glyph_positions()) {
+    for (info, pos) in buf.glyph_infos().iter().zip(buf.glyph_positions()) {
         let x = pen + pos.x_offset as f32 * kx;
         let y = pos.y_offset as f32 * ky;
         let start = pen;
@@ -626,7 +626,7 @@ pub fn shape(
         i = j;
     }
     clusters.sort_by_key(|c| c.0);
-    clusters.into_iter().map(|c| c.1).collect()
+    Some(clusters.into_iter().map(|c| c.1).collect())
 }
 
 /// Draw a shaped cluster, `width` dots wide, where `at` says, as [`draw`]
@@ -739,19 +739,19 @@ mod tests {
         .unwrap();
         let id = intern("arabic", &b, None).unwrap();
         // Lam before alef takes the form that makes their ligature.
-        let la = shape(id, "لا", true, false, (100, 100), "", "");
-        let lam = shape(id, "ل", true, false, (100, 100), "", "");
+        let la = shape(id, "لا", true, false, (100, 100), "", "").unwrap();
+        let lam = shape(id, "ل", true, false, (100, 100), "", "").unwrap();
         assert_ne!(la[0].glyphs[0].gid, lam[0].glyphs[0].gid);
         // Joined, a letter is narrower than on its own.
-        let alone = shape(id, "ب", true, false, (100, 100), "", "")[0].width;
-        let joined = shape(id, "ببب", true, false, (100, 100), "", "");
+        let alone = shape(id, "ب", true, false, (100, 100), "", "").unwrap()[0].width;
+        let joined = shape(id, "ببب", true, false, (100, 100), "", "").unwrap();
         assert_eq!(
             joined.iter().map(|c| c.start).collect::<Vec<_>>(),
             [0, 1, 2]
         );
         assert!(joined[1].width < alone, "{} {alone}", joined[1].width);
         // Context joins a letter to its neighbours without shaping them.
-        let mid = shape(id, "ب", true, false, (100, 100), "ب", "ب");
+        let mid = shape(id, "ب", true, false, (100, 100), "ب", "ب").unwrap();
         assert_eq!(mid[0].width, joined[1].width);
     }
 
