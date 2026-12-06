@@ -83,6 +83,7 @@ mod source;
 mod symbology;
 mod syntax;
 mod text;
+mod time;
 mod tree;
 mod wire;
 mod writing;
@@ -129,6 +130,7 @@ pub use results::compiled as compiled_json;
 pub use settings::{FontSource, FontTable, Printer};
 pub use source::{looks_like_escpos, Encoding, Source};
 pub use syntax::{highlight, Delimiters, Highlight, Kind as HighlightKind};
+pub use time::Time;
 pub use wire::{read_replies, Reply};
 use wire::{Event, HostState, PreviewMode};
 
@@ -147,7 +149,7 @@ pub struct Options {
     pub params: BTreeMap<String, String>,
     pub strictness: Strictness,
     /// The time `{now}` prints. Default: the current time.
-    pub now: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub now: Option<Time>,
     /// Which files `{include}`, `{import}` and `{image}` may read: none,
     /// any, or only those inside some folders (for a proxy, where the
     /// sender isn't trusted). Default: none.
@@ -652,9 +654,7 @@ fn pipeline(
     .source(opts.source.clone())
     .encoding(opts.encoding)
     .run(src, opts.file_name.as_deref());
-    let now = opts
-        .now
-        .unwrap_or_else(|| chrono::Local::now().fixed_offset());
+    let now = opts.now.clone().unwrap_or_else(Time::now);
     let fonts = outline::load(&opts.printer, diags);
     let env = Env {
         fonts,

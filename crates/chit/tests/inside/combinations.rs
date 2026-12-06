@@ -80,7 +80,7 @@ fn examples() -> Vec<(String, PathBuf)> {
 /// if it has one, as its own tests use.
 fn options(dir: &Path) -> Options {
     let mut o = Options {
-        now: Some(chrono::DateTime::parse_from_rfc3339("2026-11-23T19:05:00+09:30").unwrap()),
+        now: Some(crate::Time::parse("2026-11-23T19:05:00+09:30").unwrap()),
         files: Files::anywhere(Some(dir.to_path_buf())),
         ..Options::default()
     };

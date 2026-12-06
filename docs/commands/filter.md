@@ -76,7 +76,7 @@ Options:
           The encoding the chit and its includes are written in, when it isn't UTF-8 or UTF-16 (which are found from the bytes): a label such as windows-1252, cp1251, cp437, shift_jis or gbk. Without it, a file that's neither is read as Windows-1252, with a warning
 
       --now <NOW>
-          The time {now} prints, RFC 3339 (for tests)
+          The time {now} prints: date, time and offset, e.g. 2026-11-23T19:05:00+09:30 (for tests)
 
       --hints
           Show hints as well as errors and warnings

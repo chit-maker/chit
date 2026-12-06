@@ -76,7 +76,7 @@ impl Chit {
         let now = match field(&config, "now") {
             Some(n) => Some(
                 n.as_string()
-                    .ok_or_else(|| JsError::new("`now` must be an RFC 3339 time"))?,
+                    .ok_or_else(|| JsError::new("`now` must be text: a date, time and offset, such as `2026-11-23T19:05:00+09:30`"))?,
             ),
             None => None,
         };
@@ -279,10 +279,12 @@ fn object(fields: &[(&str, JsValue)]) -> Object {
 }
 
 /// The JavaScript clock's time, in its time zone.
-fn js_now() -> chrono::DateTime<chrono::FixedOffset> {
+fn js_now() -> chit::Time {
     let d = js_sys::Date::new_0();
-    let offset = chrono::FixedOffset::west_opt(d.get_timezone_offset() as i32 * 60)
-        .unwrap_or(chrono::FixedOffset::east_opt(0).unwrap());
-    let utc = chrono::DateTime::from_timestamp_millis(d.get_time() as i64).unwrap_or_default();
-    utc.with_timezone(&offset)
+    let millis = d.get_time() as i64;
+    // JavaScript gives minutes west of UTC.
+    let east = -(d.get_timezone_offset() as i32) * 60;
+    chit::Time::from_unix_millis(millis, east)
+        .or_else(|| chit::Time::from_unix_millis(millis, 0))
+        .expect("the clock's time is in range")
 }

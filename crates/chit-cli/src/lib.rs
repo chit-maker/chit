@@ -404,7 +404,7 @@ struct Common {
     /// that's neither is read as Windows-1252, with a warning.
     #[arg(long, value_name = "LABEL")]
     encoding: Option<String>,
-    /// The time {now} prints, RFC 3339 (for tests).
+    /// The time {now} prints: date, time and offset, e.g. 2026-11-23T19:05:00+09:30 (for tests).
     #[arg(long)]
     now: Option<String>,
     /// Show hints as well as errors and warnings.
@@ -1119,9 +1119,7 @@ fn printer_new(file: &Path, to: Option<&str>, width: Option<&str>) -> Result<u8,
         Some(w) => width_dots(w)?,
         None => ask_width(to.is_some())?,
     };
-    let date = chrono::DateTime::<chrono::Utc>::from(std::time::SystemTime::now())
-        .format("%Y-%m-%d")
-        .to_string();
+    let date = jiff::Timestamp::now().strftime("%Y-%m-%d").to_string();
     let name = file.to_string_lossy();
     let text = chit::setup::new_file(&name, dots, &date, to);
     std::fs::write(file, &text).map_err(|e| format!("{}: {e}", file.display()))?;

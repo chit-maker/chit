@@ -11,6 +11,11 @@ Each release of chit, newest first. The release pages on GitHub start with the r
 ### Changed
 
 - **Text is shaped with harfrust** in place of rustybuzz, which is no longer maintained. Printouts are unchanged.
+- **Dates and time zones come from jiff** in place of chrono, which is no longer maintained.
+- **`{now format=…}` takes only the codes in its reference's table:** `%Y %y %m %b %B %d %a %A %j %V %H %I %M %S %p %P %z %Z %%`, and `-` on the number codes (`%-d`, `%-m`, `%-H`, `%-I`, `%-j`). Any other code, such as `%e`, `%F`, `%T`, `%c`, `%f` or `%s`, and flags such as `%^a`, `%_d` or `%5d`, is now an error that prints nothing, as `%Q` always was.
+- **The time zone data for `{now tz=…}` is newer** (tzdb 2026f, was 2025b), so zones whose rules have changed since, such as `America/Vancouver`, print their current times.
+- **`now` and `--now` take more forms:** any date, time and offset in RFC 3339 or ISO 8601, such as `2026-11-23 19:05Z`, `2026-11-23T19:05:00+0930`, or an offset with seconds as Python gives for some zones. A time without an offset, or a date without a time, is still refused, with a message that says what's missing.
+- **For Rust programs, `Options.now` is a `chit::Time`** in place of a chrono `DateTime`: make one with `Time::parse` (the text `--now` takes), `Time::now()` or `Time::from_unix_millis`.
 
 ## 0.5.0
 

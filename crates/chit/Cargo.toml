@@ -14,8 +14,8 @@ png = "0.17"
 fontdue = "0.9"
 qrcode = { version = "0.14", default-features = false }
 base64 = "0.22"
-chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
-chrono-tz = "0.10"
+# `{now}`: the clock, the local offset, formatting, and the tz database it carries (`tz=`), the same on every machine (Unlicense/MIT).
+jiff = { version = "1.1", default-features = false, features = ["std", "tz-system", "tzdb-bundle-always"] }
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 # Rewrites the printer settings for `chit printer set` and `chit logo`, keeping comments and order (already used by `toml`).
@@ -61,11 +61,6 @@ windows-sys = { version = "0.61", optional = true, features = ["Win32_Foundation
 insta = "1"
 # The proxy's tests reset a connection as Linux does (SO_LINGER 0).
 socket2 = "0.6"
-
-[dev-dependencies.chrono]
-version = "0.4"
-default-features = false
-features = ["std"]
 
 # Compiling, the preview and the printer settings are always there; the
 # rest is for the `chit` command and other programs that drive printers.

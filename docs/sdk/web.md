@@ -57,7 +57,7 @@ One interpreter with its printer and files. Make one and reuse it; make a new on
 |---|---|---|
 | `printer` | string | The [printer settings](../printers/settings.md), as the TOML text a settings file holds. Default: an 80 mm printer, 576 dots, code page 437. |
 | `files` | `{ path: Uint8Array }` | Every file chit may read: fonts and logos the printer settings name, and `{include}`, `{import}` and `{image}` files. |
-| `now` | string | The time `{now}` prints, RFC 3339 (`"2026-11-23T19:05:00+09:30"`). Default: the browser's clock, read at each compile. Fix it for repeatable output. |
+| `now` | string | The time `{now}` prints: a date, time and offset from UTC (RFC 3339 or ISO 8601) (`"2026-11-23T19:05:00+09:30"`). Default: the browser's clock, read at each compile. Fix it for repeatable output. |
 | `tags` | string | Other [tag markers](../reference/syntax.md#changing-the-tag-markers), as `--tags` takes them: `"<< >>"`. |
 | `escape` | string | Another escape, as `--escape` takes it: `"~"`. |
 | `encoding` | string | What `{include}` and `{import}` files in `files` are written in, when it isn't UTF-8 or UTF-16, as `--encoding` takes it: `"windows-1252"`, `"cp1251"`, `"shift_jis"`. Default: found from the bytes, a file that's neither being read as Windows-1252 with a warning ([Files from Windows](../start/install.md#files-from-windows)). The chit given to `compile` is already text; printer settings are given as text. |
@@ -69,7 +69,7 @@ One interpreter with its printer and files. Make one and reuse it; make a new on
 | `strictest` | boolean | Refuse to print a chit with errors or warnings, as `--strictest`. Default: off. |
 | `limits` | `{ name: string }` | [Paper limits](../security.md#paper-limits) raised, as `--limit` takes them: `{ job: "5000mm", cuts: "40" }`. Over a limit, a chit's `bytes` are empty, strict or not, and its `problems` say which and how to raise it. Default: the printer settings' `[limits]`, else 2 m of paper, 20 cuts, a feed of 50 cm and a picture 1 m tall. |
 
-It throws only on misuse: settings TOML that doesn't read, a `now` that isn't RFC 3339, a file that isn't a `Uint8Array`, bad markers, an `encoding` chit doesn't know, a switch that isn't `true` or `false`, or a limit that can't be read.
+It throws only on misuse: settings TOML that doesn't read, a `now` that isn't a date, time and offset, a file that isn't a `Uint8Array`, bad markers, an `encoding` chit doesn't know, a switch that isn't `true` or `false`, or a limit that can't be read.
 
 ### `chit.compile(src, options)`
 

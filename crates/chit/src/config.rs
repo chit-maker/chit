@@ -62,7 +62,8 @@ pub struct Config {
     /// The label of the encoding chit files and their includes are
     /// written in. `None`: found from the bytes.
     pub encoding: Option<String>,
-    /// The time `{now}` prints, RFC 3339. `None`: the clock, at each compile.
+    /// The time `{now}` prints, as [`Time::parse`](crate::Time::parse) reads it
+    /// (RFC 3339 or ISO 8601, with an offset). `None`: the clock, at each compile.
     pub now: Option<String>,
     /// Refuse to print on errors.
     pub strict: bool,
@@ -161,7 +162,7 @@ impl Config {
             now: self
                 .now
                 .as_deref()
-                .map(|n| chrono::DateTime::parse_from_rfc3339(n).map_err(|e| e.to_string()))
+                .map(crate::Time::parse)
                 .transpose()
                 .map_err(error(Setting::Now))?,
             files: Files::anywhere(self.base.clone()),

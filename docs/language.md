@@ -312,7 +312,7 @@ The date and time the chit is interpreted into printer bytes. `{now …}`. [refe
 
 It's the time the interpreter renders the chit (in the proxy, when the job comes through; with `chit compile`, when that runs), not when the sender wrote it or the paper comes out, so a reprint shows the reprint time and bytes saved to a file keep the time they were made. A sender who wants a fixed time passes it in as a parameter; `--now` sets it for tests.
 
-- `format`: text · default `%a %-d %b %Y, %H:%M` · A strftime pattern, as Jinja, Python and Rust use. The default prints `Mon 23 Nov 2026, 19:05`.
+- `format`: text · default `%a %-d %b %Y, %H:%M` · A strftime-style pattern, using the codes in the table in `{now}`'s reference. The default prints `Mon 23 Nov 2026, 19:05`.
 - `tz`: text · A time zone such as `Australia/Darwin`. Default: the interpreter's local zone. A zone name from the tz database, spelt as it is there: `Australia/Darwin`, `Europe/London`, `UTC`.
 
 ### `{icon}` (in the line)

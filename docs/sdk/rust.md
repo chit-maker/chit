@@ -75,14 +75,14 @@ let opts = chit::Config {
 | `urls_by_default` | `bool` | Whether URLs are fetched when nothing else says. `false` here; `Config::command()` starts from `true`, as the command line does. |
 | `tags`, `escape` | `Option<String>` | Other [tag markers](../reference/syntax.md#changing-the-tag-markers) and escape, as `--tags` and `--escape` take them: `"<< >>"`, `"~"`. |
 | `encoding` | `Option<String>` | What chit files and their includes are written in, when it isn't UTF-8 or UTF-16, as `--encoding`. |
-| `now` | `Option<String>` | The time `{now}` prints, RFC 3339. `None`: the clock, at each compile. Fix it for repeatable output. |
+| `now` | `Option<String>` | The time `{now}` prints: a date, time and offset from UTC (RFC 3339 or ISO 8601), such as `2026-11-23T19:05:00+09:30` or `2026-11-23 09:35Z`. `None`: the clock, at each compile. Fix it for repeatable output. |
 | `strict`, `strictest` | `bool` | Refuse to print on errors, or on errors and warnings ([How problems are reported](../problems/reporting.md)). |
 | `params` | `BTreeMap<String, String>` | Values for the chit's [`{params}`](../reference/params.md). |
 | `limits` | `BTreeMap<String, String>` | [Paper limits](../security.md#paper-limits) raised for the run, as `--limit`: `job` → `5000mm`. |
 
 `options()` returns a `ConfigError` only for settings it can't use: printer settings that don't read, bad markers, a bad time, an unknown encoding, a limit it can't read. Its `setting` says which.
 
-`Options` can be changed directly afterwards too: `opts.params`, `opts.file_name` (the name problems give), `opts.files` (`Files::anywhere(base)`, `Files::only(dirs)`), `opts.urls`, `opts.allow_raw`, `opts.param_sources`. `Options::default()` reads no files and fetches no URLs. `opts.make_safe()` (or `.safe()`) puts every switch on its safe side, as `--safe` does.
+`Options` can be changed directly afterwards too: `opts.now` (a `chit::Time`: a moment and its offset, from `Time::parse(text)`, `Time::now()` or `Time::from_unix_millis(ms, offset_seconds)`), `opts.params`, `opts.file_name` (the name problems give), `opts.files` (`Files::anywhere(base)`, `Files::only(dirs)`), `opts.urls`, `opts.allow_raw`, `opts.param_sources`. `Options::default()` reads no files and fetches no URLs. `opts.make_safe()` (or `.safe()`) puts every switch on its safe side, as `--safe` does.
 
 ## Compiling
 

@@ -24,7 +24,7 @@ await init();                       // in Node: await init({ module_or_path: fs.
 const chit = new Chit({
   printer: tomlText,                // optional: the printer settings, as a settings file holds them
   files: { "fonts/x.ttf": bytes },  // optional: path -> Uint8Array
-  now: "2026-11-23T19:05:00+09:30", // optional, RFC 3339; default the JavaScript clock
+  now: "2026-11-23T19:05:00+09:30", // optional: date, time and offset; default the JavaScript clock
   tags: "<< >>", escape: "~",       // optional: other tag markers, as --tags and --escape
 });
 const out = chit.compile(src, { params: { name: "Jo" }, name: "order.chit" }); // both optional
@@ -43,7 +43,7 @@ chit.version
 
 - **Files.** The browser has no files, so every file chit reads comes from `files`: `{include}`, `{import}` and `{image}` paths, and the fonts and logos the printer settings name. Paths are compared after `.` and `..` are taken out (`img/../logo.png` is `logo.png`); a leading `..` stays, so settings that name `../../fonts/x.ttf` find the file given under that path.
 - **URLs** (`{image https://…}`) are refused with the same problem `chit --no-urls` gives.
-- **Errors in the chit are problems**, never exceptions. Only misuse throws: settings TOML that doesn't read, a `now` that isn't RFC 3339, a `files` value that isn't a `Uint8Array`.
+- **Errors in the chit are problems**, never exceptions. Only misuse throws: settings TOML that doesn't read, a `now` that isn't a date, time and offset, a `files` value that isn't a `Uint8Array`.
 - `name` is the file name problems give (`file` in each problem); without it, `file` is `null`.
 
 ## Demo

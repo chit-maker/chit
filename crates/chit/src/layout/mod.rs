@@ -133,7 +133,7 @@ pub enum Piece {
 pub struct Env {
     pub printer: Printer,
     pub registry: &'static Registry,
-    pub now: chrono::DateTime<chrono::FixedOffset>,
+    pub now: crate::Time,
     pub allow_raw: bool,
     /// Whether a parameter's value may decide which file, URL or raw bytes chit uses.
     pub param_sources: bool,
@@ -245,7 +245,7 @@ mod tests {
         let env = Env {
             printer: o.printer.clone(),
             registry: crate::features::Registry::v1(),
-            now: chrono::Local::now().fixed_offset(),
+            now: crate::Time::now(),
             allow_raw: o.allow_raw,
             param_sources: o.param_sources,
             files: o.files.clone(),

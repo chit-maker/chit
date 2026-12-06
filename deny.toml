@@ -8,13 +8,10 @@ all-features = true
 # Known vulnerabilities, unmaintained crates and yanked versions (RustSec).
 [advisories]
 yanked = "deny"
-# Unmaintained, not vulnerable: each stays until it's replaced.
-ignore = [
-    # chrono and chrono-tz: dates in tests and the command, time zones; rxing
-    # uses chrono too. jiff covers both.
-    { id = "RUSTSEC-2026-0543", reason = "unmaintained; move to jiff" },
-    { id = "RUSTSEC-2026-0555", reason = "unmaintained; move to jiff" },
-]
+# Exceptions for unmaintained crates, each until it's replaced: none now.
+# (chrono is still in the build through rxing, but cargo-deny only reports an
+# unmaintained crate that chit depends on directly.)
+ignore = []
 
 # Licences a dependency may use: permissive ones that fit chit's MIT licence.
 [licenses]

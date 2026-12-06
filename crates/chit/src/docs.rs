@@ -510,7 +510,7 @@ fn form_png(ex: &str) -> Option<(String, Vec<u8>)> {
     }
     let mut o = Options::default();
     o.printer.preview_lead = false;
-    o.now = chrono::DateTime::parse_from_rfc3339("2026-11-23T19:05:00+09:30").ok();
+    o.now = crate::Time::parse("2026-11-23T19:05:00+09:30").ok();
     o.files.allowed = false;
     let res = crate::compile(&src, &o);
     if res
@@ -1120,7 +1120,7 @@ fn page_examples(
         // A fixed time, so `{now}` examples don't change every run.
         o.now = o
             .now
-            .or_else(|| chrono::DateTime::parse_from_rfc3339("2026-11-23T19:05:00+09:30").ok());
+            .or_else(|| crate::Time::parse("2026-11-23T19:05:00+09:30").ok());
         o.files.base = Some(dir.clone());
         o.files.allowed = true;
         let own = folder.join("printer.toml");
@@ -1302,7 +1302,7 @@ fn language_pictures(features: &Path, opts: &Options, out: &mut Output) -> std::
 /// The picture of the `{params}` example, with its values given.
 fn params_picture(opts: &Options, out: &mut Output) -> std::io::Result<()> {
     let mut o = opts.clone();
-    o.now = chrono::DateTime::parse_from_rfc3339("2026-11-23T19:05:00+09:30").ok();
+    o.now = crate::Time::parse("2026-11-23T19:05:00+09:30").ok();
     o.params = PARAMS_GIVEN
         .iter()
         .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
@@ -1341,7 +1341,7 @@ pub fn page_pictures(docs: &Path) -> std::io::Result<Vec<(std::path::PathBuf, Ve
                 o.printer = crate::settings::Printer::load(&p).map_err(std::io::Error::other)?;
             }
             o.printer.preview_lead = *lead;
-            o.now = chrono::DateTime::parse_from_rfc3339("2026-11-23T19:05:00+09:30").ok();
+            o.now = crate::Time::parse("2026-11-23T19:05:00+09:30").ok();
             o.files = crate::Files::anywhere(Some(dir.clone()));
             o.params = example_params(&chit)?;
             let src = std::fs::read_to_string(&chit)?;

@@ -233,7 +233,7 @@ def _now(now: None | str | _dt.datetime) -> str | None:
     if isinstance(now, _dt.datetime):
         # A time without a zone is local time, as Python takes it.
         return (now if now.tzinfo is not None else now.astimezone()).isoformat()
-    raise ChitError(f"now must be a datetime or an RFC 3339 string, not {type(now).__name__}")
+    raise ChitError(f"now must be a datetime or a date-and-time string, not {type(now).__name__}")
 
 
 class Chit:
@@ -254,7 +254,8 @@ class Chit:
       them). Default: any file on the disk (none under `safe`).
     - `base`: the folder `{include}`, `{import}` and `{image}` read from.
       Default: the current directory (or the file's folder, for `compile_file`).
-    - `now`: the time `{now}` prints, a `datetime` or an RFC 3339 string.
+    - `now`: the time `{now}` prints: a `datetime`, or text with a date, time
+      and offset (RFC 3339 or ISO 8601, such as `"2026-11-23T19:05:00+09:30"`).
       Default: the clock, at each compile.
     - `tags`, `escape`: other tag markers (`"<< >>"`, `"~"`), as `--tags` and `--escape`.
     - `urls`: allow `{image https://…}` to be fetched. Off by default. Under

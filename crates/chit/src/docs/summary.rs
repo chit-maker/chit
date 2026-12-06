@@ -121,7 +121,7 @@ pub(super) fn page_options(docs: &Path, opts: &Options) -> Options {
         preview_lead: false,
         ..Printer::load(&docs.join("readme/printer.toml")).unwrap_or_else(|e| panic!("{e}"))
     };
-    o.now = chrono::DateTime::parse_from_rfc3339("2026-11-23T19:05:00+09:30").ok();
+    o.now = crate::Time::parse("2026-11-23T19:05:00+09:30").ok();
     o.files.allowed = false;
     o.urls.allowed = false;
     o

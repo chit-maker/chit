@@ -5,11 +5,12 @@ input_file: crates/chit/src/features/now/tests/bad-format.chit
 == plan
 native Printed  today
 == problems
-error[C004 bad-value]: `%Q` isn't a valid strftime format
+error[C004 bad-value]: `%Q` isn't one of the format codes
   --> <chit>:2:21
   |
 2 | Printed {now format="%Q"} today
   |                     ^
+  help: the codes are in the table in `{now}`'s reference
 == bytes
 ESC 3 30 (line spacing)
 "Printed  today"

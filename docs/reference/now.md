@@ -23,7 +23,7 @@ It's the time the interpreter renders the chit (in the proxy, when the job comes
 
 | Option | Values | Default | |
 |---|---|---|---|
-| `format` | text | `%a %-d %b %Y, %H:%M` | A strftime pattern, as Jinja, Python and Rust use. |
+| `format` | text | `%a %-d %b %Y, %H:%M` | A strftime-style pattern, using the codes in the table in `{now}`'s reference. |
 | `tz` | text |  | A time zone such as `Australia/Darwin`. Default: the interpreter's local zone. |
 
 **Options from other tags:**
@@ -63,7 +63,35 @@ Sent {now format="%H:%M:%S"} by Sam
 
 `format=` · **Values:** text · **Default:** `%a %-d %b %Y, %H:%M`
 
-The default prints `Mon 23 Nov 2026, 19:05`. Quote a pattern with spaces in it. A `-` drops the leading zero (`%-d`, `%-I`), and `%%` is a literal `%`. A pattern that can't be formatted, such as `%Q`, is an error and prints nothing. Characters the printer lacks in the pattern make the line raster.
+The default prints `Mon 23 Nov 2026, 19:05`. Quote a pattern with spaces in it. Everything that isn't a code prints as written; characters the printer lacks make the line raster.
+
+These are the codes, and the only ones chit promises:
+
+| Code | Gives | |
+|---|---|---|
+| `%Y` | `2026` | year |
+| `%y` | `26` | year, two digits |
+| `%m` | `11` | month, two digits |
+| `%b` | `Nov` | month, short name (English) |
+| `%B` | `November` | month, full name (English) |
+| `%d` | `03` | day of the month, two digits |
+| `%a` | `Mon` | weekday, short name (English) |
+| `%A` | `Monday` | weekday, full name (English) |
+| `%j` | `327` | day of the year, three digits |
+| `%V` | `48` | ISO week, two digits: week 1 holds the year's first Thursday, so 1 January can be in week 52 or 53 of the year before |
+| `%H` | `19` | hour, 24-hour clock, two digits |
+| `%I` | `07` | hour, 12-hour clock, two digits (`12` at midnight and noon) |
+| `%M` | `05` | minute |
+| `%S` | `00` | second |
+| `%p` | `PM` | `AM` or `PM` |
+| `%P` | `pm` | `am` or `pm` |
+| `%z` | `+0930` | offset from UTC |
+| `%Z` | `ACST` or `+09:30` | with `tz=`, the zone's abbreviation; without it, only the offset, since that's all chit knows of the local zone |
+| `%%` | `%` | a literal `%` |
+
+A `-` drops the leading zero from a number code: `%-d`, `%-m`, `%-H`, `%-I`, `%-j` (`3`, not `03`). It works the same on every platform.
+
+Any other code, or `-` on a code that gives words, is an error and prints nothing.
 
 <div class="chit-example">
 <div class="chit-src">

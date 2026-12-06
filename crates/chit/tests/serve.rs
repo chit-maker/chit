@@ -113,7 +113,7 @@ impl FakePrinter {
 
 fn opts() -> Options {
     Options {
-        now: Some(chrono::DateTime::parse_from_rfc3339("2026-11-23T19:05:00+09:30").unwrap()),
+        now: Some(chit::Time::parse("2026-11-23T19:05:00+09:30").unwrap()),
         ..Options::default()
     }
 }
