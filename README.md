@@ -60,6 +60,9 @@ powershell -c "irm https://github.com/chit-maker/chit/releases/latest/download/c
 
 # Homebrew
 brew install chit-maker/tap/chit
+
+# uv (or pipx), from PyPI
+uv tool install chit-maker
 ```
 
 Then:

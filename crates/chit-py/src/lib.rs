@@ -327,11 +327,20 @@ fn send<'py>(
     ))
 }
 
+/// The `chit` command ([`chit_cli::main`]), run with these arguments, the
+/// program's name first: its exit status. The package's `chit` command
+/// (`chit._cli`) calls it with `sys.argv`.
+#[pyfunction]
+fn command(py: Python<'_>, args: Vec<std::ffi::OsString>) -> u8 {
+    py.detach(|| chit_cli::main(args))
+}
+
 #[pymodule(gil_used = false)]
 fn _chit(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Engine>()?;
     m.add_function(wrap_pyfunction!(send, m)?)?;
     m.add_function(wrap_pyfunction!(result_json, m)?)?;
+    m.add_function(wrap_pyfunction!(command, m)?)?;
     m.add("ChitError", m.py().get_type::<ChitError>())?;
     m.add("VERSION", chit::VERSION)?;
     Ok(())

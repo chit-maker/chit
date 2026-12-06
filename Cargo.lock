@@ -218,6 +218,7 @@ name = "chit-py"
 version = "0.5.0"
 dependencies = [
  "chit",
+ "chit-cli",
  "chrono",
  "pyo3",
 ]

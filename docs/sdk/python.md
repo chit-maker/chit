@@ -16,6 +16,8 @@ uv add chit-maker
 
 Or with pip: `pip install chit-maker`. Pillow is optional, for [`Output.image()`](#pillow): `uv add pillow`.
 
+The package brings the `chit` command too, the same as the one from [Install](../start/install.md): on the path of the project's environment (`uv run chit …`), or on yours with `uv tool install chit-maker`.
+
 There's a wheel for each common platform, so Rust isn't needed: [Wheels and platforms](#wheels-and-platforms) lists them. Anywhere else, pip builds it from the source package, which needs Rust ([rustup](https://rustup.rs)). To build it from a checkout of the repository: `uv add ../chit/crates/chit-py`.
 
 ## A first script

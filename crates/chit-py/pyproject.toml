@@ -52,6 +52,10 @@ Repository = "https://github.com/chit-maker/chit"
 Issues = "https://github.com/chit-maker/chit/issues"
 Documentation = "https://chit-maker.github.io/chit/"
 
+[project.scripts]
+# The `chit` command, the same as the binary: `uv tool install chit-maker`, or `uvx --from chit-maker chit`.
+chit = "chit._cli:main"
+
 [project.optional-dependencies]
 # `Output.image()` gives a PIL image.
 pillow = ["pillow"]
@@ -67,6 +71,8 @@ cache-keys = [
     { file = "src/**/*.rs" },
     { file = "../chit/Cargo.toml" },
     { file = "../chit/src/**/*" },
+    { file = "../chit-cli/Cargo.toml" },
+    { file = "../chit-cli/src/**/*" },
     { file = "../../Cargo.lock" },
 ]
 

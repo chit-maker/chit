@@ -15,6 +15,8 @@ crate-type = ["cdylib"]
 
 [dependencies]
 chit = { path = "../chit", features = ["send"] }
+# The `chit` command, for the package's own `chit` (python/chit/_cli.py).
+chit-cli = { path = "../chit-cli" }
 chrono = { version = "0.4", default-features = false, features = ["std"] }
 # abi3-py311: one wheel per platform for every CPython from 3.11 on (3.9 and 3.10 are past
 # end of life). abi3t-py315: built with a 3.15 interpreter, a wheel that loads on 3.15+ with

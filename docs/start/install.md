@@ -11,9 +11,14 @@ powershell -c "irm https://github.com/chit-maker/chit/releases/latest/download/c
 
 # Homebrew
 brew install chit-maker/tap/chit
+
+# uv (or pipx), from PyPI
+uv tool install chit-maker
 ```
 
 Each release's downloads are also on the [releases page](https://github.com/chit-maker/chit/releases), to unpack and put on your `PATH` yourself.
+
+To try it without installing it: `uvx --from chit-maker chit preview menu.chit -o menu.png`. uv fetches it from PyPI the first time and runs it from its cache after that. The command from PyPI runs through Python, which adds a moment to each start, but it is the same command and gives the same output.
 
 For Python, the package is on PyPI: `pip install chit-maker`. See [Python](../sdk/python.md).
 
