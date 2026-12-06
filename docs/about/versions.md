@@ -16,7 +16,7 @@ A chit sent through `chit serve`, inside a stream of ordinary printer bytes, goe
 
 ```
 $ chit --version
-chit 0.5.0
+chit 0.6.0
 ```
 
 From a program:

@@ -116,7 +116,7 @@ chit serve --to 192.168.1.100:9100 --listen 0.0.0.0:9100    # every network
 `--listen` takes an address and port (`192.168.1.20:9100`, `[::1]:9100`), a network interface and port (`en0:9100`, `eth0:9100`, `Ethernet:9100` on Windows), which is each address the interface has when the proxy starts, or a host name and port (`printhost.lan:9100`), which is each address the name resolves to then. A name that is both an interface and a host is the interface. Give it again for more than one. When it starts, the proxy says each address it listens on and who can reach it:
 
 ```
-chit 0.5.0 printing to 192.168.1.100:9100, listening on:
+chit 0.6.0 printing to 192.168.1.100:9100, listening on:
   127.0.0.1:9100, reached from this machine only
   192.168.1.20:9100, reached from the network on en0, 192.168.1.0/24
 ```
