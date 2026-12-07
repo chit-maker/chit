@@ -2,7 +2,7 @@
 
 Each release of chit, newest first. The release pages on GitHub start with the release's entry from here.
 
-## Unreleased
+## 0.6.1
 
 ### Added
 

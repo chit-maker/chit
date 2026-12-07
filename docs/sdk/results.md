@@ -15,7 +15,7 @@ chit explain menu.chit --format json
 
 ```json
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "plan": [
     {
       "how": "native",
@@ -78,7 +78,7 @@ chit compile menu.chit --format json -o menu.json
 
 ```json
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "bytes": "GzMeRmxhdCB3aGl0ZS4uLi4u…",
   "png": "iVBORw0KGgoAAAANSUhEUgAA…",
   "problems": [],

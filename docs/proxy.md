@@ -23,7 +23,7 @@ Options: `--printer`, `--param` (defaults; a block's own values win), `--strict`
 
 | Reply | When |
 |---|---|
-| `FS \| 0.6.0 NUL` | Answer to the `FS \|` query: the interpreter's version. |
+| `FS \| 0.6.1 NUL` | Answer to the `FS \|` query: the interpreter's version. |
 | `FS } text NUL` | When a block ends. The first line is `ok`, `ok with N errors`, `error: …` or `cancelled`; then each error and warning, one JSON object per line (as `chit check --format json`). |
 | `FS ? n1 n2 n3 n4 PNG` | A preview, before its block's reply. The PNG's length is four bytes, least significant first. |
 
