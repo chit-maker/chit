@@ -18,7 +18,7 @@ chit compile --safe --files logos/ --files templates/ order.chit
 
 | Switch | Normal | Under `--safe` | Turn back on with | Off on its own |
 |---|---|---|---|---|
-| Files | read anywhere | none (files given in memory, in Python and the browser build, stay readable) | `--files DIR` | `--no-files`, or `--files DIR` to keep to folders |
+| Files | read anywhere | none (files given in memory, in Python and JavaScript, stay readable) | `--files DIR` | `--no-files`, or `--files DIR` to keep to folders |
 | `{raw}` | allowed | refused | `--raw` | `--no-raw` |
 | URLs | fetched (CLI) | refused | `--urls` | `--no-urls` |
 | Parameters deciding files, URLs and `{raw}` | allowed | refused | `--param-sources` | `--no-param-sources` |
@@ -41,7 +41,7 @@ Welcome back, {$name}{raw $code}
 
 Its author meant `logo` to be one of a few pictures, and `code` a beep. But whoever fills in the values decides. `logo=../../home/you/.ssh/id_rsa` makes chit read your private key (it won't print as a picture, but the problem reported can still say whether the file is there), and `code=1b 70 00 19 fa` opens the cash drawer. Under `--safe` both are `param-refused` errors and nothing is read or sent, while `{$name}` prints whatever it holds, as text. Write file names, URLs and raw bytes in the chit; let the values be text. (A value is a whole option, `$logo`, not part of one: `logos/$logo.png` is the file name `logos/$logo.png`, as written.)
 
-**Who is safe by default.** The command line, the library, Python and the browser build start on the normal side, since the chit is usually yours. **`chit serve` starts as `--safe`**, since anyone who can reach it can send it a chit; `--unsafe` starts it from the normal side, for a proxy nobody else can reach. The proxy listens on this machine only unless `--listen` names an address, network interface or host name, and there's no password, since tills sending to port 9100 can't give one: whoever can reach an address it listens on can send it a chit ([Through the proxy](printers/connecting.md#through-the-proxy)). In Python and the browser build the same switches are options: `Chit(safe=True, files=["logos/", "templates/"])` (see [Python](sdk/python.md), [Web](sdk/web.md)).
+**Who is safe by default.** The command line, the library, Python and JavaScript start on the normal side, since the chit is usually yours. **`chit serve` starts as `--safe`**, since anyone who can reach it can send it a chit; `--unsafe` starts it from the normal side, for a proxy nobody else can reach. The proxy listens on this machine only unless `--listen` names an address, network interface or host name, and there's no password, since tills sending to port 9100 can't give one: whoever can reach an address it listens on can send it a chit ([Through the proxy](printers/connecting.md#through-the-proxy)). In Python and JavaScript the same switches are options: `Chit(safe=True, files=["logos/", "templates/"])` (see [Python](sdk/python.md), [JavaScript](sdk/web.md)).
 
 ## Limits
 
@@ -68,7 +68,7 @@ job = "5000mm"
 cuts = 40
 ```
 
-or for one run, with `--limit job=5000mm` (once for each), `limits={"job": "5000mm"}` in [Python](sdk/python.md), or `limits` in the [browser build](sdk/web.md). The run's value wins over the settings'. A chit can never raise its own.
+or for one run, with `--limit job=5000mm` (once for each), `limits={"job": "5000mm"}` in [Python](sdk/python.md), or `limits` in [JavaScript](sdk/web.md). The run's value wins over the settings'. A chit can never raise its own.
 
 ### The engine's guards
 

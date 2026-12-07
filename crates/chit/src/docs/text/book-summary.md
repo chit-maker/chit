@@ -55,7 +55,7 @@
 - [Overview](sdk/overview.md)
 - [Rust](sdk/rust.md)
 - [Python](sdk/python.md)
-- [Web (WASM)](sdk/web.md)
+- [JavaScript and TypeScript](sdk/web.md)
 - [Results as data](sdk/results.md)
   - [Plan reasons](reference/plan-reasons.md)
 

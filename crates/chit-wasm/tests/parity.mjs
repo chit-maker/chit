@@ -23,22 +23,36 @@
 // written with other tag markers and escape (`tags`, `escape`; `--tags`,
 // `--escape`), from markers.json.
 //
-// Run from crates/chit-wasm: `npm test` (which builds both first).
+// Run from crates/chit-wasm: `npm test` (which builds both first). With
+// CHIT_NPM set to a folder where the npm package is installed, the package's
+// build is tested instead of `pkg/`, loaded as `import "@chit-maker/chit"` loads it
+// in Node (scripts/npm/test.sh).
 
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-
-import init, { Chit } from "../pkg/chit_wasm.js";
+import { createRequire } from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../../..");
-const cli = join(root, "target/debug/chit");
+const cli = join(root, "target/debug", process.platform === "win32" ? "chit.exe" : "chit");
 const NOW = "2026-11-23T19:05:00+09:30";
 
-await init({ module_or_path: readFileSync(join(here, "../pkg/chit_wasm_bg.wasm")) });
+const { Chit } = await loadChit();
+
+async function loadChit() {
+  if (process.env.CHIT_NPM) {
+    // Resolved from that folder with Node's conditions, as an app there would import it.
+    const entry = createRequire(join(resolve(process.env.CHIT_NPM), "package.json")).resolve("@chit-maker/chit");
+    console.log(`testing the npm package: ${entry}`);
+    return import(pathToFileURL(entry).href);
+  }
+  const pkg = await import("../pkg/chit_wasm.js");
+  await pkg.default({ module_or_path: readFileSync(join(here, "../pkg/chit_wasm_bg.wasm")) });
+  return pkg;
+}
 
 const ls = (dir) => (existsSync(dir) ? readdirSync(dir).sort() : []);
 const chitsIn = (dir) => ls(dir).filter((f) => f.endsWith(".chit")).map((f) => join(dir, f));

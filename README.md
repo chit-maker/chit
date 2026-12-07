@@ -10,7 +10,7 @@
 - **Plenty to print:** boxes, tables, barcodes, QR codes, drawings, icons, pictures, turned text and templates.
 - **Crisp and quick:** the printer's own fonts and codes wherever possible, pictures only where needed.
 - **Works around printers' quirks:** a settings file says what yours gets wrong, and chit adjusts.
-- **Runs anywhere:** a command for macOS, Linux and Windows, and libraries for Rust, Python and the browser, all printing the same bytes. Prints over the network, USB or serial.
+- **Runs anywhere:** a command for macOS, Linux and Windows, and libraries for Rust, Python and JavaScript (Node and the browser), all printing the same bytes. Prints over the network, USB or serial.
 - **Works with apps you already have:** chit can sit between a till app and its printer, with no change to the app.
 - **Safe with untrusted input:** a chit from a stranger can't harm the printer or your machine.
 

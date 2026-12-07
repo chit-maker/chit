@@ -55,7 +55,7 @@ One interpreter with its printer, files and time. Make one and reuse it; make a 
 | Argument | | |
 |---|---|---|
 | `printer` | `str` or path | The [printer settings](../printers/settings.md): the TOML text (`str`), or a settings file (`pathlib.Path`), as `--printer` takes it. Fonts and logos in a file are found relative to its folder. Default: an 80 mm printer, 576 dots, code page 437. |
-| `files` | list of paths, `False`, or `{path: bytes}` | Which files `{include}`, `{import}` and `{image}` may read. A list of folders, as `--files`: only files inside them, however they're named (`..`, absolute paths and links can't leave); a relative path is looked for beside the chit (if that's inside one), then in each folder in order. `False` (or `[]`): none. Or every file chit may read, given in memory instead of read from the disk: fonts and logos the settings name, `{include}`, `{import}` and `{image}` files, as the browser build takes them. Default: any file on the disk (none under `safe`). The printer settings' own fonts and logos are always read. |
+| `files` | list of paths, `False`, or `{path: bytes}` | Which files `{include}`, `{import}` and `{image}` may read. A list of folders, as `--files`: only files inside them, however they're named (`..`, absolute paths and links can't leave); a relative path is looked for beside the chit (if that's inside one), then in each folder in order. `False` (or `[]`): none. Or every file chit may read, given in memory instead of read from the disk: fonts and logos the settings name, `{include}`, `{import}` and `{image}` files, as JavaScript takes them. Default: any file on the disk (none under `safe`). The printer settings' own fonts and logos are always read. |
 | `base` | path | The folder `{include}`, `{import}` and `{image}` read from. Default: the current directory (`compile_file` uses the file's folder). |
 | `now` | `datetime` or `str` | The time `{now}` prints: a `datetime` (one without a time zone is local time) or text with a date, time and offset from UTC, RFC 3339 or ISO 8601 (`"2026-11-23T19:05:00+09:30"`). Default: the clock, at each compile. Fix it for repeatable output. |
 | `tags` | `str` | Other [tag markers](../reference/syntax.md#changing-the-tag-markers), as `--tags` takes them: `"<< >>"`. |
@@ -258,7 +258,7 @@ Pillow isn't installed with the package: `uv add pillow`. Without it, `image()` 
 
 ## What's different from the browser
 
-The API is the browser build's, with Python's names: `dotsPerMm` is `dots_per_mm`, options are keyword arguments, `params` and `name` are arguments to `compile`. Python can do what a page can't:
+The API is the JavaScript package's, with Python's names: `dotsPerMm` is `dots_per_mm`, options are keyword arguments, `params` and `name` are arguments to `compile`. Python can do what a page can't:
 
 - **Files from the disk:** a settings file by path, `base`, and `compile_file`. `files=` still works, as in the browser.
 - **`{image https://…}`** with `urls=True`.

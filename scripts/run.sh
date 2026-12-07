@@ -16,7 +16,7 @@ shift
 
 # Parts run in this order, as later ones use what earlier ones build;
 # a part not listed runs after them, in name order.
-order="rust grammars wasm python book"
+order="rust grammars wasm npm python book"
 
 if [ $# -gt 0 ]; then
     # A named part without this verb is skipped, so `just check book` lints

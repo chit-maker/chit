@@ -26,6 +26,78 @@ use chit::{Config, Options, PrinterFrom, Source};
 use js_sys::{Array, Object, Reflect, Uint8Array, JSON};
 use wasm_bindgen::prelude::*;
 
+// The shapes `new Chit`, `compile` and `params` take and give, for the
+// TypeScript declarations: the code below reads and builds them as plain
+// JavaScript objects.
+#[wasm_bindgen(typescript_custom_section)]
+const TYPES: &str = r#"
+/** What `new Chit` takes; every field may be left out. */
+export interface ChitConfig {
+    printer?: string;
+    files?: { [path: string]: Uint8Array };
+    now?: string;
+    tags?: string;
+    escape?: string;
+    encoding?: string;
+    safe?: boolean;
+    raw?: boolean;
+    paramSources?: boolean;
+    folders?: string[];
+    strict?: boolean;
+    strictest?: boolean;
+    limits?: { [name: string]: string };
+}
+
+/** What `compile` takes besides the chit. */
+export interface CompileOptions {
+    params?: { [name: string]: string };
+    name?: string;
+}
+
+/** A problem, as `chit check --format json --hints` gives it. */
+export interface Problem {
+    level: "error" | "warning" | "hint";
+    code: string;
+    name: string;
+    message: string;
+    help: string | null;
+    file: string | null;
+    line: number;
+    column: number;
+    offset: number | null;
+    more: number;
+}
+
+/** A line, picture or code and how it prints, as `chit explain --format json` gives it. */
+export interface Step {
+    how: "native" | "raster";
+    what: string;
+    why: string;
+    kind: string;
+    reasons: { code: string; text: string }[];
+    file: string | null;
+    line: number;
+    column: number;
+}
+
+/** What `compile` gives. */
+export interface Output {
+    bytes: Uint8Array;
+    png: Uint8Array;
+    problems: Problem[];
+    plan: Step[];
+    refused: boolean;
+    asked: number[];
+    listing: string;
+}
+
+/** A value a chit declares with `{params}`; `default` is null when it must be given. */
+export interface Param {
+    name: string;
+    default: string | null;
+}
+"#;
+
 /// A chit interpreter with its printer settings, files and time.
 #[wasm_bindgen]
 pub struct Chit {
@@ -49,7 +121,9 @@ impl Chit {
     /// `--limit`: `{ job: "5000mm" }`.
     /// Throws if the printer settings, the time, the encoding or a switch can't be read.
     #[wasm_bindgen(constructor)]
-    pub fn new(config: JsValue) -> Result<Chit, JsError> {
+    pub fn new(
+        #[wasm_bindgen(unchecked_optional_param_type = "ChitConfig")] config: JsValue,
+    ) -> Result<Chit, JsError> {
         let text = |name: &str| -> Result<Option<String>, JsError> {
             field(&config, name)
                 .map(|v| {
@@ -113,7 +187,12 @@ impl Chit {
     /// `chit explain --format json` give them. `options` is
     /// `{ params?: { [name]: string }, name?: string }`, `name` being the
     /// file name problems give.
-    pub fn compile(&self, src: &str, options: JsValue) -> Result<JsValue, JsError> {
+    #[wasm_bindgen(unchecked_return_type = "Output")]
+    pub fn compile(
+        &self,
+        src: &str,
+        #[wasm_bindgen(unchecked_optional_param_type = "CompileOptions")] options: JsValue,
+    ) -> Result<JsValue, JsError> {
         let mut opts = self.opts();
         if let Some(params) = strings(&options, "params")? {
             opts.params = params;
@@ -159,6 +238,7 @@ impl Chit {
     /// The values `src` declares with `{params …}`: `[{ name, default }]`,
     /// `default` null when the value must be supplied. For a form that asks
     /// for them, whose answers go to `compile`'s `params`.
+    #[wasm_bindgen(unchecked_return_type = "Param[]")]
     pub fn params(&self, src: &str) -> JsValue {
         let list = Array::new();
         for p in chit::params(src, &self.opts) {

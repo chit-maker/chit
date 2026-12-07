@@ -22,7 +22,7 @@ To try it without installing it: `uvx --from chit-maker chit preview menu.chit -
 
 To try chit with nothing to install, use the [playground](../play/) in your browser: write a chit and see the printout as you type.
 
-For Python, the package is on PyPI: `pip install chit-maker`. See [Python](../sdk/python.md).
+For Python, the package is on PyPI: `pip install chit-maker`. See [Python](../sdk/python.md). For JavaScript and TypeScript, in Node or the browser, it's on npm: `npm install @chit-maker/chit`. See [JavaScript and TypeScript](../sdk/web.md).
 
 ## From source
 
@@ -52,7 +52,7 @@ What's different about using chit on Windows.
 
 ### Files from Windows
 
-Windows programs save text in more than one encoding, and end lines with CRLF where macOS and Linux use LF. Chit reads them all the same way, wherever it reads a file: a chit, its `{include}`s and `{import}`s, printer settings, stdin, and the files given to the [Python](../sdk/python.md) and [browser](../sdk/web.md) builds.
+Windows programs save text in more than one encoding, and end lines with CRLF where macOS and Linux use LF. Chit reads them all the same way, wherever it reads a file: a chit, its `{include}`s and `{import}`s, printer settings, stdin, and the files given to the [Python](../sdk/python.md) and [JavaScript](../sdk/web.md) packages.
 
 - **UTF-8**, with or without a byte-order mark (BOM), and **UTF-16**, little- or big-endian, are read as written, with nothing said. UTF-16 is known by its BOM, or, without one, by the pattern of zero bytes that mostly-ASCII text has, in a file of 16 bytes or more; a shorter file without a BOM is read as UTF-8. UTF-16 text that's mostly not ASCII needs the BOM.
 - **Anything else** is read as Windows-1252 (Windows' "ANSI" for Western Europe and the Americas), with a warning at the first byte that wasn't UTF-8:

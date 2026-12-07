@@ -10,7 +10,7 @@ Chit is a small language for thermal receipt printers. Write what the paper shou
 - **Fast.** Text, barcodes and QR codes use the printer's own fonts and commands. Pictures and outline fonts are drawn only where they're needed, and print nearly as fast.
 - **Every language.** Japanese, Chinese and Korean, Arabic and Hebrew right to left, Thai, emoji: on printers whose own fonts have none of them.
 - **Plenty to print with.** Boxes, tables, barcodes, QR codes, drawings, icons, pictures and turned text, and [templates](guide/templates.md) with values filled in.
-- **Portable.** One engine, byte for byte the same: the command line on macOS, Linux and Windows, Rust, [Python](sdk/python.md) and the [browser](sdk/web.md). It prints over the network, USB or a device file.
+- **Portable.** One engine, byte for byte the same: the command line on macOS, Linux and Windows, Rust, [Python](sdk/python.md), and [JavaScript](sdk/web.md) in Node and the browser. It prints over the network, USB or a device file.
 - **In front of what you have.** The [proxy](proxy.md) sits between an existing POS app and its printer; the app doesn't change.
 - **It knows printers' faults.** A settings file says what each printer can do and what it [gets wrong](reference/printers-that-get-things-wrong.md), learnt from real printers.
 - **Safe.** A [safe mode](security.md) for chits from strangers, limits so a typo can't feed metres of paper, and nothing that writes the printer's memory or changes its settings unless you ask.
@@ -47,7 +47,7 @@ flowchart LR
 - **In your browser:** the [playground](play/), to write a chit and see the printout as you type, with nothing to install. The examples in this book open in it.
 - **The command line:** [`chit compile`](commands/compile.md) to bytes, [`chit print`](commands/print.md) to a printer, [`chit preview`](commands/preview.md) to a picture, [`chit explain`](commands/explain.md) and [`chit check`](commands/check.md) to see how it will print and what's wrong.
 - **The proxy:** [`chit serve`](commands/serve.md) sits in front of the printer, so a POS app prints to it as if it were the printer.
-- **In your app:** the library in Rust, the [Python](sdk/python.md) package (`pip install chit-maker`) and the browser build. See [Using chit in your app](sdk/overview.md).
+- **In your app:** the library in Rust, the [Python](sdk/python.md) package (`pip install chit-maker`) and the [JavaScript and TypeScript](sdk/web.md) package (`npm install @chit-maker/chit`), for Node and the browser. See [Using chit in your app](sdk/overview.md).
 
 Chit runs on macOS, Linux and Windows: see [Install](start/install.md#operating-systems).
 

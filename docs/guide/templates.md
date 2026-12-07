@@ -14,7 +14,7 @@
 
 - **Clean it** with `clean(text, max)`: its first line only, no printer commands or direction controls, at most `max` characters. Spaces are kept as typed. For free text such as a note, where a later line matters, ask for every line joined instead.
 - **Keep `max` below the room it has on its line,** so it can't wrap onto a line of its own.
-- **Keep it from becoming tags:** a parameter does this by itself; text you build into a chit goes through `escape()` too (Rust `chit::escape`, the browser build's `chit.escape`).
+- **Keep it from becoming tags:** a parameter does this by itself; text you build into a chit goes through `escape()` too (Rust `chit::escape`, JavaScript's `chit.escape`).
 - **Better still, check it when it's entered.** A name or a phone number has a shape: refuse input that doesn't fit, rather than tidy it up and print it. `clean` is the safety net, not the check.
 
 For example, a loyalty card prints `Name: {$name}`, and someone types this as their name, with the printer's bytes for bold around the last line:
@@ -100,4 +100,4 @@ out = c.compile_file("pickup.chit", params={
 })
 ```
 
-`c.params(src)` (`chit.params` in the browser build, `chit::params` in Rust) lists the values a chit declares, with their defaults, to build a form from. Through [the proxy](../proxy.md), the till sends just the values and `{include pickup.chit}`, and the proxy fills in the layout it keeps.
+`c.params(src)` (`chit.params` in JavaScript, `chit::params` in Rust) lists the values a chit declares, with their defaults, to build a form from. Through [the proxy](../proxy.md), the till sends just the values and `{include pickup.chit}`, and the proxy fills in the layout it keeps.

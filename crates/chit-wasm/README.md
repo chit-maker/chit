@@ -15,7 +15,7 @@ It isn't one of the workspace's default members, so plain `cargo test` doesn't n
 
 ## Use
 
-The full guide is the book's [Web (WASM)](../../docs/sdk/web.md) page.
+Published to npm as `@chit-maker/chit`, with `chit-maker` as another name for it (`scripts/npm/build.sh` makes both from this build and `crates/chit-wasm/npm`). The full guide is the book's [JavaScript and TypeScript](../../docs/sdk/web.md) page.
 
 ```js
 import init, { Chit } from "./pkg/chit_wasm.js";
@@ -58,7 +58,7 @@ python3 -m http.server 8000 --directory target/book
 # open http://localhost:8000/play/
 ```
 
-A link can open a chit instead of the sushi example, with its printer settings, values and files: `#c=…&s=…&v=…&d=…`, as `demo/link.js` makes and reads them, for **Share** and the book's playground buttons. The book's examples, and the files they read, are put in the folder by `scripts/play/examples.mjs`. See the book's [Web (WASM)](../../docs/sdk/web.md#the-live-editor) page.
+A link can open a chit instead of the sushi example, with its printer settings, values and files: `#c=…&s=…&v=…&d=…`, as `demo/link.js` makes and reads them, for **Share** and the book's playground buttons. The book's examples, and the files they read, are put in the folder by `scripts/play/examples.mjs`. See the book's [JavaScript and TypeScript](../../docs/sdk/web.md#the-live-editor) page.
 
 ## Parity test
 

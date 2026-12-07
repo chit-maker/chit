@@ -1,51 +1,76 @@
-# Web (WASM)
+# JavaScript and TypeScript
 
-Chit runs in the browser: the same engine as the `chit` command, compiled to WebAssembly. A page can turn chit into ESC/POS bytes, draw the preview, list the problems and say which lines print natively, all without a server. It runs in Node too.
+Chit for JavaScript and TypeScript: the same engine as the `chit` command, compiled to WebAssembly, in Node and in the browser. A server, a page or a script can turn chit into ESC/POS bytes, draw the preview, list the problems and say which lines print natively, with no server needed in a page.
 
-It is the same engine, byte for byte: a test compiles every example and test chit in the repository (over 350) with both the browser build and the `chit` command, and the ESC/POS, the preview PNG and the problems must be identical.
+It is the same engine, byte for byte: a test compiles every example and test chit in the repository (over 650) with this package and with the `chit` command, and the ESC/POS, the preview PNG and the problems must be identical.
 
-The [playground](../play/) is a working page built on it: try chit there with nothing to install.
+The package is **`@chit-maker/chit`**. It brings its own TypeScript types. The [playground](../play/) is a page built on the same engine: try chit there with nothing to install.
 
-## Build it
-
-It isn't published yet, so build it from the repository. You need Rust installed with [rustup](https://rustup.rs), its WebAssembly target, and `wasm-pack`:
+## Install it
 
 ```
-rustup target add wasm32-unknown-unknown
-cargo install wasm-pack
-cd crates/chit-wasm
-wasm-pack build --target web          # writes pkg/: chit_wasm.js, chit_wasm_bg.wasm, types
+npm install @chit-maker/chit
 ```
 
-`pkg/` holds an ES module and the `.wasm` file it loads (about 8 MB, 3 MB compressed: it carries chit's fonts). Copy it next to your page, or serve it from where it is.
+`chit-maker`, the Python package's name, is another name for it on npm. It works in Node 22 or newer, and in a page through a bundler (Vite, webpack, esbuild). It's two small ES modules, the entry for Node or the browser and the code that loads the WebAssembly, and a `.wasm` file of 9.8 MB, 4.0 MB gzipped: it carries chit's fonts.
 
-## A first page
+## In Node
+
+The WebAssembly loads as the module is imported, so there's nothing to set up:
+
+```js
+import { writeFileSync } from "node:fs";
+import { Chit } from "@chit-maker/chit";
+
+// the default printer: 80 mm, 576 dots
+const chit = new Chit();
+const out = chit.compile(`{center}{big}{bold}Hello{/bold}{/big}{/center}
+Flat white{leader}4.50
+{cut}`);
+
+for (const p of out.problems) {
+  // e.g. 3:1 error: unknown tag `nope`
+  console.log(`${p.line}:${p.column} ${p.level}: ${p.message}`);
+}
+// look at it first
+writeFileSync("hello.png", out.png);
+writeFileSync("hello.bin", out.bytes);
+```
+
+Look at the preview before anything prints: it's drawn from the same bytes the printer gets. When it's right, [send it](#sending-the-bytes).
+
+In TypeScript the same code type-checks as it is, under `--strict` and without the DOM library: `compile` gives an `Output`, and its `problems` and `plan` are `Problem` and `Step` objects, all exported as types.
+
+## In the browser
+
+Call `init()` once to load the WebAssembly, then use `Chit` as in Node:
 
 ```html
-<!doctype html>
-<meta charset="utf-8">
 <textarea id="src" rows="6" cols="48">{center}{big}{bold}Hello{/bold}{/big}{/center}
 Flat white{leader}4.50
 {cut}</textarea>
 <img id="png" alt="The printout">
 <pre id="problems"></pre>
-<script type="module">
-  import init, { Chit } from "./pkg/chit_wasm.js";
-  await init();                          // loads the .wasm once
-
-  const chit = new Chit({});             // the default printer: 80 mm, 576 dots
-  function render() {
-    const out = chit.compile(document.getElementById("src").value);
-    document.getElementById("png").src = URL.createObjectURL(new Blob([out.png], { type: "image/png" }));
-    document.getElementById("problems").textContent =
-      out.problems.map((p) => `${p.line}:${p.column} ${p.level} ${p.message}`).join("\n");
-  }
-  document.getElementById("src").addEventListener("input", render);
-  render();
-</script>
+<script type="module" src="./main.js"></script>
 ```
 
-Serve the folder over HTTP (`python3 -m http.server`): browsers won't load WebAssembly from a `file://` page.
+```js
+// main.js
+import { init, Chit } from "@chit-maker/chit";
+await init();
+
+const chit = new Chit();
+function render() {
+  const out = chit.compile(document.getElementById("src").value);
+  document.getElementById("png").src = URL.createObjectURL(new Blob([out.png], { type: "image/png" }));
+  document.getElementById("problems").textContent =
+    out.problems.map((p) => `${p.line}:${p.column} ${p.level} ${p.message}`).join("\n");
+}
+document.getElementById("src").addEventListener("input", render);
+render();
+```
+
+`init()` fetches `chit_bg.wasm` from beside the module. Vite and webpack find it there and copy it with the page. esbuild leaves it to you: copy `node_modules/@chit-maker/chit/chit_bg.wasm` next to the bundle, or give `init()` its URL: `init({ module_or_path: "/assets/chit_bg.wasm" })`. In Node, `init()` does nothing, so code shared by both can call it.
 
 ## The API
 
@@ -57,7 +82,7 @@ One interpreter with its printer and files. Make one and reuse it; make a new on
 |---|---|---|
 | `printer` | string | The [printer settings](../printers/settings.md), as the TOML text a settings file holds. Default: an 80 mm printer, 576 dots, code page 437. |
 | `files` | `{ path: Uint8Array }` | Every file chit may read: fonts and logos the printer settings name, and `{include}`, `{import}` and `{image}` files. |
-| `now` | string | The time `{now}` prints: a date, time and offset from UTC (RFC 3339 or ISO 8601) (`"2026-11-23T19:05:00+09:30"`). Default: the browser's clock, read at each compile. Fix it for repeatable output. |
+| `now` | string | The time `{now}` prints: a date, time and offset from UTC (RFC 3339 or ISO 8601) (`"2026-11-23T19:05:00+09:30"`). Default: the JavaScript clock, read at each compile. Fix it for repeatable output. |
 | `tags` | string | Other [tag markers](../reference/syntax.md#changing-the-tag-markers), as `--tags` takes them: `"<< >>"`. |
 | `escape` | string | Another escape, as `--escape` takes it: `"~"`. |
 | `encoding` | string | What `{include}` and `{import}` files in `files` are written in, when it isn't UTF-8 or UTF-16, as `--encoding` takes it: `"windows-1252"`, `"cp1251"`, `"shift_jis"`. Default: found from the bytes, a file that's neither being read as Windows-1252 with a warning ([Files from Windows](../start/install.md#files-from-windows)). The chit given to `compile` is already text; printer settings are given as text. |
@@ -161,17 +186,14 @@ Values passed as `params` print as plain text already. A program that builds chi
 
 `bytes` is raw ESC/POS: keep it as a `Uint8Array` all the way to the printer. Never turn it into a string (`TextDecoder`, `String.fromCharCode`, JSON), which changes the bytes above 127 and breaks pictures and accented letters.
 
-A web page can't open a network connection to a printer (`kitchen:9100`) itself. For now:
+**From Node, send through [`chit serve`](../commands/serve.md)** (`chit serve --to kitchen:9100`), which finishes the job with the printer as `chit print` does, reading its replies until it has had all of the job ([Why chit waits after sending](../printers/connecting.md#why-chit-waits-after-sending)); plain ESC/POS goes straight through. Write the bytes, end the connection, and read until the proxy closes it, so no reply arrives at a closed socket: `const s = net.connect(9100, "127.0.0.1", () => s.end(out.bytes)); s.resume(); s.on("close", done);`. Don't write to the printer's port 9100 directly: Node can't see how much of the job the system has yet to send, so it can't wait as chit does, and closing too soon loses the end of the job.
 
-- **Save it** for the `chit` command or any tool to send: `new Blob([out.bytes], { type: "application/octet-stream" })` and a download link.
-- **Post it** to a small server of your own that forwards it to the printer.
-
-Printing straight from the browser, over USB or serial (Web USB, Web Serial), is planned.
+A web page can't open a network connection to a printer itself. **Save** the bytes for the `chit` command or any tool to send (`new Blob([out.bytes], { type: "application/octet-stream" })` and a download link), or **post** them to a server of your own that sends them through `chit serve`. Printing straight from the browser, over USB or serial (Web USB, Web Serial), is planned.
 
 ## What isn't here
 
 - **`{image https://…}`**: a page can't wait for a download in the middle of compiling. Fetch the picture yourself and pass it in `files`; the chit then names it by that path. A URL gives the same problem as `chit --no-urls`.
-- **The proxy and storing logos**: they talk to a printer, which a page can't do.
+- **Sending, the proxy and storing logos**: they're the `chit` command's, which talks to the printer ([Sending the bytes](#sending-the-bytes)).
 
 ## The live editor
 
@@ -199,7 +221,7 @@ const pack = async (text) => {
 const link = "https://chit-maker.github.io/chit/play/#c=" + (await pack(src)) + "&s=" + (await pack(settings));
 ```
 
-To run it from the repository, build the browser build, then put the page together with what it loads in `target/book/play` (`mdbook build docs` empties `target/book`, so build the book first if you want it too):
+To run it from the repository, build the WebAssembly (`just build wasm`), then put the page together with what it loads in `target/book/play` (`mdbook build docs` empties `target/book`, so build the book first if you want it too):
 
 ```
 just build wasm play
@@ -208,15 +230,14 @@ python3 -m http.server 8000 --directory target/book
 
 and open <http://localhost:8000/play/>.
 
-## In Node
+## Building it from the repository
 
-The same module works in Node. Load the `.wasm` file yourself:
+For working on chit itself. You need Rust installed with [rustup](https://rustup.rs), its WebAssembly target, `wasm-pack` (`cargo install wasm-pack`) and Node. From the repository's root:
 
-```js
-import fs from "node:fs";
-import init, { Chit } from "./pkg/chit_wasm.js";
-await init({ module_or_path: fs.readFileSync("./pkg/chit_wasm_bg.wasm") });
-
-const out = new Chit({}).compile("Hello\n{cut}");
-fs.writeFileSync("hello.bin", out.bytes);
 ```
+rustup target add wasm32-unknown-unknown
+just build npm        # the package in target/npm/chit, packed as target/npm/chit-maker-chit-X.Y.Z.tgz
+just test npm         # installs it in an empty project and compares its output with the chit command's
+```
+
+`npm install path/to/chit-maker-chit-X.Y.Z.tgz` then installs it in your own project. `just build wasm` makes the playground's build in `crates/chit-wasm/pkg`, which loads as the package's browser entry does (`init()`, then `Chit`).

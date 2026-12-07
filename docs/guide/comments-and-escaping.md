@@ -30,7 +30,7 @@ A `{` starts a tag, so chit needs a way to print one, and a way to leave notes t
 - **`{lb}`** prints `{` too, for where a backslash is awkward: in a shell, or in a language that treats backslashes itself.
 - **A `}` on its own** prints as typed.
 
-**Values you pass in are never tags.** A [`{params}`](../reference/params.md) value prints exactly as given, braces and all, so a customer called `{cut}` doesn't cut the paper. A program that builds chit as text, rather than passing values, escapes each piece of outside data with `escape()`: Rust `chit::escape(text, &opts.delimiters)`, Python `c.escape(text)`, the browser build's `chit.escape(text)`. It returns chit that prints exactly that text. Clean it first: see [Data from outside](templates.md#data-from-outside).
+**Values you pass in are never tags.** A [`{params}`](../reference/params.md) value prints exactly as given, braces and all, so a customer called `{cut}` doesn't cut the paper. A program that builds chit as text, rather than passing values, escapes each piece of outside data with `escape()`: Rust `chit::escape(text, &opts.delimiters)`, Python `c.escape(text)`, JavaScript `chit.escape(text)`. It returns chit that prints exactly that text. Clean it first: see [Data from outside](templates.md#data-from-outside).
 
 ## Changing the tag markers
 
@@ -53,7 +53,7 @@ chit print receipt.chit --tags '<< >>' --to 192.168.1.100:9100
 The tags mean the same; only the markers change. Comments become `<<-- … -->>` and a literal opener `\<<`. `--escape '~'` changes the backslash too, for a template language that treats it specially: then `~<<` prints `<<`.
 
 - **Give the same markers to every command** that reads the chit: `check`, `explain`, `preview`, `compile`, `print`, and `serve` for every block it receives.
-- **In a program:** Rust `Delimiters::parse(Some("<< >>"), Some("~"))`, Python `Chit(tags="<< >>", escape="~")`, the browser build `new Chit({ tags: "<< >>", escape: "~" })`. `escape()` then uses the same markers.
+- **In a program:** Rust `Delimiters::parse(Some("<< >>"), Some("~"))`, Python `Chit(tags="<< >>", escape="~")`, JavaScript `new Chit({ tags: "<< >>", escape: "~" })`. `escape()` then uses the same markers.
 - **Included and imported files** are read with the same markers, unless `{include … syntax=default}` says they use the default ones.
 
 [Changing the tag markers](../reference/syntax.md#changing-the-tag-markers) has the rules for which markers chit accepts.

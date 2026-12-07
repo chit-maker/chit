@@ -4,14 +4,15 @@ What the library gives you: the bytes, a preview PNG, the problems and the nativ
 
 | | | |
 |---|---|---|
-| [Rust](rust.md) | The `chit` crate. | |
-| [Python](python.md) | `chit-maker`, imported as `chit`. Python 3.11 or newer. | Files from the disk or memory, sending to a printer, threads and asyncio. |
-| [Web (WASM)](web.md) | The browser build, in a page or Node. | Files are given in memory; no sending yet. |
+| [Rust](rust.md) | The `chit` crate, from the repository. | Files from the disk or memory, sending to a printer, the proxy. |
+| [Python](python.md) | `chit-maker` on PyPI (`uv add chit-maker`, `pip install chit-maker`), imported as `chit`. Python 3.11 or newer. | Files from the disk or memory, sending to a printer, threads and asyncio. |
+| [JavaScript and TypeScript](web.md) | `@chit-maker/chit` on npm (`npm install @chit-maker/chit`), with its types. Node 22 or newer, and the browser through a bundler. | Files are given in memory; sending goes through [`chit serve`](web.md#sending-the-bytes). |
 
 The shape is the same everywhere: make an interpreter with the printer settings, files and time, then compile:
 
 | | Python | JavaScript |
 |---|---|---|
+| Load it | `import chit` | `import { Chit } from "@chit-maker/chit"`; in a browser, `await init()` once too |
 | Make one | `chit.Chit(printer=…, files=…, now=…)` | `new Chit({ printer, files, now })` |
 | Compile | `c.compile(src, params=…, name=…)` | `chit.compile(src, { params, name })` |
 | The result | `out.bytes`, `out.png`, `out.problems`, `out.plan`, `out.refused`, `out.listing` | the same |
@@ -20,7 +21,7 @@ The shape is the same everywhere: make an interpreter with the printer settings,
 | Data from outside | `c.clean(text, max, first_line=True)`, `c.escape(text)` | `chit.clean(text, max, firstLine = true)`, `chit.escape(text)` |
 | Preview any ESC/POS | `c.preview(data)` | `chit.preview(data)` |
 
-The bytes are raw ESC/POS, not text, and come back only as raw bytes: `bytes` in Python, a `Uint8Array` in the browser build, a `Vec<u8>` in Rust. Never decode them as text, and write them in binary (`open(path, "wb")`, `sock.sendall(data)`): a text decode or a text-mode file corrupts them.
+The bytes are raw ESC/POS, not text, and come back only as raw bytes: `bytes` in Python, a `Uint8Array` in JavaScript, a `Vec<u8>` in Rust. Never decode them as text, and write them in binary (`open(path, "wb")`, `sock.sendall(data)`): a text decode or a text-mode file corrupts them.
 
 Problems in the chit are always in the result, never thrown: only misuse (settings that don't read, a bad time) is an error.
 

@@ -1,6 +1,6 @@
 # Rust
 
-The `chit` crate is the engine itself: the `chit` command, the Python package and the browser build are each a thin layer over it. A Rust program can turn chit into ESC/POS bytes, draw the preview, list the problems and say which lines print natively, send the bytes to a printer, or run the proxy.
+The `chit` crate is the engine itself: the `chit` command, the Python package and the JavaScript package are each a thin layer over it. A Rust program can turn chit into ESC/POS bytes, draw the preview, list the problems and say which lines print natively, send the bytes to a printer, or run the proxy.
 
 ## Add it
 
@@ -15,7 +15,7 @@ That's compiling, the preview and the printer settings. The rest is in features,
 
 | Feature | | |
 |---|---|---|
-| `urls` | on | Fetch `{image https://…}`. Off, a URL is an error, as in the browser build. |
+| `urls` | on | Fetch `{image https://…}`. Off, a URL is an error, as in JavaScript. |
 | `send` | | [Send to a printer](#sending-to-a-printer) over the network, USB or a device file, and read its replies. |
 | `serve` | | [The proxy](#the-proxy), `chit serve`. Brings `send`. |
 | `setup` | | Printer settings files and the printer tests, as `chit printer` makes and prints them. |
@@ -48,7 +48,7 @@ Look at the preview before anything prints: it's drawn from the same bytes the p
 
 ## Options
 
-`chit::Options` holds everything the caller decides: the printer, the files a chit may read, the time, the values, the strictness. Build it with `chit::Config`, which takes plain values as the command line, Python and the browser build do, and applies the defaults and the rules for `safe` and each switch in one place:
+`chit::Options` holds everything the caller decides: the printer, the files a chit may read, the time, the values, the strictness. Build it with `chit::Config`, which takes plain values as the command line, Python and JavaScript do, and applies the defaults and the rules for `safe` and each switch in one place:
 
 ```rust
 let opts = chit::Config {
@@ -65,7 +65,7 @@ let opts = chit::Config {
 | Field | | |
 |---|---|---|
 | `printer` | `PrinterFrom` | `Default` (an 80 mm printer, 576 dots, code page 437), `Toml(text)`, or `Path(file)`: the [printer settings](../printers/settings.md), as `--printer`. A file's fonts and logos are found from its folder. |
-| `source` | `Source` | Where files are read from: `Source::Disk` (the default), or `Source::memory(files)`, every file given as `(path, bytes)`, as the browser build takes them. |
+| `source` | `Source` | Where files are read from: `Source::Disk` (the default), or `Source::memory(files)`, every file given as `(path, bytes)`, as JavaScript takes them. |
 | `base` | `Option<PathBuf>` | The folder the chit's relative paths start from. |
 | `safe` | `bool` | For chits, or values, from people you don't trust, as `--safe`: every switch below starts on its safe side. See [Security](../security.md). |
 | `raw` | `Option<bool>` | Allow `{raw}`, and `{drawer}`, `{beep}` and `{status}`. `None`: on, or off under `safe`. |

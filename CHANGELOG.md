@@ -2,6 +2,12 @@
 
 Each release of chit, newest first. The release pages on GitHub start with the release's entry from here.
 
+## Unreleased
+
+### Added
+
+- **Chit for JavaScript and TypeScript on npm.** `npm install @chit-maker/chit` gives the same engine as the `chit` command, in Node 22 or newer and in the browser through Vite, webpack or esbuild, with TypeScript types. In Node it's ready on import; in a page, `await init()` loads it once. See the book's [JavaScript and TypeScript](https://chit-maker.github.io/chit/sdk/web.html) page.
+
 ## 0.6.0
 
 ### Added

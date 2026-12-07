@@ -13,10 +13,10 @@ For anyone, person or agent, who changes chit: its code, tests, docs or scripts.
 | `crates/chit/src/docs/text/` | The fixed text of the generated pages: Markdown for the book, HTML for `summary.html`. `{{name}}` marks where `chit docs` fills in what it reads from the code. |
 | `crates/chit-cli` | The `chit` command. |
 | `crates/chit-py` | The Python package (`chit-maker`, imported as `chit`): PyO3 in `src/lib.rs`, the API in `python/chit/`. |
-| `crates/chit-wasm` | The browser build (WebAssembly), its parity test, and the demo page with its editor, published beside the book as the playground (`just build wasm play` puts it together in `target/book/play`). |
+| `crates/chit-wasm` | The browser build (WebAssembly), its parity test, and the demo page with its editor, published beside the book as the playground (`just build wasm play` puts it together in `target/book/play`). `npm/` holds the npm package's entry points, types and README, `npm/alias/` the other name's, and `npm/test/` the type check's pinned TypeScript: `just build npm` makes `@chit-maker/chit` and `chit-maker` (which re-exports it) from them in `target/npm`. |
 | `editors/vscode` | The VS Code extension: highlighting for `.chit` files. |
 | `printers/` | Example printer settings to copy and edit. `crates/chit/tests/printers.rs` loads each. |
-| `scripts/` | What `just` runs: a folder per part (`rust/`, `wasm/`, `python/`, `book/`, `play/`), a script per verb (`test.sh`), and `run.sh`, which runs a verb across parts. |
+| `scripts/` | What `just` runs: a folder per part (`rust/`, `wasm/`, `npm/`, `python/`, `book/`, `play/`), a script per verb (`test.sh`), and `run.sh`, which runs a verb across parts. |
 | `docs/brand/` | Chitty, the mascot, and the wordmark. The SVGs are the source; `just brand` makes the PNGs and the book's favicon (`docs/theme/`) from them. |
 | `docs/` | The book (mdBook). The reference, command pages, sidebar, `summary.html` and `language.md` are generated, and so are the pictures of the hand-written pages' examples; the rest is written by hand. |
 
@@ -49,7 +49,7 @@ On a pull request, CI runs `just check` on Linux, macOS and Windows, and a fast 
 
 ## Tests
 
-- `just check` lints and tests everything: clippy with no warnings, rustfmt, the docs current and no page left "To be written", `cargo test`, the browser build's parity test, and the Python package's tests and ruff.
+- `just check` lints and tests everything: clippy with no warnings, rustfmt, the docs current and no page left "To be written", `cargo test`, the browser build's parity test, the npm packages installed, compared with the command and type-checked, and the Python package's tests and ruff.
 - **Where a test goes:** in the folder of the feature whose code you'd fix if it failed; problems across features (how blocks measure, nest or seal) in `crates/chit/tests/core/`. Never in two places. A Rust test file in `crates/chit/tests/` sees only the public API; one that needs more goes in `tests/inside/`.
 - **The public API is a promise.** Keep a module private unless a program using chit needs it; make what a binding or the command needs public on purpose, through `src/lib.rs` or a feature's module, never by making a module public. A part only the command uses goes behind a feature, its dependencies optional. `cargo build -p chit --no-default-features` and `cargo doc -p chit --no-deps` must stay free of warnings.
 - **Snapshots:** each example and test is compared with a listing of its bytes and a PNG of the printout. After an intended change, `just snapshots` rewrites those that changed. Review each one critically: the bytes are minimal, problems point at the right place with a useful hint, and the test does what its comment says.
@@ -103,10 +103,10 @@ A change that people will notice adds its line to `CHANGELOG.md` in the same com
 
 ## Making a release
 
-A release is a tag. `release.yml` (dist, set up in `dist-workspace.toml`) builds the `chit` command and its installers; `python.yml` builds the Python package and uploads it to PyPI.
+A release is a tag. `release.yml` (dist, set up in `dist-workspace.toml`) builds the `chit` command and its installers; `python.yml` builds the Python package and uploads it to PyPI; `npm.yml` builds the JavaScript packages, `@chit-maker/chit` and `chit-maker`, and publishes them to npm in the same way.
 
 1. Bump `version` in `Cargo.toml`'s `[workspace.package]`, and in `CHANGELOG.md` rename `## Unreleased` to `## X.Y.Z` (the release page starts with that entry). `just check`, commit, and push to `main`.
-2. Tag the commit `vX.Y.Z` (the same version) and push the tag. That's all: the release appears with the binaries and installers, the tap is updated, and the package goes to PyPI. PyPI refuses a tag that doesn't match the version, isn't on `main`, or is already there.
+2. Tag the commit `vX.Y.Z` (the same version) and push the tag. That's all: the release appears with the binaries and installers, the tap is updated, and the packages go to PyPI and npm. Each refuses a tag that doesn't match the version, isn't on `main`, or is already there.
 
 If a build fails, fix the build and tag again. If a release turns out broken, fix it and release the next patch version.
 

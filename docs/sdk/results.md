@@ -1,6 +1,6 @@
 # Results as data
 
-A front end, an editor or a print service wants what chit found as data, not as text to read: the bytes, the preview, the problems, and which lines print natively and why. Chit gives them in one shape, from the command, Rust, Python and the browser build alike.
+A front end, an editor or a print service wants what chit found as data, not as text to read: the bytes, the preview, the problems, and which lines print natively and why. Chit gives them in one shape, from the command, Rust, Python and JavaScript alike.
 
 | | Command | Rust | Python | Browser |
 |---|---|---|---|---|
@@ -133,4 +133,4 @@ Each step is a `chit.Step`, its reasons `chit.Reason`s (`code`, `text`): see [Py
 
 ## From the browser
 
-`chit.compile(src)` returns the same fields, `bytes` and `png` as `Uint8Array`s rather than base64, and `listing` besides: see [Web (WASM)](web.md#chitcompilesrc-options). Each of its `plan` steps is the object above.
+`chit.compile(src)` returns the same fields, `bytes` and `png` as `Uint8Array`s rather than base64, and `listing` besides: see [JavaScript and TypeScript](web.md#chitcompilesrc-options). Each of its `plan` steps is the object above.

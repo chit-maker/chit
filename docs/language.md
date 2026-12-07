@@ -85,7 +85,7 @@ chit serve --tags '<< >>' --to kitchen:9100        # the proxy: every block it r
 A chit written with another escape needs it everywhere too: `--tags '<< >>' --escape '~'` on each command.
 
 **In a program:** Rust `Options { delimiters: Delimiters::parse(Some("<< >>"), Some("~"))?, .. }`; the
-browser build `new Chit({ tags: "<< >>", escape: "~" })`. `escape()` uses the same markers, so data
+JavaScript `new Chit({ tags: "<< >>", escape: "~" })`. `escape()` uses the same markers, so data
 pasted into such a chit stays plain text.
 
 **Rules:** the markers are two words, the opener and the closer, so a chit reads only one way:

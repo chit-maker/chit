@@ -1,0 +1,9 @@
+{
+  "name": "chit-npm-types-test",
+  "private": true,
+  "description": "TypeScript and Node's types, pinned, for scripts/npm/test.sh's type check of the npm packages",
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}

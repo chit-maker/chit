@@ -1,6 +1,7 @@
-# The everyday check, `just check`, on every push and pull request. Linux x86-64
-# runs all of it (Rust, the browser build, the Python package, the book's
-# generated pages). macOS, Linux ARM64 and Windows run the Rust part, where the
+# The everyday check, `just check`, on pushes to main, pull requests and by
+# hand. Linux x86-64 runs all of it (Rust, the browser build, the npm packages
+# installed from their tarballs, the Python package, the book's generated
+# pages). macOS, Linux ARM64 and Windows run the Rust part, where the
 # systems differ (sending, files, line ends, the proxy): the browser build and
 # the book come out the same everywhere, and python.yml tests the Python package
 # on each system. It's the same command as on your machine, so a failure here

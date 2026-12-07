@@ -1,0 +1,191 @@
+# The JavaScript packages (crates/chit-wasm): `@chit-maker/chit`, and
+# `chit-maker`, another name that depends on it and re-exports it. Built and
+# packed by scripts/npm/build.sh, then both tarballs installed in an empty
+# project and tested there (scripts/npm/test.sh) on the oldest and newest Node
+# they support, with the whole parity test on the newest.
+#
+# A tag `v` plus the workspace version (Cargo.toml) also publishes them to npm,
+# @chit-maker/chit first, since chit-maker needs it: `release` checks them, and
+# `publish` uploads each one not already there. check.yml's `just check` builds
+# and smoke-tests them too, on Linux x86-64; this runs on the tags, on pull
+# requests that touch the packages, and by hand.
+
+name: npm
+
+on:
+  push:
+    tags: ["*"]
+  pull_request:
+    paths:
+      - "crates/chit-wasm/**"
+      - "scripts/npm/**"
+      - ".github/workflows/npm.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its run; tags always finish.
+concurrency:
+  group: npm-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { node: "22", parity: "0" }     # the oldest the packages support (engines)
+          - { node: "lts/*", parity: "1" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+      # Builds and packs the package, installs the tarball in an empty project,
+      # and compares its output with the chit command's; with PARITY=1, every chit.
+      - name: Build, pack and test the tarball
+        env:
+          PARITY: ${{ matrix.parity }}
+        run: scripts/npm/test.sh
+      - if: matrix.parity == '1'
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-packages
+          path: target/npm/*.tgz
+
+  release:
+    # Everything that could refuse a release, before the upload: a version burns
+    # on upload, and can be deprecated but never replaced.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      scoped: ${{ steps.on-npm.outputs.scoped }}
+      alias: ${{ steps.on-npm.outputs.alias }}
+    steps:
+      # The whole history: whether the tag is on main is a question about ancestry.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The tag and Cargo.toml name the same version
+        id: version
+        run: |
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('Cargo.toml', 'rb'))['workspace']['package']['version'])")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag is $GITHUB_REF_NAME and Cargo.toml says $version." >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: The tagged commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "$GITHUB_REF_NAME is not on main." >&2
+            exit 1
+          fi
+      # Each package is published unless this version of it is there already,
+      # so a run that published one and failed on the other can be run again.
+      # Neither there: a normal release. Both: nothing to do, which is a mistake.
+      - name: Which packages are not on npm yet
+        id: on-npm
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          missing() { # NAME URL: true if NAME@VERSION isn't on npm
+            status=$(curl -s -o /dev/null -w '%{http_code}' "$2/$VERSION")
+            case "$status" in
+              404) echo "$1 $VERSION is not on npm." >&2; echo true ;;
+              200) echo "$1 $VERSION is already on npm: skipping it." >&2; echo false ;;
+              *)   echo "npm answered $status for $1, which says nothing either way." >&2; return 1 ;;
+            esac
+          }
+          scoped=$(missing @chit-maker/chit https://registry.npmjs.org/@chit-maker%2fchit)
+          alias=$(missing chit-maker https://registry.npmjs.org/chit-maker)
+          if [ "$scoped" = false ] && [ "$alias" = false ]; then
+            echo "Both packages are already on npm at $VERSION, and a version is never replaced." >&2
+            exit 1
+          fi
+          echo "scoped=$scoped" >> "$GITHUB_OUTPUT"
+          echo "alias=$alias" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-packages
+          path: dist
+      - name: The tarballs are this version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          ls dist
+          for t in "chit-maker-chit-$VERSION.tgz:@chit-maker/chit" "chit-maker-$VERSION.tgz:chit-maker"; do
+            file=dist/${t%%:*} name=${t#*:}
+            [ -f "$file" ] || { echo "No $file." >&2; exit 1; }
+            got=$(tar -xOzf "$file" package/package.json | python3 -c "import json, sys; p = json.load(sys.stdin); print(p['name'], p['version'])")
+            [ "$got" = "$name $VERSION" ] || { echo "$file holds $got, not $name $VERSION." >&2; exit 1; }
+          done
+
+  publish:
+    # Trusted publishing: npm trusts this workflow (npm.yml) in this repository in
+    # the `npm` environment, so there's no token. Each package has its own trusted
+    # publisher on npmjs.com. npm adds provenance, linking each package to this
+    # run, and checks package.json's repository against this repository.
+    # `npm publish`, not `npm stage publish`: a staged version waits for a
+    # maintainer to approve it on npmjs.com, and chit-maker needs its
+    # @chit-maker/chit to be out already.
+    needs: [release]
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@chit-maker/chit/v/${{ needs.release.outputs.version }}
+    permissions:
+      # Lets this job, and only this job, prove to npm which workflow it is.
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later and Node 22.14 or later;
+      # Node 24's own npm is newer.
+      - name: npm new enough for trusted publishing
+        run: |
+          v=$(npm --version)
+          echo "npm $v"
+          if [ "$(printf '%s\n' 11.5.1 "$v" | sort -V | head -1)" != 11.5.1 ]; then
+            echo "Trusted publishing needs npm 11.5.1 or later." >&2
+            exit 1
+          fi
+      # The tarball the tests passed, not a second build.
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-packages
+          path: dist
+      # The package first: chit-maker depends on it at exactly this version.
+      - name: Publish @chit-maker/chit
+        if: needs.release.outputs.scoped == 'true'
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        run: npm publish "dist/chit-maker-chit-$VERSION.tgz" --access public
+      - name: Publish chit-maker
+        if: needs.release.outputs.alias == 'true'
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        run: npm publish "dist/chit-maker-$VERSION.tgz" --access public
