@@ -2,6 +2,12 @@
 
 Each release of chit, newest first. The release pages on GitHub start with the release's entry from here.
 
+## 0.6.2
+
+### Fixed
+
+- **The npm packages are published with the release.** 0.6.1 reached GitHub, Homebrew and PyPI but not npm; `@chit-maker/chit` and `chit-maker` go from 0.6.0 to 0.6.2.
+
 ## 0.6.1
 
 ### Added

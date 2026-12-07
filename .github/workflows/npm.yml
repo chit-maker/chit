@@ -179,13 +179,14 @@ jobs:
           name: npm-packages
           path: dist
       # The package first: chit-maker depends on it at exactly this version.
+      # Each path starts `./`: npm reads `dist/x.tgz` as GitHub's owner/repo.
       - name: Publish @chit-maker/chit
         if: needs.release.outputs.scoped == 'true'
         env:
           VERSION: ${{ needs.release.outputs.version }}
-        run: npm publish "dist/chit-maker-chit-$VERSION.tgz" --access public
+        run: npm publish "./dist/chit-maker-chit-$VERSION.tgz" --access public
       - name: Publish chit-maker
         if: needs.release.outputs.alias == 'true'
         env:
           VERSION: ${{ needs.release.outputs.version }}
-        run: npm publish "dist/chit-maker-$VERSION.tgz" --access public
+        run: npm publish "./dist/chit-maker-$VERSION.tgz" --access public
