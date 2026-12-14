@@ -2,6 +2,12 @@
 
 Each release of chit, newest first. The release pages on GitHub start with the release's entry from here.
 
+## Unreleased
+
+### Fixed
+
+- **`chit serve` can't be stopped by a crafted print job.** serde_json goes to 1.0.157, which fixes [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html): crafted JSON in a job's block header could overflow the stack and stop the proxy. Its two other advisories ([RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html), [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html)) don't touch anything chit does. serde goes to 1.0.230, as 1.0.229 was withdrawn.
+
 ## 0.6.2
 
 ### Fixed
